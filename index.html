@@ -3,78 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CairoCinema — Director Jaxxx</title>
-  <meta name="description" content="CairoCinema, the home of Director Jaxxx's sizzle reel.">
-  <meta name="color-scheme" content="dark">
-  <style>
-    :root {
-      --bg: #0e0f11;
-      --panel: #17191c;
-      --line: #2b2e33;
-      --text: #f1efea;
-      --muted: #a3a19b;
-    }
-
-    * { box-sizing: border-box; margin: 0; }
-
-    body {
-      min-height: 100vh;
-      padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem);
-      background: var(--bg);
-      color: var(--text);
-      font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-
-    main { max-width: 60rem; margin: 0 auto; }
-
-    h1 {
-      font-size: clamp(2.5rem, 9vw, 5.5rem);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-
-    .director {
-      margin-top: 0.75rem;
-      color: var(--muted);
-      font-size: 1.25rem;
-    }
-
-    section { margin-top: clamp(2.5rem, 7vw, 4.5rem); }
-
-    h2 { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; }
-
-    .reel {
-      display: grid;
-      place-items: center;
-      aspect-ratio: 16 / 9;
-      padding: 1rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--panel);
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* Applies once a video or embed replaces the placeholder text. */
-    .reel:has(video, iframe) { padding: 0; overflow: hidden; }
-    .reel video, .reel iframe { width: 100%; height: 100%; border: 0; }
-  </style>
+  <title>CairoCinema — Director Deandre Jackson</title>
+  <meta name="description" content="Deandre Jackson is an Orlando writer and director with an MFA in film. See his 2026 short film Retirement and book CairoCinema for your business.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>CairoCinema</h1>
-      <p class="director">Director Jaxxx</p>
-    </header>
+  <header class="house">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="home" href="index.html" aria-current="page">CairoCinema</a>
+      <div>
+        <a href="#story">Story</a>
+        <a href="#film">Film</a>
+        <a href="business.html">For business</a>
+        <a href="business.html#book">Book</a>
+      </div>
+    </nav>
 
-    <section aria-labelledby="reel-title">
-      <h2 id="reel-title">Sizzle reel</h2>
-      <!-- Replace the <p> below with your <video> or YouTube/Vimeo <iframe>. -->
-      <div class="reel">
-        <p>Reel coming soon</p>
+    <!-- SIZZLE REEL: when it is ready, replace the <h1> and <p> with the video embed. -->
+    <div class="screen">
+      <h1>Deandre<br>Jackson</h1>
+      <p>Writer and director</p>
+    </div>
+
+    <svg class="seats" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="back" width="80" height="200" patternUnits="userSpaceOnUse" x="40">
+          <path d="M6 200V52q0-22 22-22h24q22 0 22 22v148z" fill="#0f4a59"/>
+        </pattern>
+        <pattern id="front" width="120" height="200" patternUnits="userSpaceOnUse">
+          <path d="M8 200V118q0-30 30-30h44q30 0 30 30v82z" fill="#04191e"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="200" fill="url(#back)"/>
+      <rect width="1200" height="200" fill="url(#front)"/>
+    </svg>
+  </header>
+
+  <main>
+    <section class="band" id="story">
+      <div class="wrap story">
+        <h2>A filmmaker first</h2>
+        <div>
+          <p class="lead">Deandre Jackson writes and directs his own films. He trained for it, earning a Master of Fine Arts in film, and in 2026 he released Retirement, a black-and-white short about a hitman trying to walk away.</p>
+          <p>Retirement is an official selection of The Dunwich Horror Fest, with more festival decisions due into 2027.</p>
+          <p>Home base is Orlando, Florida. From there he runs CairoCinema, where the same craft goes two ways: into his own films, and into video for local businesses with a story worth telling.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band film" id="film">
+      <div class="wrap">
+        <div class="center">
+          <h2>Retirement</h2>
+          <p>A worn-out hitman, broken by loss, wants to leave the work behind. The organization that owns him has one more request.</p>
+          <p class="facts">2026 short drama, 7 minutes, black and white</p>
+          <div class="actions">
+            <a class="button" href="https://new.express.adobe.com/webpage/PeI5kjxsKudXH">Watch the trailer</a>
+            <a class="button quiet" href="https://www.imdb.com/title/tt53219899/">View on IMDb</a>
+          </div>
+        </div>
+        <svg class="laurel" viewBox="0 0 400 230" role="img" aria-label="Official Selection, The Dunwich Horror Fest">
+          <defs>
+            <path id="leaf" d="M0 0Q12-9 27 0Q12 9 0 0z"/>
+            <g id="branch"><use href="#leaf" transform="translate(129.6 193.2) rotate(-194)"/><use href="#leaf" transform="translate(129.6 193.2) rotate(-130)"/><use href="#leaf" transform="translate(100.6 180.9) rotate(-184)"/><use href="#leaf" transform="translate(100.6 180.9) rotate(-120)"/><use href="#leaf" transform="translate(77.1 164.8) rotate(-171)"/><use href="#leaf" transform="translate(77.1 164.8) rotate(-107)"/><use href="#leaf" transform="translate(60.4 145.7) rotate(-155)"/><use href="#leaf" transform="translate(60.4 145.7) rotate(-91)"/><use href="#leaf" transform="translate(51.5 124.8) rotate(-135)"/><use href="#leaf" transform="translate(51.5 124.8) rotate(-71)"/><use href="#leaf" transform="translate(50.7 103.2) rotate(-113)"/><use href="#leaf" transform="translate(50.7 103.2) rotate(-49)"/><use href="#leaf" transform="translate(58.2 82.0) rotate(-93)"/><use href="#leaf" transform="translate(58.2 82.0) rotate(-29)"/><use href="#leaf" transform="translate(73.5 62.6) rotate(-76)"/><use href="#leaf" transform="translate(73.5 62.6) rotate(-12)"/><use href="#leaf" transform="translate(95.8 45.8) rotate(-63)"/><use href="#leaf" transform="translate(95.8 45.8) rotate(1)"/><use href="#leaf" transform="translate(123.9 32.7) rotate(-52)"/><use href="#leaf" transform="translate(123.9 32.7) rotate(12)"/><use href="#leaf" transform="translate(156.1 24.0) rotate(-43)"/><use href="#leaf" transform="translate(156.1 24.0) rotate(21)"/></g>
+          </defs>
+          <g fill="#fff">
+            <use href="#branch"/>
+            <use href="#branch" transform="matrix(-1 0 0 1 400 0)"/>
+            <g text-anchor="middle" font-family="League Gothic, Oswald, Arial Narrow, sans-serif">
+              <text x="200" y="88" font-size="25">Official Selection</text>
+              <text x="200" y="126" font-size="38">The Dunwich</text>
+              <text x="200" y="162" font-size="38">Horror Fest</text>
+            </g>
+          </g>
+        </svg>
+        <dl class="credits">
+          <div><dt>Written and directed by</dt><dd>Deandre Jackson</dd></div>
+          <div><dt>Kifo</dt><dd>Christian Garner</dd></div>
+          <div><dt>Joey</dt><dd>Jaquan Williams</dd></div>
+          <div><dt>Niya</dt><dd>Nicole Tolson</dd></div>
+          <div><dt>Twin 1</dt><dd>Nathan Moegelin</dd></div>
+          <div><dt>Twin 2</dt><dd>Bradley Moegelin</dd></div>
+          <div><dt>Johnny</dt><dd>Isaiah Jackson</dd></div>
+          <div><dt>Reaper 1</dt><dd>Sable Colon</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band lit">
+      <div class="wrap split">
+        <h2>The same eye, working for your business</h2>
+        <div>
+          <p>CairoCinema films and markets Orlando small businesses. Monthly plans start at $499 and cover the shoot, the edit and the posts.</p>
+          <a class="button" href="business.html">See business plans</a>
+        </div>
       </div>
     </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <p>CairoCinema, Orlando, Florida</p>
+      <p><a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a></p>
+    </div>
+  </footer>
 </body>
 </html>
