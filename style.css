@@ -182,3 +182,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content
 img[src*="set-direct"], img[src*="crew-camera"] { object-position: 50% 0; }
 img[src*="set-slate"] { object-position: 50% 12%; }
 img[src*="set-camera"] { object-position: 50% 14%; }
+
+/* About strip and booking title */
+.strip { display: grid; gap: 6px; }
+.strip img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+@media (min-width: 760px) { .strip { grid-template-columns: 2fr 1fr 1fr; } .strip img { aspect-ratio: auto; height: 32rem; } }
+.title { font-size: clamp(3rem, 8vw, 5.5rem); }
+.nav .button[aria-current] { text-decoration: none; }
