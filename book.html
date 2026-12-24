@@ -96,10 +96,19 @@
   </header>
 
   <main>
-    <section class="band lit" id="book">
+    <section class="band velvet" id="call">
+      <div class="wrap">
+        <h1 class="title">Book a free review call</h1>
+        <p style="margin-top:1.5rem">Choose an open time for a free one-hour phone call with the team. The call is booked right away.</p>
+        <iframe class="calendar" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ38dubQ1tSxeTLfU1JbqQnJObLxwvNIXJq7bR9NyQsBCGLEE3LqhyIIx2pJg0X2jB7xbMOLg0CF?gv=true" title="Open times for a free review call" loading="lazy"></iframe>
+        <p style="margin-top:1rem">If the calendar does not appear, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ38dubQ1tSxeTLfU1JbqQnJObLxwvNIXJq7bR9NyQsBCGLEE3LqhyIIx2pJg0X2jB7xbMOLg0CF?gv=true">open it in a new page</a>.</p>
+      </div>
+    </section>
+
+    <section class="band lit" id="request">
       <div class="wrap story">
         <div>
-          <h1 class="title">Book a shoot</h1>
+          <h2>Request a shoot</h2>
           <p style="margin-top:1.5rem">Fill in the form to request a date. The team will reply by email to confirm the time and the price. Nothing is booked until then.</p>
           <p style="margin-top:1.25rem">Requests can also be sent to <a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a>.</p>
         </div>
@@ -113,10 +122,10 @@
             <select id="time" name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
           </label>
           <label for="plan" class="full">Service
-            <select id="plan" name="plan">
+            <select id="plan" name="plan" required>
+              <option value="">Choose a service</option>
               <optgroup label="Small business">
-                <option value="Free visibility review">Free visibility review</option>
-                <option value="Starter plan">Starter, $499 a month</option>
+                                <option value="Starter plan">Starter, $499 a month</option>
                 <option value="Growth plan">Growth, $799 a month</option>
                 <option value="Pro plan">Pro, $1,299 a month</option>
                 <option value="Premium plan">Premium, $1,999 a month</option>
