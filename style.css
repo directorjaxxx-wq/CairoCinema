@@ -199,5 +199,25 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .nav { position: relative; z-index: 2; }
 .marquee { pointer-events: none; }
 
-.calendar { display: block; width: 100%; height: 46rem; margin-top: 2rem; border: 0; border-radius: 3px; background: #fff; }
-@media (max-width: 640px) { .calendar { height: 66rem; } }
+/* Booking calendar */
+.booker { display: grid; gap: 2.5rem clamp(2rem, 5vw, 4.5rem); margin-top: 2.5rem; padding: clamp(1.25rem, 4vw, 3rem); }
+.booker h2 { font-size: clamp(2.1rem, 4.5vw, 2.9rem); }
+.booker h2:focus { outline: 0; }
+.month { display: flex; align-items: center; gap: 0.5rem; }
+.month h2 { flex: 1; }
+.month button { width: 48px; height: 48px; padding: 0 0 0.3rem; font: 400 2rem/1 "Libre Franklin", system-ui, sans-serif; color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 3px; cursor: pointer; }
+.month button:disabled { opacity: 0.3; cursor: default; }
+.booker table { width: 100%; margin-top: 1rem; border-collapse: separate; border-spacing: 4px; table-layout: fixed; text-align: center; }
+.booker th { font-size: 0.9rem; font-weight: 400; }
+.booker td { height: 3.25rem; padding: 0; color: #6d7468; }
+.booker td button, .times button { width: 100%; min-height: 3.25rem; font: 600 1.0625rem/1 "Libre Franklin", system-ui, sans-serif; color: var(--screen); background: var(--velvet); border: 0; border-radius: 3px; cursor: pointer; }
+.booker td button:hover, .times button:hover { background: var(--seat); }
+.booker [aria-pressed="true"], .booker [aria-pressed="true"]:hover { color: var(--ink); background: var(--amber); }
+.booker button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
+.booker form { margin-top: 1.75rem; }
+.booker #summary { margin-top: 1rem; }
+.booker button.button:disabled { opacity: 0.6; cursor: progress; }
+.booker .bad { outline: 3px solid #b3261e; outline-offset: 1px; }
+.trap { position: absolute; left: -200vw; }
+@media (min-width: 860px) { .booker { grid-template-columns: 1fr 1fr; } }

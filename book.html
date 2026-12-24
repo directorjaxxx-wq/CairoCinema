@@ -99,10 +99,63 @@
     <section class="band velvet" id="call">
       <div class="wrap">
         <h1 class="title">Book CairoCinema</h1>
-        <p style="margin-top:1.5rem">Every shoot, plan and review starts with a free one-hour phone call. Choose an open time below and name the service you need. The team will confirm the shoot date and the price on the call.</p>
-        <p id="chosen" class="price" style="margin-top:1rem" hidden></p>
-        <iframe class="calendar" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0bi70k59RO6uP2ZUku0CpcEKlSu4CcLPFlme2C4UjcoKv9B4ChDBEqdlFv3XPnI100Bg6ysmxj?gv=true" title="Open times for a CairoCinema booking call"></iframe>
-        <p style="margin-top:1rem">If the calendar does not appear, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0bi70k59RO6uP2ZUku0CpcEKlSu4CcLPFlme2C4UjcoKv9B4ChDBEqdlFv3XPnI100Bg6ysmxj?gv=true">open it in a new page</a>. Questions can be sent to <a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a>. The booking calendar is managed by Navi O's LLC.</p>
+        <p style="margin-top:1.5rem">Every shoot, plan and review starts with a free one-hour phone call. Choose a day and a time, and the team will confirm the shoot date and the price on the call.</p>
+        <div class="booker lit" id="booker">
+          <div>
+            <div class="month">
+              <h2 id="month" aria-live="polite">Open days</h2>
+              <button type="button" id="prev" aria-label="Previous month" disabled>&lsaquo;</button>
+              <button type="button" id="next" aria-label="Next month" disabled>&rsaquo;</button>
+            </div>
+            <table aria-labelledby="month">
+              <thead><tr><th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th><th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th><th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th><th scope="col" abbr="Saturday">Sat</th></tr></thead>
+              <tbody id="days"></tbody>
+            </table>
+          </div>
+          <div>
+            <p id="load" role="status">Loading open times.</p>
+            <div id="pick" hidden>
+              <h2 id="dayname" tabindex="-1"></h2>
+              <p>All times are Eastern Time.</p>
+              <div class="times" id="times" role="group" aria-labelledby="dayname"></div>
+            </div>
+            <form id="book" novalidate hidden>
+              <label for="service" class="full">Service
+                <select id="service" name="service" required>
+                  <option value="">Choose a service</option>
+                  <option>Free visibility review</option>
+                  <optgroup label="Small business">
+                    <option value="Starter plan">Starter, $499 a month</option>
+                    <option value="Growth plan">Growth, $799 a month</option>
+                    <option value="Pro plan">Pro, $1,299 a month</option>
+                    <option value="Premium plan">Premium, $1,999 a month</option>
+                  </optgroup>
+                  <optgroup label="Models">
+                    <option value="Model photo shoot">Photo shoot</option>
+                    <option value="Model photo and video shoot">Photo and video shoot</option>
+                  </optgroup>
+                  <optgroup label="Events and one-off jobs">
+                    <option>Event photography</option><option>Event video</option><option>Live stream</option><option>Something else</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label for="name">Name <input id="name" name="name" autocomplete="name" maxlength="80" required></label>
+              <label for="phone">Phone <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required></label>
+              <label for="email" class="full">Email <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+              <label for="notes" class="full">Notes (optional) <textarea id="notes" name="notes" rows="3" maxlength="1000"></textarea></label>
+              <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+              <div class="full">
+                <button class="button" type="submit" id="send">Book this call</button>
+                <p id="status" role="status"></p>
+              </div>
+            </form>
+            <div id="done" hidden>
+              <h2 tabindex="-1">The call is booked</h2>
+              <p id="summary"></p>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:1rem">Questions can be sent to <a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a>. The booking calendar is managed by Navi O's LLC.</p>
       </div>
     </section>
   </main>
@@ -114,17 +167,6 @@
       <p><a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a></p>
     </div>
   </footer>
-  <script>
-  {
-    // Buttons such as "Choose Growth" pass the service, so the page can remind the visitor what to enter.
-    const SERVICES = ['Starter plan', 'Growth plan', 'Pro plan', 'Premium plan', 'Model photo shoot', 'Event photography', 'Free visibility review'];
-    const wanted = new URLSearchParams(location.search).get('for');
-    if (SERVICES.includes(wanted)) {
-      const note = document.getElementById('chosen');
-      note.textContent = 'Enter this as the service: ' + wanted + '.';
-      note.hidden = false;
-    }
-  }
-  </script>
+  <script src="booking.js"></script>
 </body>
 </html>

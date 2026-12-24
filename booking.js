@@ -1,0 +1,119 @@
+{
+  // The booking script in the Navi O's LLC Google account. It lists open times and adds bookings to the calendar.
+  const API = 'BOOKING_URL';
+  const ZONE = 'America/New_York';
+  const $ = (id) => document.getElementById(id);
+  const fmt = (o) => new Intl.DateTimeFormat('en-US', { timeZone: ZONE, ...o });
+  const dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' });
+  const longDay = fmt({ weekday: 'long', month: 'long', day: 'numeric' });
+  const clock = fmt({ hour: 'numeric', minute: '2-digit' });
+  const form = $('book');
+  const MAIL = 'directorjaxxx@gmail.com';
+
+  let days = new Map(), months = [], at = 0, day = '', start = '';
+
+  const wanted = new URLSearchParams(location.search).get('for');
+  if ([...form.service.options].some((o) => o.value === wanted)) form.service.value = wanted;
+
+  async function load() {
+    const res = await fetch(API);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+    days = new Map();
+    for (const iso of data.slots) {
+      const k = dayKey.format(new Date(iso));
+      days.set(k, [...(days.get(k) || []), iso]);
+    }
+    months = [...new Set([...days.keys()].map((k) => k.slice(0, 7)))];
+    at = Math.max(0, Math.min(at, months.length - 1));
+    if (!days.has(day)) { day = ''; }
+    if (!(days.get(day) || []).includes(start)) start = '';
+    draw();
+  }
+
+  function draw() {
+    $('load').textContent = months.length ? 'Choose a highlighted day to see its open times.' : `No times are open right now. Email ${MAIL} and the team will arrange a call.`;
+    $('load').hidden = !!day;
+    $('prev').disabled = at === 0;
+    $('next').disabled = at >= months.length - 1;
+    $('days').replaceChildren();
+    if (months.length) {
+      const [y, m] = months[at].split('-').map(Number);
+      $('month').textContent = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(y, m - 1, 1));
+      const lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+      const total = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      let row;
+      for (let i = 0; i < Math.ceil((lead + total) / 7) * 7; i++) {
+        if (i % 7 === 0) row = $('days').insertRow();
+        const cell = row.insertCell(), n = i - lead + 1;
+        if (n < 1 || n > total) continue;
+        const k = `${months[at]}-${String(n).padStart(2, '0')}`;
+        if (!days.has(k)) { cell.textContent = n; continue; }
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = n; b.dataset.day = k;
+        b.setAttribute('aria-label', `${longDay.format(new Date(days.get(k)[0]))}, ${days.get(k).length} open`);
+        b.setAttribute('aria-pressed', k === day);
+        b.onclick = () => { day = k; start = ''; $('status').textContent = ''; draw(); $('dayname').focus({ preventScroll: true }); $('pick').scrollIntoView({ block: 'nearest' }); };
+        cell.append(b);
+      }
+    }
+    $('pick').hidden = !day;
+    form.hidden = !start;
+    if (!day) return;
+    $('dayname').textContent = longDay.format(new Date(days.get(day)[0]));
+    $('times').replaceChildren(...days.get(day).map((iso) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = clock.format(new Date(iso));
+      b.setAttribute('aria-pressed', iso === start);
+      b.onclick = () => { start = iso; $('status').textContent = ''; draw(); $('times').querySelector('[aria-pressed="true"]').focus(); };
+      return b;
+    }));
+  }
+
+  $('prev').onclick = () => { at--; draw(); };
+  $('next').onclick = () => { at++; draw(); };
+
+  form.oninput = (e) => { e.target.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); };
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const say = (t) => { $('status').textContent = t; };
+    const bad = [...form.elements].filter((el) => {
+      const wrong = el.willValidate && (!el.checkValidity() || (el.required && !el.value.trim()) || (el === form.phone && el.value.replace(/\D/g, '').length < 7));
+      el.classList.toggle('bad', wrong);
+      if (wrong) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      return wrong;
+    });
+    if (bad.length) { say('Fill in the outlined boxes, then book again.'); bad[0].focus(); return; }
+    const booking = { ...Object.fromEntries(new FormData(form)), start };
+    $('send').disabled = true;
+    say('Booking the call.');
+    try {
+      // Plain text keeps this a simple request, which Google's script service needs.
+      const res = await fetch(API, { method: 'POST', body: JSON.stringify(booking) });
+      const out = await res.json();
+      if (out.ok) {
+        const when = new Date(out.start);
+        $('summary').textContent = `The CairoCinema team will call ${booking.phone.trim()} on ${longDay.format(when)} at ${clock.format(when)} Eastern Time about: ${booking.service}. A calendar invitation is on its way to ${booking.email.trim()}.`;
+        $('pick').hidden = true; form.hidden = true; $('done').hidden = false;
+        document.querySelectorAll('.month button, #days button').forEach((b) => { b.disabled = true; });
+        $('done').querySelector('h2').focus();
+        $('done').scrollIntoView({ block: 'center' });
+      } else if (out.error === 'taken') {
+        await load();
+        $('load').hidden = false;
+        $('load').textContent = 'That time was just taken. Choose another one. The details already entered are kept.';
+        $('load').scrollIntoView({ block: 'center' });
+      } else if (out.error === 'limit') {
+        say(`This booking could not be added online. Email ${MAIL} and the team will arrange the call.`);
+      } else if (out.error === 'invalid') {
+        say('Check the name, phone and email, then book again.');
+      } else throw new Error(out.error);
+    } catch (err) {
+      say(`The calendar did not answer, so the booking may not have gone through. Check for an email invitation. If none arrives, email ${MAIL}.`);
+    }
+    $('send').disabled = false;
+  };
+
+  load().catch(() => { $('load').textContent = `The calendar could not load. Refresh the page, or email ${MAIL} to arrange a call.`; });
+}
