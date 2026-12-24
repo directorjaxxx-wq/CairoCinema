@@ -169,6 +169,14 @@
     const wanted = new URLSearchParams(location.search).get('for');
     if (wanted) choose(wanted);
 
+    // A link the team can open to put the request on Google Calendar, in Orlando time.
+    const HOURS = { Morning: ['090000', '120000'], Afternoon: ['130000', '170000'], Evening: ['180000', '210000'] };
+    const calendarLink = v => {
+      const day = v.date.replaceAll('-', '');
+      const [from, to] = HOURS[v.time];
+      return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: 'Request: ' + v.plan + ' for ' + v.name, dates: day + 'T' + from + '/' + day + 'T' + to, ctz: 'America/New_York' });
+    };
+
     form.addEventListener('submit', event => {
       event.preventDefault();
       if (!form.reportValidity()) return;
@@ -181,7 +189,10 @@
         'Phone: ' + (v.phone || 'Not given'),
         'Needs: ' + v.plan,
         'Preferred time: ' + when + ', ' + v.time.toLowerCase(),
-        'Notes: ' + (v.notes || 'None')
+        'Notes: ' + (v.notes || 'None'),
+        '',
+        'For the CairoCinema team, add this request to Google Calendar:',
+        calendarLink(v)
       ].join('\r\n');
       status.textContent = 'Your email app should open with the request filled in. Press Send in that app to finish. The team will reply to confirm the time. If your email app did not open, copy the request and email it to ' + TO + '.';
       copy.hidden = false;
