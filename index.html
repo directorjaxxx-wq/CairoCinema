@@ -3,29 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CairoCinema — Director Deandre Jackson</title>
-  <meta name="description" content="Deandre Jackson is an Orlando writer and director with an MFA in film. See his 2026 short film Retirement and book CairoCinema for your business.">
+  <title>CairoCinema: Orlando film, photo and video production</title>
+  <meta name="description" content="CairoCinema is an Orlando production company led by Deandre Jackson, Director Jaxxx. Its crew films and photographs small businesses, models and events.">
+  <meta property="og:title" content="CairoCinema: Orlando film, photo and video production">
+  <meta property="og:description" content="CairoCinema is an Orlando production company led by Deandre Jackson, Director Jaxxx. Its crew films and photographs small businesses, models and events.">
+  <meta property="og:image" content="https://cairocinema.pages.dev/images/reel-poster.jpg">
+  <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="house">
-    <nav class="nav wrap" aria-label="Main">
-      <a class="home" href="index.html" aria-current="page">CairoCinema</a>
+    <nav class="nav wrap front" aria-label="Main">
       <div>
-        <a href="#story">Story</a>
+        <a href="#work">Work</a>
+        <a href="#business">Business</a>
+        <a href="#models">Models</a>
+        <a href="#events">Events</a>
         <a href="#film">Film</a>
-        <a href="business.html">For business</a>
-        <a href="business.html#book">Book</a>
+        <a href="join.html">Join the crew</a>
+        <a class="button" href="#book">Book a shoot</a>
       </div>
     </nav>
-
-    <!-- SIZZLE REEL: when it is ready, replace the <h1> and <p> with the video embed. -->
-    <div class="screen">
-      <h1>Deandre<br>Jackson</h1>
-      <p>Writer and director</p>
+    <h1 class="marquee">CairoCinema</h1>
+    <div class="screen"><img src="images/logo.png" width="1280" height="962" alt="Director Jaxxx logo: a photographer with locs aiming a camera"></div>
+    <div class="wrap offer">
+      <h2>An Orlando film crew for businesses, models and events</h2>
+      <p>Led by owner and director Deandre Jackson, the CairoCinema team shoots, edits and delivers photo and video that looks like cinema.</p>
+      <div class="actions">
+        <a class="button" href="#book">Book a shoot</a>
+        <a class="button quiet" href="#reel">Watch the reel</a>
+      </div>
     </div>
-
     <svg class="seats" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs>
         <pattern id="back" width="80" height="200" patternUnits="userSpaceOnUse" x="40">
@@ -41,27 +50,92 @@
   </header>
 
   <main>
-    <section class="band" id="story">
-      <div class="wrap story">
-        <h2>A filmmaker first</h2>
-        <div>
-          <p class="lead">Deandre Jackson writes and directs his own films. He trained for it, earning a Master of Fine Arts in film, and in 2026 he released Retirement, a black-and-white short about a hitman trying to walk away.</p>
-          <p>Retirement is an official selection of The Dunwich Horror Fest, with more festival decisions due into 2027.</p>
-          <p>Home base is Orlando, Florida. From there he runs CairoCinema, where the same craft goes two ways: into his own films, and into video for local businesses with a story worth telling.</p>
+    <section class="reel" id="reel" aria-label="Sizzle reel">
+      <video controls playsinline preload="none" poster="images/reel-poster.jpg">
+        <source src="video/reel.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <section class="service lit" id="business">
+      <div class="pics">
+        <img src="images/cocktail.jpg" alt="Cocktail being finished with an orange slice and cherry" loading="lazy">
+        <img src="images/chef.jpg" alt="Chef in a brown apron at a restaurant table" loading="lazy">
+        <img src="images/bear-waffle.jpg" alt="Blue ice cream in a bear-shaped waffle cone" loading="lazy">
+      </div>
+      <div class="copy">
+        <h2>Small businesses</h2>
+        <p>The CairoCinema crew comes to the business, films it, edits it, writes the captions and hands everything over ready to post, every month.</p>
+        <p class="price">Monthly plans from $499</p>
+        <div class="actions">
+          <a class="button" href="business.html">Compare plans</a>
+          <a class="button quiet" href="#book" data-book="Free visibility review">Get a free review</a>
         </div>
       </div>
     </section>
 
-    <section class="band film" id="film">
+    <section class="service flip velvet" id="models">
+      <div class="pics tall">
+        <img src="images/portrait-palm.jpg" alt="Model beside a palm at sunset" loading="lazy">
+        <img src="images/studio-red.jpg" alt="Model in a red top, seated in soft studio light" loading="lazy">
+        <img src="images/silhouette.jpg" alt="Silhouette of a model with long locs against a white light" loading="lazy">
+      </div>
+      <div class="copy">
+        <h2>Models</h2>
+        <p>Portfolios that look like film stills. The team shoots outdoor portraits, studio light and shadow, and full concept shoots with a story written by Deandre.</p>
+        <p class="price">Quoted by look and location</p>
+        <div class="actions"><a class="button" href="#book" data-book="Model photo shoot">Book a model shoot</a></div>
+      </div>
+    </section>
+
+    <section class="service lit" id="events">
+      <div class="pics tall">
+        <img src="images/concert.jpg" alt="Singer performing in front of a large crowd" loading="lazy">
+        <img src="images/singer.jpg" alt="Jazz singer with one arm raised on stage" loading="lazy">
+        <img src="images/carnival.jpg" alt="Man posing at a carnival event with feathered wings" loading="lazy">
+      </div>
+      <div class="copy">
+        <h2>Events and one-off jobs</h2>
+        <p>For a single date, not a contract. The crew covers concerts, parties, brand shoots, live streams and short films.</p>
+        <p class="price">Quoted per job</p>
+        <div class="actions"><a class="button" href="#book" data-book="Event photography">Check your date</a></div>
+      </div>
+    </section>
+
+    <section class="service flip velvet" id="company">
+      <div class="pics">
+        <img src="images/set-direct.jpg" alt="Crew members lining up a camera angle on the set of Retirement" loading="lazy">
+        <img src="images/set-camera.jpg" alt="Camera operator adjusting a cinema camera on a tripod" loading="lazy">
+        <img src="images/set-slate.jpg" alt="Two crew members holding the Retirement slate" loading="lazy">
+      </div>
+      <div class="copy">
+        <h2>The people behind CairoCinema</h2>
+        <p>CairoCinema is an Orlando production company owned by Deandre Jackson, known on set as Director Jaxxx. He is its creative engine: a writer and director with an MFA in film who shapes the idea behind every project.</p>
+        <p>Around him is a crew of camera operators, lighting and sound people, editors, makeup artists and actors. They bring the same care to a restaurant reel that they bring to a film set.</p>
+        <div class="actions"><a class="button" href="#film">See their film</a><a class="button quiet" href="join.html">Join the crew</a></div>
+      </div>
+    </section>
+
+    <section class="band" id="work">
       <div class="wrap">
-        <div class="center">
-          <h2>Retirement</h2>
-          <p>A worn-out hitman, broken by loss, wants to leave the work behind. The organization that owns him has one more request.</p>
-          <p class="facts">2026 short drama, 7 minutes, black and white</p>
-          <div class="actions">
-            <a class="button" href="https://new.express.adobe.com/webpage/PeI5kjxsKudXH">Watch the trailer</a>
-            <a class="button quiet" href="https://www.imdb.com/title/tt53219899/">View on IMDb</a>
-          </div>
+        <h2>Recent work</h2>
+        <div class="gallery">
+        <img class="wide" src="images/heist.jpg" alt="Masked model on a sofa surrounded by cash, from a heist-themed shoot" loading="lazy">
+        <img class="tall" src="images/portrait-close.jpg" alt="Close portrait of a model with dark hair" loading="lazy">
+        <img class="tall" src="images/bartender.jpg" alt="Bartender pouring from a height" loading="lazy">
+        <img class="tall" src="images/photographer.jpg" alt="Woman checking her camera outdoors" loading="lazy">
+        <img class="tall" src="images/ocean.jpg" alt="Waves breaking under a red evening sky" loading="lazy">
+        </div>
+        <p class="more">See more on <a href="https://www.tiktok.com/@directorjaxxx">TikTok</a>.</p>
+      </div>
+    </section>
+
+    <section class="band film" id="film">
+      <div class="wrap center">
+        <h2>Retirement</h2>
+        <p>A seven-minute neo-noir from writer and director Deandre Jackson and the CairoCinema crew. A grieving hitman is ready to retire, but company policy says he must first find an heir for his fortune.</p>
+        <div class="actions">
+          <a class="button" href="https://youtu.be/b06SiyQpcF4">Watch the trailer</a>
+          <a class="button quiet" href="https://www.imdb.com/title/tt53219899/">View on IMDb</a>
         </div>
         <svg class="laurel" viewBox="0 0 400 230" role="img" aria-label="Official Selection, The Dunwich Horror Fest">
           <defs>
@@ -78,35 +152,137 @@
             </g>
           </g>
         </svg>
+        <div class="onset">
+          <img src="images/retirement-poster.jpg" alt="Black-and-white Retirement poster art: a hitman in a fedora with two men in hats behind him" loading="lazy">
+          <img src="images/set-room.jpg" alt="Camera operator filming two actors in an office for Retirement" loading="lazy">
+        </div>
+        <h3 class="made">The team that made it</h3>
         <dl class="credits">
-          <div><dt>Written and directed by</dt><dd>Deandre Jackson</dd></div>
-          <div><dt>Kifo</dt><dd>Christian Garner</dd></div>
-          <div><dt>Joey</dt><dd>Jaquan Williams</dd></div>
-          <div><dt>Niya</dt><dd>Nicole Tolson</dd></div>
-          <div><dt>Twin 1</dt><dd>Nathan Moegelin</dd></div>
-          <div><dt>Twin 2</dt><dd>Bradley Moegelin</dd></div>
-          <div><dt>Johnny</dt><dd>Isaiah Jackson</dd></div>
-          <div><dt>Reaper 1</dt><dd>Sable Colon</dd></div>
+          <div><dt>Writer, director, producer</dt><dd>Deandre Jackson</dd></div>
+          <div><dt>Cast</dt><dd>Christian Garner, Nicole Tolson, Jaquan Williams, Isaiah Jackson, Bradley Moegelin, Nathan Moegelin, Sable Colon</dd></div>
+          <div><dt>Director of photography</dt><dd>Desmond Brown</dd></div>
+          <div><dt>Camera</dt><dd>Zae Kambui, Keyon Lee</dd></div>
+          <div><dt>Assistant directors</dt><dd>Pavel “Paul” Vasilovski, Ejaz, Gianna “Gigi” Leal</dd></div>
+          <div><dt>Script supervisor</dt><dd>Dylan Houston</dd></div>
+          <div><dt>Art direction and costumes</dt><dd>Robert Smalls</dd></div>
+          <div><dt>Gaffer</dt><dd>Rachel “Chilli” Lindsey</dd></div>
+          <div><dt>Key grip</dt><dd>Derick Jones</dd></div>
+          <div><dt>Sound</dt><dd>Isaiah “Zay” Jackson</dd></div>
+          <div><dt>Hair and makeup</dt><dd>Nicole Tolson, Shanicia Blake</dd></div>
+          <div><dt>Production office and assistants</dt><dd>Gianna “Gigi” Leal, Damian Sekhon, Jacob Realzola</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="band lit">
+    <section class="band velvet" id="crew">
       <div class="wrap split">
-        <h2>The same eye, working for your business</h2>
+        <h2>Want to act or work on set? Join the crew</h2>
         <div>
-          <p>CairoCinema films and markets Orlando small businesses. Monthly plans start at $499 and cover the shoot, the edit and the posts.</p>
-          <a class="button" href="business.html">See business plans</a>
+          <p>CairoCinema is growing its team of actors, film students and talented locals. Film projects are for credit and IMDb, and no experience is needed to sign up.</p>
+          <a class="button" href="join.html">See open roles</a>
         </div>
+      </div>
+    </section>
+
+    <section class="band lit" id="book">
+      <div class="wrap story">
+        <div>
+          <h2>Book a shoot</h2>
+          <p style="margin-top:1.5rem">Share what the shoot is and when it should happen. The CairoCinema team confirms the time and price by email before anything is booked.</p>
+          <p style="margin-top:1.25rem">To write instead, email <a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a>.</p>
+        </div>
+        <form id="booking" novalidate>
+          <label for="name">Your name <input id="name" name="name" autocomplete="name" required></label>
+          <label for="business">Business or project (optional) <input id="business" name="business" autocomplete="organization"></label>
+          <label for="email">Email <input id="email" name="email" type="email" autocomplete="email" required></label>
+          <label for="phone">Phone (optional) <input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+          <label for="date">Preferred day <input id="date" name="date" type="date" required></label>
+          <label for="time">Preferred time
+            <select id="time" name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+          </label>
+          <label for="plan" class="full">Type of shoot
+            <select id="plan" name="plan">
+              <optgroup label="Small business">
+                <option value="Free visibility review">Free visibility review</option>
+                <option value="Starter plan">Starter, $499 a month</option>
+                <option value="Growth plan">Growth, $799 a month</option>
+                <option value="Pro plan">Pro, $1,299 a month</option>
+                <option value="Premium plan">Premium, $1,999 a month</option>
+              </optgroup>
+              <optgroup label="Models">
+                <option value="Model photo shoot">Photo shoot</option>
+                <option value="Model photo and video shoot">Photo and video shoot</option>
+              </optgroup>
+              <optgroup label="Events and one-off jobs">
+                <option value="Event photography">Event photography</option>
+                <option value="Event video">Event video</option>
+                <option value="Live stream">Live stream</option>
+                <option value="Something else">Something else</option>
+              </optgroup>
+            </select>
+          </label>
+          <label for="notes" class="full">Notes for the team (optional) <textarea id="notes" name="notes" rows="4"></textarea></label>
+          <div class="full">
+            <button class="button" type="submit">Write my booking email</button>
+            <p id="status" role="status"></p>
+            <button class="button" type="button" id="copy" hidden>Copy the request</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>CairoCinema, Orlando, Florida</p>
+      <p>CairoCinema, a Director Jaxxx production company in Orlando, Florida</p>
+      <p>All photography by Deandre Jackson</p>
       <p><a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a></p>
     </div>
   </footer>
+  <script>
+  {
+    const TO = 'directorjaxxx@gmail.com';
+    const form = document.getElementById('booking');
+    const status = document.getElementById('status');
+    const copy = document.getElementById('copy');
+    let request = '';
+
+    // Bookings start tomorrow, in the visitor's own time zone.
+    const day = new Date();
+    day.setDate(day.getDate() + 1);
+    form.date.min = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+
+    // Links such as index.html?for=Growth+plan#book choose the service for the visitor.
+    const choose = value => { form.plan.value = value; if (!form.plan.value) form.plan.selectedIndex = 0; };
+    const wanted = new URLSearchParams(location.search).get('for');
+    if (wanted) choose(wanted);
+    document.querySelectorAll('[data-book]').forEach(link => link.addEventListener('click', () => choose(link.dataset.book)));
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const v = Object.fromEntries(new FormData(form));
+      const when = new Date(v.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      request = [
+        'Name: ' + v.name,
+        'Business or project: ' + (v.business || 'Not given'),
+        'Email: ' + v.email,
+        'Phone: ' + (v.phone || 'Not given'),
+        'Needs: ' + v.plan,
+        'Preferred time: ' + when + ', ' + v.time.toLowerCase(),
+        'Notes: ' + (v.notes || 'None')
+      ].join('\r\n');
+      status.textContent = 'Your email app should open with the request filled in. Press send there to finish. The team confirms the time by reply. If nothing opened, copy the request and email it to ' + TO + '.';
+      copy.hidden = false;
+      copy.textContent = 'Copy the request';
+      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Booking request: ' + v.plan) + '&body=' + encodeURIComponent(request);
+    });
+
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(request); copy.textContent = 'Copied'; }
+      catch { status.textContent = request; }
+    });
+  }
+  </script>
 </body>
 </html>

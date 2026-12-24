@@ -7,7 +7,7 @@
   --ink: #06181d;
   --text: #f3ece0;
   --soft: #a9c6c9;
-  --amber: #f39a3d;
+  --amber: #2bd391;
   --display: "League Gothic", "Oswald", "Arial Narrow", Impact, sans-serif;
 }
 
@@ -34,14 +34,17 @@ p { max-width: 62ch; }
 .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: 1rem; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .nav a:hover, .nav a[aria-current] { text-decoration: underline; }
-.nav .home { font: 1.75rem/1 var(--display); }
+.nav .home { gap: 0.9rem; font: 2.75rem/1 var(--display); }
+.nav.front { justify-content: flex-end; }
+.nav .home img { width: 5.5rem; height: auto; padding: 0.4rem; background: var(--screen); }
+.nav a.button { min-height: 44px; padding: 0.4rem 1rem; }
 .nav div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 
 .button {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0.6rem 1.4rem;
   background: var(--amber); color: var(--ink); font-weight: 600; text-decoration: none; border-radius: 3px;
 }
-.button:hover { background: #ffb765; }
+.button:hover { background: #5fe5b2; }
 .lit .button { background: var(--velvet); color: var(--screen); }
 .lit .button:hover { background: var(--seat); }
 
@@ -53,14 +56,36 @@ p { max-width: 62ch; }
 /* The auditorium: his name on the lit screen, seats in front */
 .house { position: relative; overflow: hidden; background: radial-gradient(ellipse 75% 60% at 50% 42%, #1b6473 0%, var(--velvet) 45%, var(--house) 100%); }
 .screen {
-  display: grid; place-content: center; justify-items: center; text-align: center;
-  width: min(60rem, 100% - 2.5rem); aspect-ratio: 1.85; margin: 0.5rem auto 0; padding: 1rem;
-  background: var(--screen); color: var(--ink);
-  box-shadow: 0 0 9rem 1rem rgb(255 178 96 / 0.38);
+  display: grid; place-items: center; width: min(44rem, 100% - 2.5rem); margin: clamp(0.75rem, 2vw, 1.5rem) auto 0; padding: clamp(1rem, 2.5vw, 1.75rem);
+  background: var(--screen); box-shadow: 0 0 9rem 1rem rgb(255 178 96 / 0.38);
 }
-.screen h1 { font-size: clamp(3.6rem, 17vw, 13.5rem); line-height: 0.88; }
-.screen p { margin-top: 0.9em; font-size: clamp(1rem, 2.2vw, 1.5rem); }
+.screen img { display: block; width: min(88%, 30rem); height: auto; }
+.marquee { text-align: center; font-size: min(24.5vw, 24rem); line-height: 0.86; color: var(--screen); text-shadow: 0 0 5rem rgb(255 178 96 / 0.45); white-space: nowrap; }
+.offer { position: relative; display: grid; justify-items: center; text-align: center; padding-top: clamp(2rem, 5vw, 3.25rem); }
+.offer h2 { font-size: clamp(2.6rem, 6.4vw, 5rem); max-width: 22ch; }
 .seats { display: block; width: 100%; height: clamp(110px, 17vw, 210px); margin-top: clamp(1.5rem, 4vw, 3rem); }
+
+/* Reel, services and gallery */
+.reel { background: #000; }
+.reel video { display: block; width: 100%; max-height: 92vh; aspect-ratio: 16 / 9; background: #000; }
+.service { display: grid; }
+.service .copy { align-self: center; padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 5rem); }
+.service .copy p { margin-top: 1.25rem; }
+.service .price { font-size: 1.3rem; }
+.pics { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pics img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.pics img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.pics.tall { grid-template-columns: 1fr 1fr; }
+.pics.tall img { aspect-ratio: 4 / 5; }
+.pics.tall img:first-child { grid-column: auto; grid-row: 1 / 3; aspect-ratio: auto; }
+@media (min-width: 860px) { .service { grid-template-columns: 7fr 5fr; } .service.flip { grid-template-columns: 5fr 7fr; } .service.flip .pics { order: 2; } }
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 2.5rem; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+@media (min-width: 860px) {
+  .gallery { grid-template-columns: repeat(12, 1fr); grid-auto-rows: 25rem; }
+  .gallery img { aspect-ratio: auto; } .gallery .tall { grid-column: span 4; } .gallery .wide { grid-column: span 8; }
+}
+.more { margin-top: 1.5rem; }
 
 /* Story */
 .story { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); }
@@ -87,6 +112,14 @@ p { max-width: 62ch; }
 .film h2 { font-size: clamp(4.5rem, 24vw, 19rem); line-height: 0.85; }
 .film p { margin-top: 1.5rem; font-size: 1.2rem; }
 
+.offer p { margin-top: 1rem; font-size: 1.2rem; }
+.onset { display: grid; gap: 6px; margin-top: 3.5rem; }
+.onset img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 760px) { .onset { grid-template-columns: 1fr 2fr; } }
+.film .made { font-size: clamp(2.25rem, 5vw, 3.25rem); margin-top: 4rem; }
+.film .credits { margin-top: 1.5rem; }
+.film .credits dd { text-align: left; font-size: clamp(1.25rem, 2.6vw, 1.75rem); line-height: 1.2; }
+
 /* Business */
 .split { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
 .split .button { margin-top: 1.75rem; }
@@ -103,6 +136,7 @@ p { max-width: 62ch; }
 .price { font-weight: 600; font-size: 1.2rem; margin-top: 0.35rem; }
 .counts { display: flex; gap: 2.25rem; }
 .counts strong { display: block; font: 400 clamp(4rem, 9vw, 6.5rem)/0.85 var(--display); }
+.plan .button { margin-top: 1rem; }
 .plan ul { padding-left: 1.1rem; }
 .plan li + li { margin-top: 0.35rem; }
 .plan li::marker { color: var(--seat); }
@@ -125,7 +159,26 @@ button.button { border: 0; font: 600 1.0625rem/1.4 "Libre Franklin", system-ui, 
 #status:not(:empty) { margin-block: 1rem; white-space: pre-line; }
 @media (max-width: 560px) { form { grid-template-columns: 1fr; } }
 
+.roles { display: grid; gap: 3rem clamp(2rem, 6vw, 6rem); margin-top: 3rem; }
+.roles h3 { font-size: 2.4rem; margin-bottom: 1rem; color: var(--amber); }
+.roles dl { margin: 0; }
+.roles dl div { padding-block: 0.8rem; border-top: 1px solid var(--seat); }
+.roles dt { font: 1.7rem/1.1 var(--display); }
+.roles dd { margin: 0.25rem 0 0; color: var(--soft); }
+.lit .roles h3 { color: var(--seat); }
+.lit .roles dd { color: #33535b; }
+@media (min-width: 760px) { .roles { grid-template-columns: 1fr 1fr; } }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { padding: 0; font-weight: 600; margin-bottom: 0.5rem; }
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 0 1rem; }
+.check { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 400; }
+.check input { width: 1.25rem; min-height: 0; height: 1.25rem; flex: none; accent-color: var(--velvet); }
+
 footer { padding-block: 2.5rem; border-top: 1px solid var(--velvet); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; color: var(--soft); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+img[src*="set-direct"], img[src*="crew-camera"] { object-position: 50% 0; }
+img[src*="set-slate"] { object-position: 50% 12%; }
+img[src*="set-camera"] { object-position: 50% 14%; }
