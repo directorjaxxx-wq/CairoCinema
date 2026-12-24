@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CairoCinema — Director Jaxxx</title>
+  <meta name="description" content="CairoCinema, the home of Director Jaxxx's sizzle reel.">
+  <meta name="color-scheme" content="dark">
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --panel: #17191c;
+      --line: #2b2e33;
+      --text: #f1efea;
+      --muted: #a3a19b;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      min-height: 100vh;
+      padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem);
+      background: var(--bg);
+      color: var(--text);
+      font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    main { max-width: 60rem; margin: 0 auto; }
+
+    h1 {
+      font-size: clamp(2.5rem, 9vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .director {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 1.25rem;
+    }
+
+    section { margin-top: clamp(2.5rem, 7vw, 4.5rem); }
+
+    h2 { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; }
+
+    .reel {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 9;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Applies once a video or embed replaces the placeholder text. */
+    .reel:has(video, iframe) { padding: 0; overflow: hidden; }
+    .reel video, .reel iframe { width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CairoCinema</h1>
+      <p class="director">Director Jaxxx</p>
+    </header>
+
+    <section aria-labelledby="reel-title">
+      <h2 id="reel-title">Sizzle reel</h2>
+      <!-- Replace the <p> below with your <video> or YouTube/Vimeo <iframe>. -->
+      <div class="reel">
+        <p>Reel coming soon</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
