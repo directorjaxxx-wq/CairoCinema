@@ -195,3 +195,6 @@ img[src*="set-camera"] { object-position: 50% 14%; }
   .nav div { gap: 0.5rem; }
   .nav div a:not(.button), .nav div a.button { padding: 0.3rem 0.65rem; font-size: 0.95rem; }
 }
+/* The title's text box reaches over the menu, so keep the menu on top and let clicks pass the title */
+.nav { position: relative; z-index: 2; }
+.marquee { pointer-events: none; }
