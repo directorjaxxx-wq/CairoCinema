@@ -98,57 +98,11 @@
   <main>
     <section class="band velvet" id="call">
       <div class="wrap">
-        <h1 class="title">Book a free review call</h1>
-        <p style="margin-top:1.5rem">Choose an open time for a free one-hour phone call with the team. The call is booked right away.</p>
-        <iframe class="calendar" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ38dubQ1tSxeTLfU1JbqQnJObLxwvNIXJq7bR9NyQsBCGLEE3LqhyIIx2pJg0X2jB7xbMOLg0CF?gv=true" title="Open times for a free review call" loading="lazy"></iframe>
-        <p style="margin-top:1rem">If the calendar does not appear, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ38dubQ1tSxeTLfU1JbqQnJObLxwvNIXJq7bR9NyQsBCGLEE3LqhyIIx2pJg0X2jB7xbMOLg0CF?gv=true">open it in a new page</a>.</p>
-      </div>
-    </section>
-
-    <section class="band lit" id="request">
-      <div class="wrap story">
-        <div>
-          <h2>Request a shoot</h2>
-          <p style="margin-top:1.5rem">Fill in the form to request a date. The team will reply by email to confirm the time and the price. Nothing is booked until then.</p>
-          <p style="margin-top:1.25rem">Requests can also be sent to <a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a>.</p>
-        </div>
-        <form id="booking" novalidate>
-          <label for="name">Your name <input id="name" name="name" autocomplete="name" required></label>
-          <label for="business">Business or project (optional) <input id="business" name="business" autocomplete="organization"></label>
-          <label for="email">Email <input id="email" name="email" type="email" autocomplete="email" required></label>
-          <label for="phone">Phone (optional) <input id="phone" name="phone" type="tel" autocomplete="tel"></label>
-          <label for="date">Preferred day <input id="date" name="date" type="date" required></label>
-          <label for="time">Preferred time
-            <select id="time" name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
-          </label>
-          <label for="plan" class="full">Service
-            <select id="plan" name="plan" required>
-              <option value="">Choose a service</option>
-              <optgroup label="Small business">
-                                <option value="Starter plan">Starter, $499 a month</option>
-                <option value="Growth plan">Growth, $799 a month</option>
-                <option value="Pro plan">Pro, $1,299 a month</option>
-                <option value="Premium plan">Premium, $1,999 a month</option>
-              </optgroup>
-              <optgroup label="Models">
-                <option value="Model photo shoot">Photo shoot</option>
-                <option value="Model photo and video shoot">Photo and video shoot</option>
-              </optgroup>
-              <optgroup label="Events and one-off jobs">
-                <option value="Event photography">Event photography</option>
-                <option value="Event video">Event video</option>
-                <option value="Live stream">Live stream</option>
-                <option value="Something else">Something else</option>
-              </optgroup>
-            </select>
-          </label>
-          <label for="notes" class="full">Notes (optional) <textarea id="notes" name="notes" rows="4"></textarea></label>
-          <div class="full">
-            <button class="button" type="submit">Email this request</button>
-            <p id="status" role="status"></p>
-            <button class="button" type="button" id="copy" hidden>Copy the request</button>
-          </div>
-        </form>
+        <h1 class="title">Book CairoCinema</h1>
+        <p style="margin-top:1.5rem">Every shoot, plan and review starts with a free one-hour phone call. Choose an open time below and name the service you need. The team will confirm the shoot date and the price on the call.</p>
+        <p id="chosen" class="price" style="margin-top:1rem" hidden></p>
+        <iframe class="calendar" src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0bi70k59RO6uP2ZUku0CpcEKlSu4CcLPFlme2C4UjcoKv9B4ChDBEqdlFv3XPnI100Bg6ysmxj?gv=true" title="Open times for a CairoCinema booking call"></iframe>
+        <p style="margin-top:1rem">If the calendar does not appear, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0bi70k59RO6uP2ZUku0CpcEKlSu4CcLPFlme2C4UjcoKv9B4ChDBEqdlFv3XPnI100Bg6ysmxj?gv=true">open it in a new page</a>. Questions can be sent to <a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a>. The booking calendar is managed by Navi O's LLC.</p>
       </div>
     </section>
   </main>
@@ -162,57 +116,14 @@
   </footer>
   <script>
   {
-    const TO = 'directorjaxxx@gmail.com';
-    const form = document.getElementById('booking');
-    const status = document.getElementById('status');
-    const copy = document.getElementById('copy');
-    let request = '';
-
-    // Bookings start tomorrow, in the visitor's own time zone.
-    const day = new Date();
-    day.setDate(day.getDate() + 1);
-    form.date.min = [day.getFullYear(), day.getMonth() + 1, day.getDate()].map(n => String(n).padStart(2, '0')).join('-');
-
-    // Links such as book.html?for=Growth+plan choose the service for the visitor.
-    const choose = value => { form.plan.value = value; if (!form.plan.value) form.plan.selectedIndex = 0; };
+    // Buttons such as "Choose Growth" pass the service, so the page can remind the visitor what to enter.
+    const SERVICES = ['Starter plan', 'Growth plan', 'Pro plan', 'Premium plan', 'Model photo shoot', 'Event photography', 'Free visibility review'];
     const wanted = new URLSearchParams(location.search).get('for');
-    if (wanted) choose(wanted);
-
-    // A link the team can open to put the request on Google Calendar, in Orlando time.
-    const HOURS = { Morning: ['090000', '120000'], Afternoon: ['130000', '170000'], Evening: ['180000', '210000'] };
-    const calendarLink = v => {
-      const day = v.date.replaceAll('-', '');
-      const [from, to] = HOURS[v.time];
-      return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: 'Request: ' + v.plan + ' for ' + v.name, dates: day + 'T' + from + '/' + day + 'T' + to, ctz: 'America/New_York' });
-    };
-
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      const v = Object.fromEntries(new FormData(form));
-      const when = new Date(v.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-      request = [
-        'Name: ' + v.name,
-        'Business or project: ' + (v.business || 'Not given'),
-        'Email: ' + v.email,
-        'Phone: ' + (v.phone || 'Not given'),
-        'Needs: ' + v.plan,
-        'Preferred time: ' + when + ', ' + v.time.toLowerCase(),
-        'Notes: ' + (v.notes || 'None'),
-        '',
-        'For the CairoCinema team, add this request to Google Calendar:',
-        calendarLink(v)
-      ].join('\r\n');
-      status.textContent = 'Your email app should open with the request filled in. Press Send in that app to finish. The team will reply to confirm the time. If your email app did not open, copy the request and email it to ' + TO + '.';
-      copy.hidden = false;
-      copy.textContent = 'Copy the request';
-      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Booking request: ' + v.plan) + '&body=' + encodeURIComponent(request);
-    });
-
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(request); copy.textContent = 'Copied'; }
-      catch { status.textContent = request; }
-    });
+    if (SERVICES.includes(wanted)) {
+      const note = document.getElementById('chosen');
+      note.textContent = 'Enter this as the service: ' + wanted + '.';
+      note.hidden = false;
+    }
   }
   </script>
 </body>
