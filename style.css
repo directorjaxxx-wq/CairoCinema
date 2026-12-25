@@ -311,3 +311,13 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .pick { grid-template-columns: repeat(auto-fit, minmax(9.2rem, 1fr)); }
 .who .plate { display: table; margin: -1.35rem 0 1.5rem 1.25rem; position: relative; z-index: 4; padding: .3rem 1rem .4rem; background: var(--hue); color: #081012; font: 400 1.75rem/1.1 var(--display); border-radius: 4px; }
 .who .plate + .group { margin-top: 1.5rem; }
+
+/* Lesson groups that open on a tap */
+.more { margin-top: 1.75rem; border-top: 1px solid currentColor; padding-top: 1.25rem; }
+.more summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::after { content: "+"; margin-left: auto; font-size: 2rem; line-height: 1; }
+.more[open] summary::after { content: "\2212"; }
+.more summary .group { margin: 0; font-family: var(--display); font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; text-transform: none; }
+.more .count { font-size: 1rem; }
+.more .shorts { margin-top: 1.25rem; }
