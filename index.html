@@ -124,6 +124,11 @@
  ]
 }
   </script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Film School">
+  <meta name="theme-color" content="#04191e">
+  <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="house opening">
@@ -140,7 +145,7 @@
     <h1 class="marquee flashname">Film School <span>in a Flash</span></h1>
     <div class="wrap hello">
       <div class="helloscreen">
-        <video id="hello" playsinline preload="auto" poster="images/welcome.jpg" width="1920" height="1080" aria-label="Director Jaxxx says the lessons are completely free, tips are welcome, and there is no obligation"></video>
+        <video controlslist="nodownload" id="hello" playsinline preload="auto" poster="images/welcome.jpg" width="1920" height="1080" aria-label="Director Jaxxx says the lessons are completely free, tips are welcome, and there is no obligation"></video>
         <button type="button" class="button" id="hellosound" hidden>Tap for sound</button>
       </div>
       <p class="tip" hidden><a data-pay="cashapp" target="_blank" rel="noopener" href="https://cash.app/$NaviosHL">Tip $1 on Cash App</a> if you want to. Tips go to CairoCinema and aren't charitable donations.</p>
@@ -152,6 +157,7 @@
         <p>Director Jaxxx and his crew teach you one thing about film at a time. Made by CairoCinema.</p>
         <div class="actions">
           <a class="button" href="#lessons">Start watching</a>
+          <button type="button" class="button quiet" id="getapp" hidden>Get the app</button>
           <span class="tip" hidden><a class="button quiet" href="#tip">Help keep it free</a></span>
         </div>
         <p style="margin-top:1.25rem"><b>Follow Director Jaxxx:</b> <a href="https://www.youtube.com/@DIRECTORJAXXX">YouTube</a>, <a href="https://www.tiktok.com/@directorjaxxx">TikTok</a>, <a href="https://www.instagram.com/directorjaxx/">Instagram</a></p>
@@ -183,67 +189,67 @@
         <p class="plate">Director Jaxxx</p>
         <h3 class="group">Camera</h3>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" poster="images/film-school/15-rule-of-thirds.jpg?v=5" aria-label="Rule of Thirds"><source src="media/film-school/15-rule-of-thirds.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/15-rule-of-thirds.jpg?v=5" aria-label="Rule of Thirds"><source src="media/film-school/15-rule-of-thirds.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-the-rule-of-thirds">Rule of Thirds</a></h3><p>Where the eyes go in the frame.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/07-the-180-rule.jpg?v=5" aria-label="The 180 Rule"><source src="media/film-school/07-the-180-rule.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/07-the-180-rule.jpg?v=5" aria-label="The 180 Rule"><source src="media/film-school/07-the-180-rule.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-the-180-degree-rule">The 180 Rule</a></h3><p>Keep two people facing each other when you cut.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/09-high-or-low-angle.jpg?v=5" aria-label="High or Low Angle"><source src="media/film-school/09-high-or-low-angle.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/09-high-or-low-angle.jpg?v=5" aria-label="High or Low Angle"><source src="media/film-school/09-high-or-low-angle.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/high-angle-vs-low-angle-shot">High or Low Angle</a></h3><p>How camera height changes a character.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/10-shutter-speed.jpg?v=5" aria-label="Shutter Speed"><source src="media/film-school/10-shutter-speed.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/10-shutter-speed.jpg?v=5" aria-label="Shutter Speed"><source src="media/film-school/10-shutter-speed.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-shutter-speed-for-24-fps">Shutter Speed</a></h3><p>The setting for natural looking motion.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/30-blurry-background.jpg?v=5" aria-label="Blurry Background"><source src="media/film-school/30-blurry-background.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/30-blurry-background.jpg?v=5" aria-label="Blurry Background"><source src="media/film-school/30-blurry-background.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-get-a-blurry-background">Blurry Background</a></h3><p>Three ways to blur what&#x27;s behind your actor.</p>
             <p class="gear" data-find="50mm f1.8 lens" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop 50mm f/1.8 lenses</a></p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/05-slider-or-dolly.jpg?v=5" aria-label="Slider or Dolly"><source src="media/film-school/05-slider-or-dolly.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/05-slider-or-dolly.jpg?v=5" aria-label="Slider or Dolly"><source src="media/film-school/05-slider-or-dolly.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/slider-vs-dolly">Slider or Dolly</a></h3><p>Which one to use for a short move or a long one.</p>
             <p class="gear" data-find="camera slider" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop camera sliders</a></p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/39-build-a-camera.jpg?v=5" aria-label="Build a Camera"><source src="media/film-school/39-build-a-camera.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/39-build-a-camera.jpg?v=5" aria-label="Build a Camera"><source src="media/film-school/39-build-a-camera.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-are-the-parts-of-a-movie-camera">Build a Camera</a></h3><p>What the lens, filters and matte box each do to the picture.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/19-dolly-zoom.jpg?v=5" aria-label="Dolly Zoom"><source src="media/film-school/19-dolly-zoom.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/19-dolly-zoom.jpg?v=5" aria-label="Dolly Zoom"><source src="media/film-school/19-dolly-zoom.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-do-a-dolly-zoom">Dolly Zoom</a></h3><p>How to make the background stretch away.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/56-white-balance.jpg?v=5" aria-label="White Balance"><source src="media/film-school/56-white-balance.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/56-white-balance.jpg?v=5" aria-label="White Balance"><source src="media/film-school/56-white-balance.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-white-balance">White Balance</a></h3><p>Why does everybody look orange?</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/57-iso.jpg?v=5" aria-label="ISO"><source src="media/film-school/57-iso.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/57-iso.jpg?v=5" aria-label="ISO"><source src="media/film-school/57-iso.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-iso-on-a-camera">ISO</a></h3><p>Raise it last, not first.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/58-rack-focus.jpg?v=5" aria-label="Rack Focus"><source src="media/film-school/58-rack-focus.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/58-rack-focus.jpg?v=5" aria-label="Rack Focus"><source src="media/film-school/58-rack-focus.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-rack-focus">Rack Focus</a></h3><p>Move their eyes without moving the camera.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/59-shot-sizes.jpg?v=5" aria-label="Shot Sizes"><source src="media/film-school/59-shot-sizes.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/59-shot-sizes.jpg?v=5" aria-label="Shot Sizes"><source src="media/film-school/59-shot-sizes.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-are-the-basic-camera-shot-sizes">Shot Sizes</a></h3><p>Wide, medium and close up.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/60-the-dutch-angle.jpg?v=5" aria-label="The Dutch Angle"><source src="media/film-school/60-the-dutch-angle.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/60-the-dutch-angle.jpg?v=5" aria-label="The Dutch Angle"><source src="media/film-school/60-the-dutch-angle.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-dutch-angle">The Dutch Angle</a></h3><p>Tilt the camera when the world feels wrong.</p></li>
         </ul>
         <details class="more"><summary><span class="group">The story</span> <span class="count">4 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/41-the-logline.jpg?v=5" aria-label="The Logline"><source src="media/film-school/41-the-logline.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/41-the-logline.jpg?v=5" aria-label="The Logline"><source src="media/film-school/41-the-logline.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-write-a-logline">The Logline</a></h3><p>Your whole movie in one sentence.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/42-three-acts.jpg?v=5" aria-label="Three Acts"><source src="media/film-school/42-three-acts.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/42-three-acts.jpg?v=5" aria-label="Three Acts"><source src="media/film-school/42-three-acts.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-three-act-structure">Three Acts</a></h3><p>Set it up. Mess it up. Clean it up.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/43-show-dont-tell.jpg?v=5" aria-label="Show, Don&#x27;t Tell"><source src="media/film-school/43-show-dont-tell.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/43-show-dont-tell.jpg?v=5" aria-label="Show, Don&#x27;t Tell"><source src="media/film-school/43-show-dont-tell.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-does-show-dont-tell-mean">Show, Don&#x27;t Tell</a></h3><p>Write what the camera can see and hear.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/45-the-storyboard.jpg?v=5" aria-label="The Storyboard"><source src="media/film-school/45-the-storyboard.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/45-the-storyboard.jpg?v=5" aria-label="The Storyboard"><source src="media/film-school/45-the-storyboard.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-storyboard">The Storyboard</a></h3><p>Your movie as a comic strip.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Direct the scene</span> <span class="count">2 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/67-coverage.jpg?v=5" aria-label="Coverage"><source src="media/film-school/67-coverage.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/67-coverage.jpg?v=5" aria-label="Coverage"><source src="media/film-school/67-coverage.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-coverage-in-film">Coverage</a></h3><p>Get every angle your editor needs.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/68-eyelines.jpg?v=5" aria-label="Eyelines"><source src="media/film-school/68-eyelines.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/68-eyelines.jpg?v=5" aria-label="Eyelines"><source src="media/film-school/68-eyelines.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-match-eyelines">Eyelines</a></h3><p>Make two actors look at each other.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Jaxxx has thoughts</span> <span class="count">4 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/22-popcorn-theory.jpg?v=5" aria-label="Popcorn Theory"><source src="media/film-school/22-popcorn-theory.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/22-popcorn-theory.jpg?v=5" aria-label="Popcorn Theory"><source src="media/film-school/22-popcorn-theory.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-pace-a-movie">Popcorn Theory</a></h3><p>What butter teaches you about pacing.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/23-the-phone-guy.jpg?v=5" aria-label="The Phone Guy"><source src="media/film-school/23-the-phone-guy.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/23-the-phone-guy.jpg?v=5" aria-label="The Phone Guy"><source src="media/film-school/23-the-phone-guy.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/why-do-films-light-the-face">The Phone Guy</a></h3><p>Why eyes go to the brightest thing in the dark.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/24-trailers.jpg?v=5" aria-label="Trailers"><source src="media/film-school/24-trailers.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/24-trailers.jpg?v=5" aria-label="Trailers"><source src="media/film-school/24-trailers.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-makes-a-good-movie-trailer">Trailers</a></h3><p>A good one asks a question.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/28-the-explosion.jpg?v=5" aria-label="The Explosion"><source src="media/film-school/28-the-explosion.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/28-the-explosion.jpg?v=5" aria-label="The Explosion"><source src="media/film-school/28-the-explosion.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-raise-the-stakes-in-a-scene">The Explosion</a></h3><p>Why a hero should flinch.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Show your film</span> <span class="count">1 lesson</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/06-film-festivals.jpg?v=5" aria-label="Film Festivals"><source src="media/film-school/06-film-festivals.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/06-film-festivals.jpg?v=5" aria-label="Film Festivals"><source src="media/film-school/06-film-festivals.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-submit-a-film-to-festivals">Film Festivals</a></h3><p>How to submit a finished film.</p></li>
         </ul></details>
       </div>
@@ -256,88 +262,88 @@
         <p class="plate">Chilli Bowl</p>
         <h3 class="group">The basics</h3>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" poster="images/film-school/01-key-light.jpg?v=5" aria-label="Key Light"><source src="media/film-school/01-key-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/01-key-light.jpg?v=5" aria-label="Key Light"><source src="media/film-school/01-key-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-key-light">Key Light</a></h3><p>The main light on your actor, and where to put it.</p>
             <p class="gear" data-find="softbox light kit video" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop softbox lights</a></p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/02-fill-light.jpg?v=5" aria-label="Fill Light"><source src="media/film-school/02-fill-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/02-fill-light.jpg?v=5" aria-label="Fill Light"><source src="media/film-school/02-fill-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-fill-light">Fill Light</a></h3><p>How to soften shadows without losing the mood.</p>
             <p class="gear" data-find="led video light panel dimmable" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop LED panel lights</a></p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/03-backlight.jpg?v=5" aria-label="Backlight"><source src="media/film-school/03-backlight.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/03-backlight.jpg?v=5" aria-label="Backlight"><source src="media/film-school/03-backlight.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-backlight">Backlight</a></h3><p>Make your actor stand out from a dark background.</p>
             <p class="gear" data-find="hair light boom arm stand" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop hair lights with a boom arm</a></p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/25-three-lights.jpg?v=5" aria-label="Three Lights"><source src="media/film-school/25-three-lights.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/25-three-lights.jpg?v=5" aria-label="Three Lights"><source src="media/film-school/25-three-lights.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-set-up-three-point-lighting">Three Lights</a></h3><p>Key, fill and backlight working together.</p>
             <p class="gear" data-find="3 light softbox kit video" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop three-light kits</a></p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/16-golden-hour.jpg?v=5" aria-label="Golden Hour"><source src="media/film-school/16-golden-hour.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/16-golden-hour.jpg?v=5" aria-label="Golden Hour"><source src="media/film-school/16-golden-hour.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/when-is-golden-hour">Golden Hour</a></h3><p>When to film for soft, warm light.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/17-bounce-board.jpg?v=5" aria-label="Bounce Board"><source src="media/film-school/17-bounce-board.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/17-bounce-board.jpg?v=5" aria-label="Bounce Board"><source src="media/film-school/17-bounce-board.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-use-a-bounce-board">Bounce Board</a></h3><p>Fix harsh shadows with a white foam board.</p>
             <p class="gear" data-find="photography reflector 5 in 1" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop white foam board and reflectors</a></p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/04-the-gaffer.jpg?v=5" aria-label="The Gaffer"><source src="media/film-school/04-the-gaffer.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/04-the-gaffer.jpg?v=5" aria-label="The Gaffer"><source src="media/film-school/04-the-gaffer.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-does-a-gaffer-do">The Gaffer</a></h3><p>Who runs the lights on a film set.</p></li>
         </ul>
         <details class="more"><summary><span class="group">Light a face</span> <span class="count">10 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-05-loop-light.jpg?v=5" aria-label="Loop Light"><source src="media/film-school/chilli-05-loop-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-05-loop-light.jpg?v=5" aria-label="Loop Light"><source src="media/film-school/chilli-05-loop-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-loop-lighting">Loop Light</a></h3><p>The best place to start with a face.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-04-butterfly-light.jpg?v=5" aria-label="Butterfly Light"><source src="media/film-school/chilli-04-butterfly-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-04-butterfly-light.jpg?v=5" aria-label="Butterfly Light"><source src="media/film-school/chilli-04-butterfly-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-butterfly-lighting">Butterfly Light</a></h3><p>The old Hollywood look.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-06-split-light.jpg?v=5" aria-label="Split Light"><source src="media/film-school/chilli-06-split-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-06-split-light.jpg?v=5" aria-label="Split Light"><source src="media/film-school/chilli-06-split-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-split-lighting">Split Light</a></h3><p>Half bright, half gone.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/62-rembrandt-light.jpg?v=5" aria-label="Rembrandt Light"><source src="media/film-school/62-rembrandt-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/62-rembrandt-light.jpg?v=5" aria-label="Rembrandt Light"><source src="media/film-school/62-rembrandt-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-rembrandt-lighting">Rembrandt Light</a></h3><p>The little triangle under the eye.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/50-smart-side-dumb-side.jpg?v=5" aria-label="Smart Side, Dumb Side"><source src="media/film-school/50-smart-side-dumb-side.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/50-smart-side-dumb-side.jpg?v=5" aria-label="Smart Side, Dumb Side"><source src="media/film-school/50-smart-side-dumb-side.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-the-smart-side-of-the-face">Smart Side, Dumb Side</a></h3><p>Film from the shadow side.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-07-catchlight.jpg?v=5" aria-label="Catchlight"><source src="media/film-school/chilli-07-catchlight.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-07-catchlight.jpg?v=5" aria-label="Catchlight"><source src="media/film-school/chilli-07-catchlight.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-catchlight">Catchlight</a></h3><p>The spark that makes eyes look alive.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-08-the-kicker.jpg?v=5" aria-label="The Kicker"><source src="media/film-school/chilli-08-the-kicker.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-08-the-kicker.jpg?v=5" aria-label="The Kicker"><source src="media/film-school/chilli-08-the-kicker.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-kicker-light">The Kicker</a></h3><p>A bright edge down the cheek.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-19-light-dark-skin-right.jpg?v=5" aria-label="Light Dark Skin Right"><source src="media/film-school/chilli-19-light-dark-skin-right.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-19-light-dark-skin-right.jpg?v=5" aria-label="Light Dark Skin Right"><source src="media/film-school/chilli-19-light-dark-skin-right.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-light-dark-skin">Light Dark Skin Right</a></h3><p>Go big, go soft, come from the side.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-18-glasses-glare.jpg?v=5" aria-label="Glasses Glare"><source src="media/film-school/chilli-18-glasses-glare.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-18-glasses-glare.jpg?v=5" aria-label="Glasses Glare"><source src="media/film-school/chilli-18-glasses-glare.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-avoid-glare-on-glasses">Glasses Glare</a></h3><p>Think of a pool ball.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-09-monster-light.jpg?v=5" aria-label="Monster Light"><source src="media/film-school/chilli-09-monster-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-09-monster-light.jpg?v=5" aria-label="Monster Light"><source src="media/film-school/chilli-09-monster-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-underlighting-in-film">Monster Light</a></h3><p>Flashlight under the chin.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Shape the light</span> <span class="count">8 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-01-hard-or-soft-light.jpg?v=5" aria-label="Hard or Soft Light"><source src="media/film-school/chilli-01-hard-or-soft-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-01-hard-or-soft-light.jpg?v=5" aria-label="Hard or Soft Light"><source src="media/film-school/chilli-01-hard-or-soft-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/hard-light-vs-soft-light">Hard or Soft Light</a></h3><p>It&#x27;s all about size.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-02-light-fades-fast.jpg?v=5" aria-label="Light Fades Fast"><source src="media/film-school/chilli-02-light-fades-fast.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-02-light-fades-fast.jpg?v=5" aria-label="Light Fades Fast"><source src="media/film-school/chilli-02-light-fades-fast.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-light-falloff">Light Fades Fast</a></h3><p>Twice as far, one quarter of the light.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-03-diffusion.jpg?v=5" aria-label="Diffusion"><source src="media/film-school/chilli-03-diffusion.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-03-diffusion.jpg?v=5" aria-label="Diffusion"><source src="media/film-school/chilli-03-diffusion.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-diffuse-light-for-video">Diffusion</a></h3><p>Hang something thin and white.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-10-flags.jpg?v=5" aria-label="Flags"><source src="media/film-school/chilli-10-flags.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-10-flags.jpg?v=5" aria-label="Flags"><source src="media/film-school/chilli-10-flags.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-flag-in-film-lighting">Flags</a></h3><p>Black cloth that takes light away.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/63-negative-fill.jpg?v=5" aria-label="Negative Fill"><source src="media/film-school/63-negative-fill.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/63-negative-fill.jpg?v=5" aria-label="Negative Fill"><source src="media/film-school/63-negative-fill.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-negative-fill">Negative Fill</a></h3><p>Take light away to give a face shape.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-11-the-cookie.jpg?v=5" aria-label="The Cookie"><source src="media/film-school/chilli-11-the-cookie.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-11-the-cookie.jpg?v=5" aria-label="The Cookie"><source src="media/film-school/chilli-11-the-cookie.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-cookie-in-film-lighting">The Cookie</a></h3><p>Shadow patterns for a boring wall.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-12-gels.jpg?v=5" aria-label="Gels"><source src="media/film-school/chilli-12-gels.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-12-gels.jpg?v=5" aria-label="Gels"><source src="media/film-school/chilli-12-gels.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-are-lighting-gels">Gels</a></h3><p>Change the color of any light.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-14-stops-and-ratios.jpg?v=5" aria-label="Stops and Ratios"><source src="media/film-school/chilli-14-stops-and-ratios.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-14-stops-and-ratios.jpg?v=5" aria-label="Stops and Ratios"><source src="media/film-school/chilli-14-stops-and-ratios.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-lighting-ratio">Stops and Ratios</a></h3><p>What everybody means by a stop.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Light the scene</span> <span class="count">6 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-17-window-light.jpg?v=5" aria-label="Window Light"><source src="media/film-school/chilli-17-window-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-17-window-light.jpg?v=5" aria-label="Window Light"><source src="media/film-school/chilli-17-window-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-use-window-light-for-video">Window Light</a></h3><p>A giant soft light you already own.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-16-motivated-light.jpg?v=5" aria-label="Motivated Light"><source src="media/film-school/chilli-16-motivated-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-16-motivated-light.jpg?v=5" aria-label="Motivated Light"><source src="media/film-school/chilli-16-motivated-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-motivated-lighting">Motivated Light</a></h3><p>Ask the light what it&#x27;s supposed to be.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/64-practical-light.jpg?v=5" aria-label="Practical Light"><source src="media/film-school/64-practical-light.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/64-practical-light.jpg?v=5" aria-label="Practical Light"><source src="media/film-school/64-practical-light.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-practical-light">Practical Light</a></h3><p>The lamp we can see in the shot.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-15-high-key-low-key.jpg?v=5" aria-label="High Key, Low Key"><source src="media/film-school/chilli-15-high-key-low-key.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-15-high-key-low-key.jpg?v=5" aria-label="High Key, Low Key"><source src="media/film-school/chilli-15-high-key-low-key.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/high-key-vs-low-key-lighting">High Key, Low Key</a></h3><p>Same face, same chair, different movie.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/61-chiaroscuro.jpg?v=5" aria-label="Chiaroscuro"><source src="media/film-school/61-chiaroscuro.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/61-chiaroscuro.jpg?v=5" aria-label="Chiaroscuro"><source src="media/film-school/61-chiaroscuro.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-chiaroscuro-lighting">Chiaroscuro</a></h3><p>One strong light and deep shadows.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-13-warm-and-cool.jpg?v=5" aria-label="Warm and Cool"><source src="media/film-school/chilli-13-warm-and-cool.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-13-warm-and-cool.jpg?v=5" aria-label="Warm and Cool"><source src="media/film-school/chilli-13-warm-and-cool.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-mix-warm-and-cool-light">Warm and Cool</a></h3><p>Warm face, cool background.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Stay safe</span> <span class="count">2 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/53-c-stand-safety.jpg?v=5" aria-label="C-Stand Safety"><source src="media/film-school/53-c-stand-safety.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/53-c-stand-safety.jpg?v=5" aria-label="C-Stand Safety"><source src="media/film-school/53-c-stand-safety.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-set-up-a-c-stand-safely">C-Stand Safety</a></h3><p>Everybody goes home.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/chilli-20-dont-trip-the-breaker.jpg?v=5" aria-label="Don&#x27;t Trip the Breaker"><source src="media/film-school/chilli-20-dont-trip-the-breaker.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/chilli-20-dont-trip-the-breaker.jpg?v=5" aria-label="Don&#x27;t Trip the Breaker"><source src="media/film-school/chilli-20-dont-trip-the-breaker.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-many-lights-can-one-outlet-handle">Don&#x27;t Trip the Breaker</a></h3><p>Add up the watts before you plug in.</p></li>
         </ul></details>
       </div>
@@ -361,53 +367,53 @@
         <p class="plate">Elegant Effy the Editor</p>
         <h3 class="group">Start editing</h3>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" poster="images/film-school/36-proxies.jpg?v=5" aria-label="Proxies"><source src="media/film-school/36-proxies.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/36-proxies.jpg?v=5" aria-label="Proxies"><source src="media/film-school/36-proxies.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-use-proxies-in-davinci-resolve">Proxies</a></h3><p>Elegant Effy fixes stuttering video in about a minute.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/37-one-cut-four-apps.jpg?v=5" aria-label="One Cut, Four Apps"><source src="media/film-school/37-one-cut-four-apps.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/37-one-cut-four-apps.jpg?v=5" aria-label="One Cut, Four Apps"><source src="media/film-school/37-one-cut-four-apps.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-cut-a-mistake-out-of-a-video">One Cut, Four Apps</a></h3><p>Remove a mistake in Resolve, Premiere, CapCut and Avid.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/12-edit-for-free.jpg?v=5" aria-label="Edit for Free"><source src="media/film-school/12-edit-for-free.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/12-edit-for-free.jpg?v=5" aria-label="Edit for Free"><source src="media/film-school/12-edit-for-free.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/free-video-editing-software-davinci-resolve">Edit for Free</a></h3><p>What the free version of DaVinci Resolve can do.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/13-split-a-clip.jpg?v=5" aria-label="Split a Clip"><source src="media/film-school/13-split-a-clip.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/13-split-a-clip.jpg?v=5" aria-label="Split a Clip"><source src="media/film-school/13-split-a-clip.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-split-a-clip-in-davinci-resolve">Split a Clip</a></h3><p>Cut a clip in two in DaVinci Resolve.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/14-close-the-gap.jpg?v=5" aria-label="Close the Gap"><source src="media/film-school/14-close-the-gap.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/14-close-the-gap.jpg?v=5" aria-label="Close the Gap"><source src="media/film-school/14-close-the-gap.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-ripple-delete-in-davinci-resolve">Close the Gap</a></h3><p>Delete a clip and the hole it leaves.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/20-a-smooth-fade.jpg?v=5" aria-label="A Smooth Fade"><source src="media/film-school/20-a-smooth-fade.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/20-a-smooth-fade.jpg?v=5" aria-label="A Smooth Fade"><source src="media/film-school/20-a-smooth-fade.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-add-a-cross-dissolve-in-davinci-resolve">A Smooth Fade</a></h3><p>Add a cross dissolve in DaVinci Resolve.</p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/21-edit-faster.jpg?v=5" aria-label="Edit Faster"><source src="media/film-school/21-edit-faster.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/21-edit-faster.jpg?v=5" aria-label="Edit Faster"><source src="media/film-school/21-edit-faster.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-edit-faster-with-jkl-keys">Edit Faster</a></h3><p>Three keys that control playback.</p>
             <p class="gear" data-find="davinci resolve keyboard" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop editing keyboards</a></p></li>
         </ul>
         <details class="more"><summary><span class="group">Cuts</span> <span class="count">6 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/11-the-j-cut.jpg?v=5" aria-label="The J Cut"><source src="media/film-school/11-the-j-cut.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/11-the-j-cut.jpg?v=5" aria-label="The J Cut"><source src="media/film-school/11-the-j-cut.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-j-cut">The J Cut</a></h3><p>Let the audience hear the next scene first.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/26-the-invisible-cut.jpg?v=5" aria-label="The Invisible Cut"><source src="media/film-school/26-the-invisible-cut.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/26-the-invisible-cut.jpg?v=5" aria-label="The Invisible Cut"><source src="media/film-school/26-the-invisible-cut.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-cut-on-action">The Invisible Cut</a></h3><p>Hide a cut inside a movement.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/27-b-roll.jpg?v=5" aria-label="B Roll"><source src="media/film-school/27-b-roll.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/27-b-roll.jpg?v=5" aria-label="B Roll"><source src="media/film-school/27-b-roll.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-b-roll">B Roll</a></h3><p>Extra footage that adds detail and hides cuts.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/77-the-l-cut.jpg?v=5" aria-label="The L Cut"><source src="media/film-school/77-the-l-cut.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/77-the-l-cut.jpg?v=5" aria-label="The L Cut"><source src="media/film-school/77-the-l-cut.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-an-l-cut">The L Cut</a></h3><p>The picture changes, but the sound stays.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/78-the-jump-cut.jpg?v=5" aria-label="The Jump Cut"><source src="media/film-school/78-the-jump-cut.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/78-the-jump-cut.jpg?v=5" aria-label="The Jump Cut"><source src="media/film-school/78-the-jump-cut.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-avoid-a-jump-cut">The Jump Cut</a></h3><p>Same angle, with a piece missing.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/79-the-match-cut.jpg?v=5" aria-label="The Match Cut"><source src="media/film-school/79-the-match-cut.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/79-the-match-cut.jpg?v=5" aria-label="The Match Cut"><source src="media/film-school/79-the-match-cut.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-match-cut">The Match Cut</a></h3><p>A coin becomes the moon.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Keep it organized</span> <span class="count">4 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/74-folders-beginner.jpg?v=5" aria-label="Folders: Beginner"><source src="media/film-school/74-folders-beginner.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/74-folders-beginner.jpg?v=5" aria-label="Folders: Beginner"><source src="media/film-school/74-folders-beginner.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-organize-video-files">Folders: Beginner</a></h3><p>One project folder with five folders inside.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/75-folders-intermediate.jpg?v=5" aria-label="Folders: Intermediate"><source src="media/film-school/75-folders-intermediate.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/75-folders-intermediate.jpg?v=5" aria-label="Folders: Intermediate"><source src="media/film-school/75-folders-intermediate.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-name-video-project-files">Folders: Intermediate</a></h3><p>Never call it final.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/76-folders-advanced.jpg?v=5" aria-label="Folders: Advanced"><source src="media/film-school/76-folders-advanced.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/76-folders-advanced.jpg?v=5" aria-label="Folders: Advanced"><source src="media/film-school/76-folders-advanced.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-professional-editors-organize-footage">Folders: Advanced</a></h3><p>Checksums, proxies and clean handoffs.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/83-three-backups.jpg?v=5" aria-label="Three Backups"><source src="media/film-school/83-three-backups.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/83-three-backups.jpg?v=5" aria-label="Three Backups"><source src="media/film-school/83-three-backups.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-back-up-video-footage">Three Backups</a></h3><p>Three copies, two kinds of storage, one far away.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Finish the film</span> <span class="count">3 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/80-picture-lock.jpg?v=5" aria-label="Picture Lock"><source src="media/film-school/80-picture-lock.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/80-picture-lock.jpg?v=5" aria-label="Picture Lock"><source src="media/film-school/80-picture-lock.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-picture-lock">Picture Lock</a></h3><p>From first assembly to no more changes.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/81-correct-then-grade.jpg?v=5" aria-label="Correct, Then Grade"><source src="media/film-school/81-correct-then-grade.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/81-correct-then-grade.jpg?v=5" aria-label="Correct, Then Grade"><source src="media/film-school/81-correct-then-grade.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/color-correction-vs-color-grading">Correct, Then Grade</a></h3><p>Fix it first, then give it a mood.</p></li>
         </ul></details>
       </div>
@@ -419,14 +425,14 @@
         <div class="stage" data-who="sound"></div>
         <p class="plate">Isaiah</p>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" poster="images/film-school/08-room-tone.jpg?v=6" aria-label="Room Tone"><source src="media/film-school/08-room-tone.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/08-room-tone.jpg?v=6" aria-label="Room Tone"><source src="media/film-school/08-room-tone.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-room-tone">Room Tone</a></h3><p>Why you record 30 seconds of a quiet room.</p>
             <p class="gear" data-find="portable audio recorder" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop audio recorders</a></p></li>
-          <li><video controls playsinline preload="none" poster="images/film-school/29-snack-report.jpg?v=6" aria-label="Snack Report"><source src="media/film-school/29-snack-report.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/29-snack-report.jpg?v=6" aria-label="Snack Report"><source src="media/film-school/29-snack-report.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/why-quiet-moments-matter-in-sound-design">Snack Report</a></h3><p>Movie snacks, ranked by volume.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/65-get-the-mic-close.jpg?v=6" aria-label="Get the Mic Close"><source src="media/film-school/65-get-the-mic-close.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/65-get-the-mic-close.jpg?v=6" aria-label="Get the Mic Close"><source src="media/film-school/65-get-the-mic-close.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/where-to-put-a-microphone-for-video">Get the Mic Close</a></h3><p>A foot or two from the mouth.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/82-mix-the-voice-first.jpg?v=6" aria-label="Mix the Voice First"><source src="media/film-school/82-mix-the-voice-first.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/82-mix-the-voice-first.jpg?v=6" aria-label="Mix the Voice First"><source src="media/film-school/82-mix-the-voice-first.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-mix-dialogue-and-music">Mix the Voice First</a></h3><p>Everything else sits under the words.</p></li>
         </ul>
       </div>
@@ -439,27 +445,27 @@
         <p class="plate">The AD</p>
         <h3 class="group">Before the shoot</h3>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/44-one-page-one-minute.jpg?v=5" aria-label="One Page, One Minute"><source src="media/film-school/44-one-page-one-minute.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/44-one-page-one-minute.jpg?v=5" aria-label="One Page, One Minute"><source src="media/film-school/44-one-page-one-minute.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-many-pages-is-a-movie-script">One Page, One Minute</a></h3><p>Count your pages to guess your running time.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/46-the-shot-list.jpg?v=5" aria-label="The Shot List"><source src="media/film-school/46-the-shot-list.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/46-the-shot-list.jpg?v=5" aria-label="The Shot List"><source src="media/film-school/46-the-shot-list.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-make-a-shot-list">The Shot List</a></h3><p>Every shot you need, written down.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/47-scout-your-location.jpg?v=5" aria-label="Scout Your Location"><source src="media/film-school/47-scout-your-location.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/47-scout-your-location.jpg?v=5" aria-label="Scout Your Location"><source src="media/film-school/47-scout-your-location.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-scout-a-film-location">Scout Your Location</a></h3><p>What to check before the shoot day.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/49-the-call-sheet.jpg?v=5" aria-label="The Call Sheet"><source src="media/film-school/49-the-call-sheet.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/49-the-call-sheet.jpg?v=5" aria-label="The Call Sheet"><source src="media/film-school/49-the-call-sheet.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-call-sheet">The Call Sheet</a></h3><p>What everybody gets the night before.</p></li>
         </ul>
         <details class="more"><summary><span class="group">On set</span> <span class="count">5 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/18-the-slate.jpg?v=5" aria-label="The Slate"><source src="media/film-school/18-the-slate.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/18-the-slate.jpg?v=5" aria-label="The Slate"><source src="media/film-school/18-the-slate.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/why-do-they-clap-the-board-in-movies">The Slate</a></h3><p>Why they clap that board.</p>
             <p class="gear" data-find="film slate clapper board dry erase" hidden>Ad: <a rel="sponsored noopener" target="_blank">Shop film slates</a></p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/51-back-to-one.jpg?v=5" aria-label="Back to One"><source src="media/film-school/51-back-to-one.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/51-back-to-one.jpg?v=5" aria-label="Back to One"><source src="media/film-school/51-back-to-one.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-does-back-to-one-mean">Back to One</a></h3><p>Three calls you&#x27;ll hear on set.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/52-the-martini-shot.jpg?v=5" aria-label="The Martini Shot"><source src="media/film-school/52-the-martini-shot.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/52-the-martini-shot.jpg?v=5" aria-label="The Martini Shot"><source src="media/film-school/52-the-martini-shot.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-the-martini-shot">The Martini Shot</a></h3><p>The names of the last two shots of the day.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/54-apple-boxes.jpg?v=5" aria-label="Apple Boxes"><source src="media/film-school/54-apple-boxes.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/54-apple-boxes.jpg?v=5" aria-label="Apple Boxes"><source src="media/film-school/54-apple-boxes.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-an-apple-box">Apple Boxes</a></h3><p>Full, half, quarter and pancake.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/55-what-is-crafty.jpg?v=5" aria-label="What Is Crafty?"><source src="media/film-school/55-what-is-crafty.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/55-what-is-crafty.jpg?v=5" aria-label="What Is Crafty?"><source src="media/film-school/55-what-is-crafty.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-crafty-on-set">What Is Crafty?</a></h3><p>The snack table, and how it differs from lunch.</p></li>
         </ul></details>
       </div>
@@ -472,22 +478,22 @@
         <p class="plate">Naughty Nikki</p>
         <h3 class="group">Acting and blocking</h3>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/69-the-self-tape.jpg?v=5" aria-label="The Self Tape"><source src="media/film-school/69-the-self-tape.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/69-the-self-tape.jpg?v=5" aria-label="The Self Tape"><source src="media/film-school/69-the-self-tape.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-make-a-self-tape">The Self Tape</a></h3><p>Audition from home and look ready.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/70-hit-your-mark.jpg?v=5" aria-label="Hit Your Mark"><source src="media/film-school/70-hit-your-mark.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/70-hit-your-mark.jpg?v=5" aria-label="Hit Your Mark"><source src="media/film-school/70-hit-your-mark.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-hit-your-mark">Hit Your Mark</a></h3><p>Land in the light without looking down.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/71-act-smaller.jpg?v=5" aria-label="Act Smaller"><source src="media/film-school/71-act-smaller.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/71-act-smaller.jpg?v=5" aria-label="Act Smaller"><source src="media/film-school/71-act-smaller.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/acting-for-camera-vs-stage">Act Smaller</a></h3><p>Think it. Don&#x27;t push it.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/66-blocking.jpg?v=5" aria-label="Blocking"><source src="media/film-school/66-blocking.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/66-blocking.jpg?v=5" aria-label="Blocking"><source src="media/film-school/66-blocking.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-blocking-in-film">Blocking</a></h3><p>Where people move, and when.</p></li>
         </ul>
         <details class="more"><summary><span class="group">Posing</span> <span class="count">2 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" poster="images/film-school/38-how-to-pose.jpg?v=5" aria-label="How to Pose"><source src="media/film-school/38-how-to-pose.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" poster="images/film-school/38-how-to-pose.jpg?v=5" aria-label="How to Pose"><source src="media/film-school/38-how-to-pose.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-pose-for-photos">How to Pose</a></h3><p>Four small moves that make any photo look better.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/72-what-do-i-do-with-my-hands.jpg?v=5" aria-label="What Do I Do With My Hands?"><source src="media/film-school/72-what-do-i-do-with-my-hands.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/72-what-do-i-do-with-my-hands.jpg?v=5" aria-label="What Do I Do With My Hands?"><source src="media/film-school/72-what-do-i-do-with-my-hands.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-to-do-with-your-hands-in-photos">What Do I Do With My Hands?</a></h3><p>Soft hands with a job to do.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/73-find-your-jawline.jpg?v=5" aria-label="Find Your Jawline"><source src="media/film-school/73-find-your-jawline.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/73-find-your-jawline.jpg?v=5" aria-label="Find Your Jawline"><source src="media/film-school/73-find-your-jawline.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-pose-for-a-better-jawline">Find Your Jawline</a></h3><p>Forehead out, chin down a touch.</p></li>
         </ul></details>
       </div>
@@ -500,53 +506,53 @@
         <p class="plate">Anxious India</p>
         <h3 class="group">Budgets</h3>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-01-budgets-and-contracts.jpg?v=5" aria-label="Budgets and Contracts"><source src="media/film-school/india-01-budgets-and-contracts.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-01-budgets-and-contracts.jpg?v=5" aria-label="Budgets and Contracts"><source src="media/film-school/india-01-budgets-and-contracts.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-make-a-film-budget">Budgets and Contracts</a></h3><p>A list, a promise and a lion.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-02-save-ten-percent.jpg?v=5" aria-label="Save Ten Percent"><source src="media/film-school/india-02-save-ten-percent.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-02-save-ten-percent.jpg?v=5" aria-label="Save Ten Percent"><source src="media/film-school/india-02-save-ten-percent.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-contingency-in-a-film-budget">Save Ten Percent</a></h3><p>Rainy day money, kept safe.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-03-above-the-line.jpg?v=5" aria-label="Above the Line"><source src="media/film-school/india-03-above-the-line.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-03-above-the-line.jpg?v=5" aria-label="Above the Line"><source src="media/film-school/india-03-above-the-line.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/above-the-line-vs-below-the-line">Above the Line</a></h3><p>One line splits the budget in two.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-12-keep-your-receipts.jpg?v=5" aria-label="Keep Your Receipts"><source src="media/film-school/india-12-keep-your-receipts.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-12-keep-your-receipts.jpg?v=5" aria-label="Keep Your Receipts"><source src="media/film-school/india-12-keep-your-receipts.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-track-film-expenses">Keep Your Receipts</a></h3><p>Snap it, label it, save it.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-13-the-weekly-check.jpg?v=5" aria-label="The Weekly Check"><source src="media/film-school/india-13-the-weekly-check.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-13-the-weekly-check.jpg?v=5" aria-label="The Weekly Check"><source src="media/film-school/india-13-the-weekly-check.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-track-a-film-budget">The Weekly Check</a></h3><p>What we planned, and what we spent.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-18-make-it-cheaper.jpg?v=5" aria-label="Make It Cheaper"><source src="media/film-school/india-18-make-it-cheaper.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-18-make-it-cheaper.jpg?v=5" aria-label="Make It Cheaper"><source src="media/film-school/india-18-make-it-cheaper.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-make-a-movie-cheaper">Make It Cheaper</a></h3><p>Fewer places, fewer moves.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-19-save-for-the-end.jpg?v=5" aria-label="Save for the End"><source src="media/film-school/india-19-save-for-the-end.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-19-save-for-the-end.jpg?v=5" aria-label="Save for the End"><source src="media/film-school/india-19-save-for-the-end.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-does-post-production-cost">Save for the End</a></h3><p>There&#x27;s an after?</p></li>
         </ul>
         <details class="more"><summary><span class="group">Contracts and rights</span> <span class="count">10 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/48-get-it-in-writing.jpg?v=5" aria-label="Get It in Writing"><source src="media/film-school/48-get-it-in-writing.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/48-get-it-in-writing.jpg?v=5" aria-label="Get It in Writing"><source src="media/film-school/48-get-it-in-writing.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-releases-do-you-need-to-film">Get It in Writing</a></h3><p>The signed pages every film needs.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-04-the-deal-memo.jpg?v=5" aria-label="The Deal Memo"><source src="media/film-school/india-04-the-deal-memo.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-04-the-deal-memo.jpg?v=5" aria-label="The Deal Memo"><source src="media/film-school/india-04-the-deal-memo.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-deal-memo">The Deal Memo</a></h3><p>One small page that saves friendships.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-05-who-owns-the-movie.jpg?v=5" aria-label="Who Owns the Movie"><source src="media/film-school/india-05-who-owns-the-movie.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-05-who-owns-the-movie.jpg?v=5" aria-label="Who Owns the Movie"><source src="media/film-school/india-05-who-owns-the-movie.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/who-owns-the-rights-to-a-film">Who Owns the Movie</a></h3><p>Write it down before the work starts.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-06-filming-at-someones-place.jpg?v=5" aria-label="Filming at Someone&#x27;s Place"><source src="media/film-school/india-06-filming-at-someones-place.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-06-filming-at-someones-place.jpg?v=5" aria-label="Filming at Someone&#x27;s Place"><source src="media/film-school/india-06-filming-at-someones-place.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-location-release">Filming at Someone&#x27;s Place</a></h3><p>A permission slip for a place.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-07-faces-need-permission.jpg?v=5" aria-label="Faces Need Permission"><source src="media/film-school/india-07-faces-need-permission.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-07-faces-need-permission.jpg?v=5" aria-label="Faces Need Permission"><source src="media/film-school/india-07-faces-need-permission.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/do-you-need-permission-to-film-someone">Faces Need Permission</a></h3><p>Meet Gary. Gary needs to sign.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-08-using-music.jpg?v=5" aria-label="Using Music"><source src="media/film-school/india-08-using-music.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-08-using-music.jpg?v=5" aria-label="Using Music"><source src="media/film-school/india-08-using-music.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-license-music-for-a-film">Using Music</a></h3><p>Two parts, so two yeses.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-14-the-paper-trail.jpg?v=5" aria-label="The Paper Trail"><source src="media/film-school/india-14-the-paper-trail.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-14-the-paper-trail.jpg?v=5" aria-label="The Paper Trail"><source src="media/film-school/india-14-the-paper-trail.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-chain-of-title">The Paper Trail</a></h3><p>Prove the movie is really yours.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-15-holding-a-script.jpg?v=5" aria-label="Holding a Script"><source src="media/film-school/india-15-holding-a-script.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-15-holding-a-script.jpg?v=5" aria-label="Holding a Script"><source src="media/film-school/india-15-holding-a-script.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-a-script-option">Holding a Script</a></h3><p>Hold it now. Buy it later.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-17-names-on-the-screen.jpg?v=5" aria-label="Names on the Screen"><source src="media/film-school/india-17-names-on-the-screen.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-17-names-on-the-screen.jpg?v=5" aria-label="Names on the Screen"><source src="media/film-school/india-17-names-on-the-screen.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-make-film-credits">Names on the Screen</a></h3><p>Spell it right, and say thank you.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-20-movies-with-friends.jpg?v=5" aria-label="Movies with Friends"><source src="media/film-school/india-20-movies-with-friends.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-20-movies-with-friends.jpg?v=5" aria-label="Movies with Friends"><source src="media/film-school/india-20-movies-with-friends.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-split-ownership-of-a-film-with-friends">Movies with Friends</a></h3><p>Good paper keeps good friends.</p></li>
         </ul></details>
         <details class="more"><summary><span class="group">Your crew</span> <span class="count">4 lessons</span></summary>
         <ul class="shorts">
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-09-insurance.jpg?v=5" aria-label="Insurance"><source src="media/film-school/india-09-insurance.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-09-insurance.jpg?v=5" aria-label="Insurance"><source src="media/film-school/india-09-insurance.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/do-you-need-insurance-to-make-a-film">Insurance</a></h3><p>Like a hug, but paperwork.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-10-pay-day.jpg?v=5" aria-label="Pay Day"><source src="media/film-school/india-10-pay-day.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-10-pay-day.jpg?v=5" aria-label="Pay Day"><source src="media/film-school/india-10-pay-day.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-does-a-day-rate-work-in-film">Pay Day</a></h3><p>Agree on the hours, then pay on time.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-11-feed-your-crew.jpg?v=5" aria-label="Feed Your Crew"><source src="media/film-school/india-11-feed-your-crew.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-11-feed-your-crew.jpg?v=5" aria-label="Feed Your Crew"><source src="media/film-school/india-11-feed-your-crew.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/how-to-feed-a-film-crew">Feed Your Crew</a></h3><p>Count everyone, then add a few.</p></li>
-          <li><video controls playsinline preload="none" data-poster="images/film-school/india-16-pay-me-later.jpg?v=5" aria-label="Pay Me Later"><source src="media/film-school/india-16-pay-me-later.mp4" type="video/mp4"></video>
+          <li><video controlslist="nodownload" controls playsinline preload="none" data-poster="images/film-school/india-16-pay-me-later.jpg?v=5" aria-label="Pay Me Later"><source src="media/film-school/india-16-pay-me-later.mp4" type="video/mp4"></video>
             <h3><a href="/lessons/what-is-deferred-pay-in-film">Pay Me Later</a></h3><p>Later is not a day.</p></li>
         </ul></details>
       </div>

@@ -331,3 +331,16 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .hello .tip { margin: 0.75rem auto 0; max-width: 58rem; text-align: center; }
 @media (max-width: 699px) { .helloscreen .button { top: 0.35rem; left: 0.35rem; min-height: 0; padding: 0.4rem 0.7rem; font-size: 0.95rem; } }
 @media (prefers-reduced-motion: no-preference) { #hellosound { animation: hellopulse 1.4s ease-in-out infinite; } @keyframes hellopulse { 50% { transform: scale(1.07); } } }
+
+/* Our videos and pictures can't be dragged off or saved with a long press */
+img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+
+/* Get the app */
+.actions #getapp[hidden] { display: none; }
+.appbox { width: min(26rem, 100% - 2rem); margin: auto; padding: 1.75rem; border: 3px solid var(--screen); border-radius: 10px; background: var(--velvet); color: var(--text); }
+.appbox::backdrop { background: rgb(0 0 0 / 0.7); }
+.appbox img { display: block; width: 6rem; height: auto; border-radius: 1.25rem; }
+.appbox h2 { margin-top: 1rem; font-size: 2.75rem; color: var(--screen); }
+.appbox ol { margin: 0.75rem 0 1.25rem; padding-left: 1.4rem; }
+.appbox li + li { margin-top: 0.5rem; }
+.appbox .button { width: 100%; justify-content: center; text-align: center; }

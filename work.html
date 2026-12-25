@@ -103,6 +103,11 @@
  ]
 }
   </script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Film School">
+  <meta name="theme-color" content="#04191e">
+  <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="velvet">
@@ -131,7 +136,7 @@
 
   <main>
     <section class="reel" id="reel" aria-label="Sizzle reel">
-      <video controls playsinline preload="none" poster="images/reel-poster.jpg">
+      <video controlslist="nodownload" controls playsinline preload="none" poster="images/reel-poster.jpg">
         <source src="video/reel.mp4" type="video/mp4">
       </video>
     </section>

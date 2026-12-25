@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Film School in a Flash",
+  "short_name": "Film School",
+  "description": "Free film lessons in about a minute, from Director Jaxxx and his crew.",
+  "start_url": "/?from=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#04191e",
+  "theme_color": "#04191e",
+  "categories": ["education", "entertainment"],
+  "icons": [
+    { "src": "/images/app/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/app/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/images/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Lighting", "url": "/?from=app#chilli" },
+    { "name": "Editing", "url": "/?from=app#effy" },
+    { "name": "Directing", "url": "/?from=app#lessons" }
+  ]
+}
