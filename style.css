@@ -233,3 +233,6 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 @media (min-width: 960px) { .shorts { grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem; } }
 .shorts .gear { margin-top: 0.6rem; font-weight: 600; }
 .shorts .gear a { display: inline-block; padding-block: 0.35rem; }
+.tiplinks { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.tiplinks .button { margin-top: 0; }
+.tip [hidden] { display: none; }

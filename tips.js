@@ -1,0 +1,13 @@
+// Tip jar on the Tutorials page. Fill in either name, or both. While both are empty, the tip jar stays hidden.
+const CASHTAG = '';  // Cash App name without the $
+const PAYPALME = ''; // the name after paypal.me/
+const pay = {
+  cashapp: CASHTAG && 'https://cash.app/$' + CASHTAG + '/1',
+  paypal: PAYPALME && 'https://paypal.me/' + PAYPALME + '/1USD'
+};
+if (pay.cashapp || pay.paypal) {
+  document.querySelectorAll('.tip').forEach(e => { e.hidden = false; });
+  document.querySelectorAll('[data-pay]').forEach(a => {
+    if (pay[a.dataset.pay]) { a.href = pay[a.dataset.pay]; a.hidden = false; }
+  });
+}

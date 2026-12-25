@@ -98,6 +98,7 @@
       <h1>Film School in a Flash</h1>
       <div>
         <p>Free tutorials from Director Jaxxx. Each one teaches one thing about film in about 20 seconds.</p>
+        <p class="tip" hidden><a class="button" href="#tip">Help keep it free</a></p>
         <p id="gearnote" style="margin-top:1.25rem" hidden>Some lessons have gear links marked "Ad". As an Amazon Associate I earn from qualifying purchases, which helps keep the lessons free.</p>
       </div>
     </div>
@@ -209,6 +210,19 @@
         </ul>
       </div>
     </section>
+    <section class="band velvet tip" id="tip" hidden>
+      <div class="wrap story">
+        <h2>Help us keep this site free</h2>
+        <div>
+          <p class="lead">$1 is more than enough to keep us going here at CairoCinema.</p>
+          <p class="tiplinks">
+            <a class="button" data-pay="cashapp" target="_blank" rel="noopener" hidden>Cash App $1</a>
+            <a class="button quiet" data-pay="paypal" target="_blank" rel="noopener" hidden>PayPal $1</a>
+          </p>
+          <p>This is a tip to CairoCinema, not a charitable donation, so it isn't tax-deductible.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -225,5 +239,6 @@
     videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => { if (o !== v) o.pause(); })));
   </script>
   <script src="gear.js"></script>
+  <script src="tips.js"></script>
 </body>
 </html>
