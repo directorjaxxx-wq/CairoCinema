@@ -11,6 +11,17 @@
   const silent = () => { v.muted = true; v.play().then(() => ask('Tap for sound')).catch(() => ask('Play with sound')); };
   if (still) ask('Play with sound'); else addEventListener('load', () => { v.muted = false; v.play().then(heard).catch(silent); });
   b.addEventListener('click', restart);
+  // Where the browser held the sound back, the first tap or key press anywhere on the page turns it on.
+  // Links, buttons and lessons keep doing their own job.
+  let moved = false;
+  const first = (e) => {
+    if (loud || moved || v.paused || (e.target.closest && e.target.closest('a, button, video, summary, input'))) return;
+    if (e.type === 'keydown' && /^(Tab|Escape|Shift|Control|Alt|Meta)$/.test(e.key)) return;
+    v.muted = false; v.play().then(() => { v.currentTime = 0; heard(); }).catch(() => { v.muted = true; v.play().catch(() => {}); });
+  };
+  addEventListener('touchstart', () => { moved = false; }, { passive: true });
+  addEventListener('touchmove', () => { moved = true; }, { passive: true });
+  ['touchend', 'click', 'keydown'].forEach(t => addEventListener(t, first));
   v.addEventListener('click', () => { if (!loud || v.ended) restart(); else if (v.paused) v.play(); else v.pause(); });
   v.addEventListener('ended', () => { if (loud && window.countIt) window.countIt('done', 'welcome'); ask(loud ? 'Play again' : 'Play with sound'); });
   // Pause when it scrolls off screen, and when a lesson starts.

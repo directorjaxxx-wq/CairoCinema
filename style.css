@@ -329,4 +329,5 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .helloscreen .button { position: absolute; top: 0.6rem; left: 0.6rem; margin: 0; }
 .helloscreen .button[hidden] { display: none; }
 .hello .tip { margin: 0.75rem auto 0; max-width: 58rem; text-align: center; }
-@media (max-width: 699px) { .helloscreen .button { top: 0.35rem; left: 0.35rem; min-height: 0; padding: 0.3rem 0.6rem; font-size: 0.85rem; } }
+@media (max-width: 699px) { .helloscreen .button { top: 0.35rem; left: 0.35rem; min-height: 0; padding: 0.4rem 0.7rem; font-size: 0.95rem; } }
+@media (prefers-reduced-motion: no-preference) { #hellosound { animation: hellopulse 1.4s ease-in-out infinite; } @keyframes hellopulse { 50% { transform: scale(1.07); } } }
