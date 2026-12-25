@@ -262,3 +262,4 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .opening + main #lessons { padding-top: clamp(2.25rem, 5vw, 3.5rem); }
 .pitch h1.long { font-size: clamp(3rem, 7.5vw, 6.25rem); max-width: 17ch; }
 @media (max-width: 699px) { .school .screen { width: 8.5rem; padding: 0.5rem; } .school { gap: 1.1rem; padding-block: 1rem 2rem; } }
+.why { padding-block: clamp(2.5rem, 5vw, 4rem); }
