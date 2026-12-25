@@ -94,6 +94,7 @@
       const out = await res.json();
       if (out.ok) {
         const when = new Date(out.start);
+        if (window.countIt) window.countIt('booked', '/book');
         $('summary').textContent = `The CairoCinema team will call ${booking.phone.trim()} on ${longDay.format(when)} at ${clock.format(when)} Eastern Time about: ${booking.service}. A calendar invitation is on its way to ${booking.email.trim()}.`;
         $('pick').hidden = true; form.hidden = true; $('done').hidden = false;
         document.querySelectorAll('.month button, #days button').forEach((b) => { b.disabled = true; });

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Stats | CairoCinema</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main { background: var(--screen); color: var(--ink); min-height: 100vh; padding-block: 2.5rem 4rem; }
+h1 { font-size: 3.2rem; } h2 { font-size: 2rem; margin: 3rem 0 0.8rem; }
+form, .bar { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; margin-top: 1.5rem; }
+main input, main select, main button { font: inherit; min-height: 44px; padding: 0.4rem 0.9rem; border: 2px solid var(--velvet); border-radius: 3px; background: #fff; color: var(--ink); }
+main button { background: var(--velvet); color: var(--screen); font-weight: 600; cursor: pointer; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; margin-top: 1.8rem; }
+dl div { border-top: 3px solid var(--velvet); padding-top: 0.5rem; } dt { font-size: 0.95rem; } dd { margin: 0; font-size: 2.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 1rem; }
+th, td { text-align: right; padding: 0.5rem 0.7rem; border-bottom: 1px solid rgba(0,0,0,.18); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; } .two { display: grid; gap: 0 3rem; } @media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; } }
+label.own { display: flex; gap: 0.5rem; align-items: center; margin-top: 2.5rem; } label.own input { min-height: auto; width: 1.2rem; height: 1.2rem; } .note { margin-top: 0.6rem; font-size: 0.95rem; }
+@media print { form, .bar, .own { display: none !important; } }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+  <h1>CairoCinema stats</h1>
+  <form id="open"><label for="key">Stats key</label> <input id="key" type="password" autocomplete="current-password" required> <button>Open</button></form>
+  <p id="say" role="status" class="note"></p>
+  <div id="all" hidden>
+    <div class="bar"><label for="days">Show</label> <select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select> <button id="csv" type="button">Download for a spreadsheet</button> <button id="print" type="button">Print or save as PDF</button></div>
+    <dl id="top"></dl>
+    <h2>Lessons</h2><div class="scroll"><table id="lessons"></table></div><p class="note">Halfway and Finished show how many plays got that far. A low Halfway means the opening needs work. A low Finished means the lesson runs long.</p>
+    <div class="two"><div><h2>Where people come from</h2><table id="sources"></table></div><div><h2>Pages</h2><table id="pages"></table></div><div><h2>Countries</h2><table id="countries"></table></div><div><h2>Devices</h2><table id="devices"></table></div><div><h2>Button presses</h2><table id="clicks"></table></div><div><h2>Page views by day</h2><table id="byday"></table></div></div>
+  </div>
+  <label class="own"><input type="checkbox" id="own"> Don't count visits from this device</label>
+  <p class="note">Tick this on your own phone and computer, so your visits don't raise the numbers.</p>
+</div></main>
+<script>
+const $ = id => document.getElementById(id); let rows = [];
+const own = $('own'); try { own.checked = localStorage.getItem('nocount') === '1'; } catch (e) {}
+own.onchange = () => { try { own.checked ? localStorage.setItem('nocount', '1') : localStorage.removeItem('nocount'); } catch (e) { $('say').textContent = 'This browser would not save that choice.'; } };
+const sum = (f) => rows.filter(f).reduce((t, r) => t + r.n, 0), ev = e => sum(r => r.event === e), num = n => n.toLocaleString('en-US'), pct = (a, b) => b ? Math.min(100, Math.round(100 * a / b)) + '%' : '-';
+const group = (f, k) => { const m = {}; rows.filter(f).forEach(r => { m[r[k]] = (m[r[k]] || 0) + r.n; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+const table = (id, head, body) => { const t = $(id); t.replaceChildren(); const line = (cells, tag) => { const r = t.insertRow(); cells.forEach(c => { const x = document.createElement(tag); x.textContent = c; r.append(x); }); }; line(head, 'th'); body.length ? body.forEach(b => line(b, 'td')) : line(['Nothing yet', ...head.slice(1).map(() => '')], 'td'); };
+const nice = s => s.replace(/^\d+-/, '').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const CL = { tip: 'Tip button', gear: 'Gear links', book: 'Book a shoot', booked: 'Bookings sent', join: 'Join us', follow: 'Social links' };
+function draw() {
+  const view = r => r.event === 'view'; $('top').replaceChildren();
+  [['Page views', num(ev('view'))], ['Video plays', num(ev('play') + ev('replay'))], ['Watched to the end', pct(ev('done'), ev('play'))], ['Gear clicks', num(ev('gear'))], ['Tip clicks', num(ev('tip'))], ['Bookings', num(ev('booked'))]].forEach(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); $('top').append(d); });
+  const names = group(r => r.event === 'play', 'item');
+  table('lessons', ['Lesson', 'Plays', 'Halfway', 'Finished', 'Replays', 'Gear clicks'], names.map(([k, n]) => { const c = e => sum(r => r.item === k && r.event === e); return [nice(k), num(n), pct(c('p50'), n), pct(c('done'), n), num(c('replay')), num(c('gear'))]; }));
+  table('sources', ['Source', 'Page views', 'Plays'], group(view, 'source').map(([k, n]) => [k, num(n), num(sum(r => r.event === 'play' && r.source === k))]));
+  table('pages', ['Page', 'Views'], group(view, 'item').map(([k, n]) => [k === '/' ? 'Home' : nice(k.slice(1)), num(n)]));
+  let C; try { C = new Intl.DisplayNames('en', { type: 'region' }); } catch (e) {} const cn = k => { try { return k === '??' ? 'Unknown' : C.of(k); } catch (e) { return k; } };
+  table('countries', ['Country', 'Views'], group(view, 'country').slice(0, 12).map(([k, n]) => [cn(k), num(n)])); table('devices', ['Device', 'Views'], group(view, 'device').map(([k, n]) => [k, num(n)]));
+  table('clicks', ['Button', 'Presses'], Object.keys(CL).map(k => [CL[k], num(ev(k))])); table('byday', ['Day', 'Views'], group(view, 'day').sort((a, b) => b[0].localeCompare(a[0])).slice(0, 31).map(([k, n]) => [new Date(k + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), num(n)]));
+}
+let key = ''; try { key = sessionStorage.getItem('statskey') || ''; } catch (e) {}
+async function load() {
+  $('say').textContent = 'Loading...';
+  try {
+    const r = await fetch('/api/stats?days=' + $('days').value, { headers: { 'x-stats-key': key } });
+    if (r.status === 503) { $('say').textContent = 'The counters are not switched on yet. Finish the Cloudflare setup, then try again.'; return; }
+    if (r.status === 401) { $('say').textContent = 'That key did not match. Try again.'; return; }
+    if (!r.ok) throw 0; const d = await r.json(); rows = d.rows; try { sessionStorage.setItem('statskey', key); } catch (e) {}
+    $('open').hidden = true; $('open').style.display = 'none'; $('all').hidden = false; $('say').textContent = 'Counting from ' + new Date(d.from + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.'; draw();
+  } catch (e) { $('say').textContent = 'The stats did not load. Check your connection and try again.'; }
+}
+$('open').onsubmit = e => { e.preventDefault(); key = $('key').value; load(); }; $('days').onchange = load; $('print').onclick = () => print();
+$('csv').onclick = () => { const h = ['day', 'event', 'item', 'source', 'country', 'device', 'n'], a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[h, ...rows.map(r => h.map(k => r[k]))].map(l => l.join(',')).join('\n')], { type: 'text/csv' })); a.download = 'cairocinema-stats.csv'; a.click(); };
+if (key) load();
+</script>
+</body>
+</html>
