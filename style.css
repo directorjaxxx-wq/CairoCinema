@@ -297,7 +297,7 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .stage.den { grid-column: 1 / -1; height: 6.5rem; margin-top: 1rem; border: 0; border-radius: 0; background: none; border-bottom: 3px solid var(--seat); }
 .stage.den .actor { height: 70%; bottom: 2px; } .stage.den .say { top: 0; font-size: 1.1rem; }
 .soon { padding-block: clamp(3rem, 7vw, 5rem); } .soon .note { margin-top: 1.25rem; font-size: 1.15rem; }
-.is-jaxxx { --hue: #2bd391; } .is-effy { --hue: #ff5a4f; } .is-ad { --hue: #ff9a2e; } .is-nikki { --hue: #a45cf0; } .is-india { --hue: #ffc640; }
+.is-jaxxx { --hue: #2bd391; } .is-effy { --hue: #ff5a4f; } .is-ad { --hue: #ff9a2e; } .is-nikki { --hue: #a45cf0; } .is-india { --hue: #ff8fc0; }
 .pick .f-jaxxx { background-image: url(images/cast/jaxxx-face.webp); }
 .pick .f-effy { background-image: url(images/cast/effy-face.webp); }
 .pick .f-ad { background-image: url(images/cast/ad-face.webp); }
@@ -305,3 +305,9 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .pick .f-india { background-image: url(images/cast/india-face.webp); }
 .opening .flashname { font-size: min(12.6vw, 13.5rem); line-height: .95; padding-top: .12em; }
 @media (max-width: 699px) { .opening .flashname { font-size: 24vw; line-height: .9; } .flashname span { display: block; } }
+.is-chilli { --hue: #f0c446; } .is-sound { --hue: #96aabe; }
+.pick .f-chilli { background-image: url(images/cast/chilli-face.webp); }
+.pick .f-sound { background-image: url(images/cast/sound-face.webp); }
+.pick { grid-template-columns: repeat(auto-fit, minmax(9.2rem, 1fr)); }
+.who .plate { display: table; margin: -1.35rem 0 1.5rem 1.25rem; position: relative; z-index: 4; padding: .3rem 1rem .4rem; background: var(--hue); color: #081012; font: 400 1.75rem/1.1 var(--display); border-radius: 4px; }
+.who .plate + .group { margin-top: 1.5rem; }
