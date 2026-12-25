@@ -18,6 +18,7 @@
   document.querySelectorAll('video').forEach(v => {
     const name = () => ((v.currentSrc || '').split('/').pop() || 'video').replace(/\.\w+$/, '').replace(/[^a-z0-9 -]/gi, '-');
     if (v.autoplay && v.muted) return; // background video, nobody pressed play
+    if (v.id === 'hello') return; // starts by itself, so hello.js counts only the plays with sound
     let sent = new Set(), ends = 0;
     const once = (e) => { if (!sent.has(e)) { sent.add(e); send(e, name()); } };
     v.addEventListener('play', () => { if (ends && v.currentTime < 1) { if (ends === 1) send('replay', name()); ends++; } else once('play'); });

@@ -138,6 +138,13 @@
       </div>
     </nav>
     <h1 class="marquee flashname">Film School <span>in a Flash</span></h1>
+    <div class="wrap hello">
+      <div class="helloscreen">
+        <video id="hello" playsinline preload="auto" poster="images/welcome.jpg" width="1920" height="1080" aria-label="Director Jaxxx says the lessons are completely free, tips are welcome, and there is no obligation"></video>
+        <button type="button" class="button" id="hellosound" hidden>Tap for sound</button>
+      </div>
+      <p class="tip" hidden><a data-pay="cashapp" target="_blank" rel="noopener" href="https://cash.app/$NaviosHL">Tip $1 on Cash App</a> if you want to. Tips go to CairoCinema and aren't charitable donations.</p>
+    </div>
     <div class="wrap school">
       <div class="screen"><img src="images/logo.png" width="1280" height="962" alt="Director Jaxxx logo: a photographer with locs aiming a camera"></div>
       <div>
@@ -579,6 +586,7 @@
     const videos = document.querySelectorAll('.shorts video');
     videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => { if (o !== v) o.pause(); })));
   </script>
+  <script src="hello.js"></script>
   <script src="cast.js"></script>
   <script src="gear.js"></script>
   <script src="tips.js"></script>
