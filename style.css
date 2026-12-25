@@ -307,7 +307,7 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 @media (max-width: 699px) { .opening .flashname { font-size: 24vw; line-height: .9; } .flashname span { display: block; } }
 .is-chilli { --hue: #f0c446; } .is-sound { --hue: #96aabe; }
 .pick .f-chilli { background-image: url(images/cast/chilli-face.webp); }
-.pick .f-sound { background-image: url(images/cast/sound-face.webp); }
+.pick .f-sound { background-image: url(images/cast/sound-face.webp?v=2); }
 .pick { grid-template-columns: repeat(auto-fit, minmax(9.2rem, 1fr)); }
 .who .plate { display: table; margin: -1.35rem 0 1.5rem 1.25rem; position: relative; z-index: 4; padding: .3rem 1rem .4rem; background: var(--hue); color: #081012; font: 400 1.75rem/1.1 var(--display); border-radius: 4px; }
 .who .plate + .group { margin-top: 1.5rem; }

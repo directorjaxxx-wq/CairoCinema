@@ -17,7 +17,7 @@
     const who = stage.dataset.who, c = CAST[who]; if (!c) return;
     const actor = document.createElement('div'), skin = document.createElement('div'), say = document.createElement('p');
     actor.className = 'actor'; skin.className = 'skin'; say.className = 'say';
-    skin.style.backgroundImage = `url(/images/cast/${who}.webp)`; skin.style.backgroundSize = `${c.n * 100}% 100%`;
+    skin.style.backgroundImage = `url(/images/cast/${who}.webp?v=2)`; skin.style.backgroundSize = `${c.n * 100}% 100%`;
     skin.style.aspectRatio = `${c.w} / ${c.h || 600}`;
     actor.append(skin); stage.append(actor, say); stage.setAttribute('aria-hidden', 'true');
     const a = { who, c, stage, actor, skin, say, x: .5, to: .5, wait: 1 + Math.random(), step: 0, line: 0, dir: 1, frame: -1, blink: 2 + Math.random() * 3, on: false, mess: who === 'nikki' };
