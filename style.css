@@ -263,3 +263,8 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .pitch h1.long { font-size: clamp(3rem, 7.5vw, 6.25rem); max-width: 17ch; }
 @media (max-width: 699px) { .school .screen { width: 8.5rem; padding: 0.5rem; } .school { gap: 1.1rem; padding-block: 1rem 2rem; } }
 .why { padding-block: clamp(2.5rem, 5vw, 4rem); }
+
+.upnext{max-width:24rem;margin-inline:auto;display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;margin-top:1rem}
+.upnext p{margin:0;width:100%;font-weight:600}
+.upnext button{background:none;border:0;padding:.5rem;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;display:none}
+.upnext.on button{display:inline-block}
