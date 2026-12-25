@@ -1,5 +1,5 @@
 {
-  // The booking script in the Navi O's LLC Google account. It lists open times and adds bookings to the calendar.
+  // The booking script in the Director Jaxxx Google account. It lists open times and adds bookings to the calendar.
   const API = 'BOOKING_URL';
   const ZONE = 'America/New_York';
   const $ = (id) => document.getElementById(id);
