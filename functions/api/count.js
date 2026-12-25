@@ -1,13 +1,15 @@
 // Adds one to a daily count. It saves totals only: no names, no IP addresses, no cookies.
 // Needs a D1 database bound to this Pages project as DB. Without it, nothing is counted and the site works as usual.
 const EVENTS = new Set(['view', 'play', 'p25', 'p50', 'p75', 'done', 'replay', 'tip', 'gear', 'join', 'book', 'booked', 'follow']);
-const SOURCES = [['metaad', 'Meta ad'], ['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['youtu', 'YouTube'], ['facebook', 'Facebook'], ['fb.', 'Facebook'], ['google', 'Google'], ['bing', 'Bing'], ['duckduckgo', 'DuckDuckGo'], ['t.co', 'X']];
+const SOURCES = [['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['youtu', 'YouTube'], ['facebook', 'Facebook'], ['fb.', 'Facebook'], ['google', 'Google'], ['bing', 'Bing'], ['duckduckgo', 'DuckDuckGo'], ['t.co', 'X']];
 export const TABLE = 'CREATE TABLE IF NOT EXISTS counts (day TEXT, event TEXT, item TEXT, source TEXT, country TEXT, device TEXT, n INTEGER, PRIMARY KEY (day, event, item, source, country, device))';
 let ready = false;
 
 export function sourceName(from) {
   const s = String(from || '').toLowerCase();
   if (!s) return 'Direct';
+  // Ad links carry their own code: ?from=ad-meta-keylight-fb is saved as "Ad: meta keylight fb".
+  if (s.startsWith('ad-')) return /^ad-(meta|youtube|tiktok|google)-[a-z0-9-]{1,40}$/.test(s) ? 'Ad: ' + s.slice(3).replace(/-+/g, ' ').trim() : 'Ad: unknown';
   const hit = SOURCES.find(([part]) => s.includes(part));
   return hit ? hit[1] : 'Other';
 }

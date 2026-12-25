@@ -28,7 +28,9 @@ label.own { display: flex; gap: 0.5rem; align-items: center; margin-top: 2.5rem;
     <div class="bar"><label for="days">Show</label> <select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select> <button id="csv" type="button">Download for a spreadsheet</button> <button id="print" type="button">Print or save as PDF</button></div>
     <dl id="top"></dl>
     <h2>Lessons</h2><div class="scroll"><table id="lessons"></table></div><p class="note">Halfway and Finished show how many plays got that far. A low Halfway means the opening needs work. A low Finished means the lesson runs long.</p>
-    <div class="two"><div><h2>Where people come from</h2><table id="sources"></table></div><div><h2>Pages</h2><table id="pages"></table></div><div><h2>Countries</h2><table id="countries"></table></div><div><h2>Devices</h2><table id="devices"></table></div><div><h2>Button presses</h2><table id="clicks"></table></div><div><h2>Page views by day</h2><table id="byday"></table></div></div>
+    <h2>Ads</h2><div class="scroll"><table id="ads"></table></div><p class="note">Each ad has its own code, so you can see which one sends people and what they do next.</p>
+    <h2>Where people come from</h2><div class="scroll"><table id="sources"></table></div>
+    <div class="two"><div><h2>Pages</h2><table id="pages"></table></div><div><h2>Countries</h2><table id="countries"></table></div><div><h2>Devices</h2><table id="devices"></table></div><div><h2>Button presses</h2><table id="clicks"></table></div><div><h2>Page views by day</h2><table id="byday"></table></div></div>
   </div>
   <label class="own"><input type="checkbox" id="own"> Don't count visits from this device</label>
   <p class="note">Tick this on your own phone and computer, so your visits don't raise the numbers.</p>
@@ -47,7 +49,10 @@ function draw() {
   [['Page views', num(ev('view'))], ['Video plays', num(ev('play') + ev('replay'))], ['Watched to the end', pct(ev('done'), ev('play'))], ['Gear clicks', num(ev('gear'))], ['Tip clicks', num(ev('tip'))], ['Bookings', num(ev('booked'))]].forEach(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); $('top').append(d); });
   const names = group(r => r.event === 'play', 'item');
   table('lessons', ['Lesson', 'Plays', 'Halfway', 'Finished', 'Replays', 'Gear clicks'], names.map(([k, n]) => { const c = e => sum(r => r.item === k && r.event === e); return [nice(k), num(n), pct(c('p50'), n), pct(c('done'), n), num(c('replay')), num(c('gear'))]; }));
-  table('sources', ['Source', 'Page views', 'Plays'], group(view, 'source').map(([k, n]) => [k, num(n), num(sum(r => r.event === 'play' && r.source === k))]));
+  const flow = names => names.map(([k, n]) => { const c = e => sum(r => r.source === k && r.event === e); return [k, num(n), num(c('play')), pct(c('done'), c('play')), num(c('follow')), num(c('tip')), num(c('join')), num(c('booked'))]; });
+  const head = ['Page views', 'Plays', 'Finished', 'Social clicks', 'Tip clicks', 'Join clicks', 'Bookings'], from = group(view, 'source');
+  table('ads', ['Ad', ...head], flow(from.filter(([k]) => k.startsWith('Ad: ')).map(([k, n]) => [k, n])));
+  table('sources', ['Source', ...head], flow(from));
   table('pages', ['Page', 'Views'], group(view, 'item').map(([k, n]) => [k === '/' ? 'Home (tutorials)' : nice(k.slice(1)), num(n)]));
   let C; try { C = new Intl.DisplayNames('en', { type: 'region' }); } catch (e) {} const cn = k => { try { return k === '??' ? 'Unknown' : C.of(k); } catch (e) { return k; } };
   table('countries', ['Country', 'Views'], group(view, 'country').slice(0, 12).map(([k, n]) => [cn(k), num(n)])); table('devices', ['Device', 'Views'], group(view, 'device').map(([k, n]) => [k, num(n)]));
