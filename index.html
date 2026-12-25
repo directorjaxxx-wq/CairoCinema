@@ -148,7 +148,25 @@
         <video controlslist="nodownload" id="hello" playsinline preload="auto" poster="images/welcome.jpg" width="1920" height="1080" aria-label="Director Jaxxx says the lessons are completely free, tips are welcome, and there is no obligation"></video>
         <button type="button" class="button" id="hellosound" hidden>Tap for sound</button>
       </div>
-      <p class="tip" hidden><a data-pay="cashapp" target="_blank" rel="noopener" href="https://cash.app/$NaviosHL">Tip $1 on Cash App</a> if you want to. Tips go to CairoCinema and aren't charitable donations.</p>
+      <section class="club" id="club" aria-labelledby="clubhi">
+        <div>
+          <h2 id="clubhi" tabindex="-1">Know when new lessons drop</h2>
+          <p id="clubtext">Sign up free and we'll email you when new lessons and shows come out. Been here before? Use the same email.</p>
+          <form novalidate>
+            <div><label for="clubname">First name (optional)</label><input id="clubname" name="name2" autocomplete="given-name" maxlength="40"></div>
+            <div><label for="clubemail">Email</label><input id="clubemail" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+            <div class="trap" aria-hidden="true"><label for="clubweb">Leave this empty</label><input id="clubweb" name="website" tabindex="-1" autocomplete="off"></div>
+            <button class="button">Sign me up</button>
+            <p class="small">By signing up, you agree to get emails from Film School in a Flash. You can <a href="/leave">stop them</a> any time. Ages 13 and up. <a href="/privacy">Privacy</a></p>
+          </form>
+          <p role="status" class="small"></p>
+          <p id="clubout" class="small" hidden><button type="button" id="clubnot">Not you?</button> <a href="/leave">Stop the emails</a></p>
+        </div>
+        <div class="tip clubtip" hidden>
+          <a class="button" data-pay="cashapp" target="_blank" rel="noopener" href="https://cash.app/$NaviosHL">Cash App $1</a>
+          <p class="small">Only if you want to. Tips keep the lessons free. They go to CairoCinema and aren't charitable donations. We also give our time to <a href="/lights-camera-literature">Lights Camera Literature</a>, a Maryland nonprofit.</p>
+        </div>
+      </section>
     </div>
     <div class="wrap school">
       <div class="screen"><img src="images/logo.png" width="1280" height="962" alt="Director Jaxxx logo: a photographer with locs aiming a camera"></div>
@@ -593,6 +611,7 @@
     videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => { if (o !== v) o.pause(); })));
   </script>
   <script src="hello.js"></script>
+  <script src="list.js"></script>
   <script src="cast.js"></script>
   <script src="gear.js"></script>
   <script src="tips.js"></script>

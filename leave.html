@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop the emails | Film School in a Flash</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Stop emails from Film School in a Flash.">
+  <meta property="og:title" content="Stop the emails">
+  <meta property="og:description" content="Stop emails from Film School in a Flash.">
+  <meta property="og:image" content="https://cairocinema.pages.dev/images/reel-poster.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CairoCinema">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Deandre Jackson">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Film School">
+  <meta name="theme-color" content="#04191e">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="velvet">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="home" href="/"><span>CairoCinema</span><img src="images/logo.png" width="1280" height="962" alt="Director Jaxxx"></a>
+      <div>
+        <a href="/">Film School in a Flash</a>
+        <a href="/work">Work</a>
+        <a href="/business">Business plans</a>
+        <a href="/about">About us</a>
+        <a href="/join">Join us</a>
+        <a class="button" href="/book">Book a shoot</a>
+      </div>
+    </nav>
+    <div class="wrap split pitch">
+      <h1>Stop the emails</h1>
+      <div><p>Type the email you signed up with and we'll stop. The lessons stay free either way.</p></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band lit">
+      <div class="wrap">
+        <form id="leave" novalidate style="max-width:32rem;grid-template-columns:1fr">
+          <div><label for="bye">Email</label><input id="bye" name="email" type="email" autocomplete="email" required></div>
+          <button class="button" style="justify-self:start">Stop the emails</button>
+        </form>
+        <p id="byesay" role="status" style="margin-top:1rem"></p>
+      </div>
+    </section>
+    <script>
+    (() => {
+      const f = document.getElementById('leave'), say = document.getElementById('byesay');
+      f.addEventListener('submit', async e => {
+        e.preventDefault(); const email = f.email.value.trim();
+        if (!email || !f.email.checkValidity()) { say.textContent = 'Check your email address and try again.'; f.email.focus(); return; }
+        say.textContent = 'Working on it...';
+        try {
+          const r = await fetch('/api/list', { method: 'POST', body: JSON.stringify({ act: 'leave', email }) }); if (!r.ok) throw 0;
+          try { localStorage.removeItem('member'); } catch (x) {}
+          f.hidden = true; f.style.display = 'none'; say.textContent = 'Done. If that email was on our list, we won\u2019t send it anything else.';
+        } catch (x) { say.textContent = 'That didn\u2019t go through. Try again, or email directorjaxxx@gmail.com and we\u2019ll take you off.'; }
+      });
+    })();
+    </script>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>CairoCinema (Cairo Cinema) is the production company of director Deandre Jackson in Orlando, Florida. It operates under Navi O's LLC of Livonia, Michigan.</p>
+      <p>All photography is by Deandre Jackson.</p>
+      <p>Our why: we want young people to learn film even if they can't pay for film school. We also give our time to <a href="/lights-camera-literature">Lights Camera Literature</a>, a Maryland nonprofit.</p>
+      <p><a href="https://cash.app/$NaviosHL" data-pay="cashapp" target="_blank" rel="noopener">Tip us on Cash App</a> to keep the lessons free. Tips go to CairoCinema and aren't charitable donations.</p>
+      <p>Film School in a Flash: <a href="https://www.youtube.com/@DIRECTORJAXXX">YouTube</a>, <a href="https://www.tiktok.com/@filmschoolinaflash">TikTok</a>, <a href="https://www.instagram.com/filmschoolinaflash/">Instagram</a>, <a href="https://www.facebook.com/filmschoolinaflash">Facebook</a></p>
+      <p>Director Jaxxx: <a href="https://www.tiktok.com/@directorjaxxx">TikTok</a>, <a href="https://www.instagram.com/directorjaxx/">Instagram</a></p>
+      <p><a href="mailto:directorjaxxx@gmail.com">directorjaxxx@gmail.com</a></p>
+      <p><a href="/privacy">Privacy</a></p>
+    </div>
+  </footer>
+  <script src="count.js" defer></script>
+</body>
+</html>
