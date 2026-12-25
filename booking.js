@@ -1,6 +1,6 @@
 {
   // The booking script in the Director Jaxxx Google account. It lists open times and adds bookings to the calendar.
-  const API = 'BOOKING_URL';
+  const API = 'https://script.google.com/macros/s/AKfycbwgys2FM_DbyqIoqsz56PAQhSViRWgbA3fKEsLylFnTgY8wHbcWYP-Anw6DU1Y5QOc3ug/exec';
   const ZONE = 'America/New_York';
   const $ = (id) => document.getElementById(id);
   const fmt = (o) => new Intl.DateTimeFormat('en-US', { timeZone: ZONE, ...o });
