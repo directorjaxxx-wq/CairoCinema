@@ -221,3 +221,4 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .booker .bad { outline: 3px solid #b3261e; outline-offset: 1px; }
 .trap { position: absolute; left: -200vw; }
 @media (min-width: 860px) { .booker { grid-template-columns: 1fr 1fr; } }
+.booker td button:disabled, .booker td button:disabled:hover { opacity: 0.35; cursor: default; }
