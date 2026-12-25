@@ -1,5 +1,5 @@
 // Tip jar on the Tutorials page. Fill in either name, or both. While both are empty, the tip jar stays hidden.
-const CASHTAG = '';  // Cash App name without the $
+const CASHTAG = 'NaviOsHL';  // Cash App name without the $
 const PAYPALME = ''; // the name after paypal.me/
 const pay = {
   cashapp: CASHTAG && 'https://cash.app/$' + CASHTAG + '/1',
