@@ -18,13 +18,13 @@
 
   const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /android/i.test(ua);
   const inside = /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua);   // the small browsers inside social apps can't install
-  const steps = inside ? ['Tap the menu (three dots) at the top of this screen.', `Choose to open the page in ${ios ? 'Safari' : 'Chrome'} or your browser.`, 'Tap "Get the app" again there.']
-    : ios ? ['Tap the Share button (a square with an arrow pointing up).', 'Scroll down and tap "Add to Home Screen".', 'Tap "Add".']
-    : android ? ['Open your browser menu (three dots).', 'Tap "Install app" or "Add to Home screen".', 'Tap "Install".']
-    : /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua) ? ['Open the File menu at the top of your screen.', 'Click "Add to Dock".', 'Click "Add".']
-    : ['Open this site in Chrome or Edge.', 'Click the install icon at the right end of the address bar.', 'Click "Install".'];
+  const steps = inside ? ['Menu', `Open in ${ios ? 'Safari' : 'Chrome'}`, 'Get the app']
+    : ios ? ['Menu (•••)', 'Share', 'More', 'Add to Home Screen']
+    : android ? ['Menu (three dots)', 'Install app or Add to Home screen', 'Install']
+    : /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua) ? ['File', 'Add to Dock', 'Add']
+    : ['Open in Chrome or Edge', 'Install icon in the address bar', 'Install'];
   const box = document.createElement('dialog'); box.className = 'appbox'; box.setAttribute('aria-labelledby', 'apphow');
-  box.innerHTML = '<img src="/images/app/icon-192.png" width="96" height="96" alt=""><h2 id="apphow">Get the app</h2><ol></ol><form method="dialog"><button class="button">Got it</button></form>';
+  box.innerHTML = '<img src="/images/app/icon-192.png" width="96" height="96" alt=""><h2 id="apphow">Get the app</h2><ol></ol><p>Good luck out there!</p><form method="dialog"><button class="button">Got it</button></form>';
   steps.forEach(s => { const li = document.createElement('li'); li.textContent = s; box.querySelector('ol').append(li); });
   document.body.append(box);
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
