@@ -268,3 +268,40 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .upnext p{margin:0;width:100%;font-weight:600}
 .upnext button{background:none;border:0;padding:.5rem;font:inherit;color:inherit;text-decoration:underline;cursor:pointer;display:none}
 .upnext.on button{display:inline-block}
+
+/* The crew: every teacher has a section, and stays in it */
+.castbar { background: var(--house); padding-block: 1.5rem 2.5rem; }
+.castbar h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.castbar .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .5rem 1.5rem; }
+.castbar button { background: none; border: 0; min-height: 44px; padding: .4rem 0; font: inherit; color: var(--soft); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.castbar button:focus-visible { outline: 3px solid var(--screen); outline-offset: 2px; }
+.pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .75rem; margin-top: 1rem; padding: 0; list-style: none; }
+.pick a { display: grid; grid-template-columns: 3.6rem 1fr; gap: 0 .75rem; align-items: center; height: 100%; padding: .55rem .75rem .55rem .55rem; border: 2px solid var(--hue); border-radius: 4px; text-decoration: none; }
+.pick a:hover { background: var(--velvet); }
+.pick i { grid-row: 1 / 3; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--velvet) center top / cover no-repeat; }
+.pick b { font: 400 1.5rem/1 var(--display); align-self: end; } .pick span { font-size: .9rem; line-height: 1.25; color: var(--soft); align-self: start; }
+.who h2 { font-size: clamp(3.25rem, 9vw, 6.5rem); }
+.who .lane { margin-top: .5rem; font-size: 1.2rem; font-weight: 600; }
+.who .group { margin-top: 3.25rem; font-size: clamp(2rem, 4.5vw, 3rem); }
+.who .group + .shorts { margin-top: 1.25rem; }
+.stage { position: relative; height: clamp(15rem, 27vw, 19rem); margin-top: 1.5rem; overflow: hidden; border-radius: 6px; background:
+  linear-gradient(to top, rgb(0 0 0 / .42) 0 13%, transparent 13%),
+  radial-gradient(ellipse 60% 90% at 50% 45%, color-mix(in srgb, var(--hue) 34%, #0d3a31), #071d1a 100%); border: 3px solid var(--hue); }
+.stage .actor { position: absolute; left: 0; bottom: 4%; height: 77%; width: 0; will-change: transform; }
+.stage .actor::after { content: ""; position: absolute; left: -3.4rem; bottom: -.35rem; width: 6.8rem; height: .8rem; border-radius: 50%; background: rgb(0 0 0 / .45); }
+.stage .skin { position: absolute; left: 0; bottom: 0; height: 100%; translate: -50% 0; background-repeat: no-repeat; transform-origin: 50% 100%; z-index: 1; }
+.stage .say { position: absolute; left: 0; top: .6rem; white-space: nowrap; padding: .3rem .8rem .35rem; border-radius: 1rem; background: #fff8ea; color: var(--ink); font: 400 1.35rem/1.15 var(--display); letter-spacing: .01em; opacity: 0; transition: opacity .2s; z-index: 2; }
+.stage .say.on { opacity: 1; }
+.stage.flash::before { content: ""; position: absolute; inset: 0; background: #fff6dc; animation: flash .7s ease-out forwards; z-index: 3; }
+@keyframes flash { to { opacity: 0; } }
+.stage.den { grid-column: 1 / -1; height: 6.5rem; margin-top: 1rem; border: 0; border-radius: 0; background: none; border-bottom: 3px solid var(--seat); }
+.stage.den .actor { height: 70%; bottom: 2px; } .stage.den .say { top: 0; font-size: 1.1rem; }
+.soon { padding-block: clamp(3rem, 7vw, 5rem); } .soon .note { margin-top: 1.25rem; font-size: 1.15rem; }
+.is-jaxxx { --hue: #2bd391; } .is-effy { --hue: #ff5a4f; } .is-ad { --hue: #ff9a2e; } .is-nikki { --hue: #a45cf0; } .is-india { --hue: #ffc640; }
+.pick .f-jaxxx { background-image: url(images/cast/jaxxx-face.webp); }
+.pick .f-effy { background-image: url(images/cast/effy-face.webp); }
+.pick .f-ad { background-image: url(images/cast/ad-face.webp); }
+.pick .f-nikki { background-image: url(images/cast/nikki-face.webp); }
+.pick .f-india { background-image: url(images/cast/india-face.webp); }
+.opening .flashname { font-size: min(12.6vw, 13.5rem); line-height: .95; padding-top: .12em; }
+@media (max-width: 699px) { .opening .flashname { font-size: 24vw; line-height: .9; } .flashname span { display: block; } }
