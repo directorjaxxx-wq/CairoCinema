@@ -6,7 +6,7 @@
     jaxxx: { w: 280, n: 4, speed: 78, say: ['Quiet on set.', 'Light first. Talk later.', 'Eyes on the frame.', 'Again. Better.'] },
     effy: { w: 280, n: 4, speed: 92, say: ['Save your work, honey.', 'Cut it. Trust me.', 'Name your files.', 'I can fix that in two clicks.'] },
     chilli: { w: 380, n: 4, speed: 88, say: ['Too bright? Turn it up.', 'Light it like a legend.', 'Beans first. Then lighting.', 'Move the lamp, baby.'] },
-    sound: { w: 330, n: 4, speed: 60, say: ['. . .', '', '. . .', ''] },
+    sound: { w: 330, n: 4, speed: 60, say: ['Hey, beautiful people.', 'Hush. You hear that?', 'Headphones on, fam.', 'Love your mama.'] },
     ad: { w: 290, n: 4, speed: 120, say: ['Back to one!', 'Five minutes, people.', 'Who moved my coffee?', 'We are losing the light.'] },
     nikki: { w: 330, n: 5, speed: 74, say: ['Now look.', 'Chin out, baby.', 'The light found me.', 'Do less. Let them come to you.'] },
     india: { w: 330, n: 4, speed: 104, say: ['Budgets are fun! I am fine.', 'Keep your receipts!', 'Did somebody say taxes?', 'Is it warm in here?'] },
