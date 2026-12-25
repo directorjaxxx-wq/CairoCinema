@@ -250,3 +250,15 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 .next { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 13rem)); gap: 1.5rem; margin-top: 2rem; padding: 0; list-style: none; }
 .next a { display: block; } .next img { display: block; width: 100%; height: auto; border-radius: 3px; } .next span { display: block; margin-top: 0.7rem; }
 @media (min-width: 860px) { .lesson .wrap { grid-template-columns: minmax(16rem, 24rem) 1fr; } }
+
+/* Front page: the company title, then the free lessons */
+.opening .marquee { font-size: min(24.5vw, 17rem); }
+.school { display: grid; gap: 1.75rem clamp(2rem, 5vw, 4rem); align-items: center; padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem); }
+.school .screen { width: min(15rem, 100%); margin: 0; padding: 0.9rem; }
+.school .screen img { width: 100%; }
+.school h2 { font-size: clamp(2.6rem, 6vw, 4.5rem); }
+.school p { margin-top: 0.75rem; font-size: 1.15rem; }
+@media (min-width: 700px) { .school { grid-template-columns: 15rem 1fr; } }
+.opening + main #lessons { padding-top: clamp(2.25rem, 5vw, 3.5rem); }
+.pitch h1.long { font-size: clamp(3rem, 7.5vw, 6.25rem); max-width: 17ch; }
+@media (max-width: 699px) { .school .screen { width: 8.5rem; padding: 0.5rem; } .school { gap: 1.1rem; padding-block: 1rem 2rem; } }

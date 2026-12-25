@@ -1,4 +1,4 @@
-// Tip jar on the Tutorials page. Fill in either name, or both. While both are empty, the tip jar stays hidden.
+// Tip jar on the front page. Fill in either name, or both. While both are empty, the tip jar stays hidden.
 const CASHTAG = 'NaviOsHL';  // Cash App name without the $
 const PAYPALME = ''; // the name after paypal.me/
 const pay = {

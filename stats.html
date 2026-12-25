@@ -48,7 +48,7 @@ function draw() {
   const names = group(r => r.event === 'play', 'item');
   table('lessons', ['Lesson', 'Plays', 'Halfway', 'Finished', 'Replays', 'Gear clicks'], names.map(([k, n]) => { const c = e => sum(r => r.item === k && r.event === e); return [nice(k), num(n), pct(c('p50'), n), pct(c('done'), n), num(c('replay')), num(c('gear'))]; }));
   table('sources', ['Source', 'Page views', 'Plays'], group(view, 'source').map(([k, n]) => [k, num(n), num(sum(r => r.event === 'play' && r.source === k))]));
-  table('pages', ['Page', 'Views'], group(view, 'item').map(([k, n]) => [k === '/' ? 'Home' : nice(k.slice(1)), num(n)]));
+  table('pages', ['Page', 'Views'], group(view, 'item').map(([k, n]) => [k === '/' ? 'Home (tutorials)' : nice(k.slice(1)), num(n)]));
   let C; try { C = new Intl.DisplayNames('en', { type: 'region' }); } catch (e) {} const cn = k => { try { return k === '??' ? 'Unknown' : C.of(k); } catch (e) { return k; } };
   table('countries', ['Country', 'Views'], group(view, 'country').slice(0, 12).map(([k, n]) => [cn(k), num(n)])); table('devices', ['Device', 'Views'], group(view, 'device').map(([k, n]) => [k, num(n)]));
   table('clicks', ['Button', 'Presses'], Object.keys(CL).map(k => [CL[k], num(ev(k))])); table('byday', ['Day', 'Views'], group(view, 'day').sort((a, b) => b[0].localeCompare(a[0])).slice(0, 31).map(([k, n]) => [new Date(k + 'T12:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }), num(n)]));
