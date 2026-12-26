@@ -272,6 +272,7 @@ img[src*="set-camera"] { object-position: 50% 14%; }
 /* The crew: every teacher has a section, and stays in it */
 .castbar { background: var(--house); padding-block: 1.5rem 2.5rem; }
 .castbar h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+.castbar .please { margin: 1.5rem 0 0; max-width: 44rem; }
 .castbar .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .5rem 1.5rem; }
 .castbar button { background: none; border: 0; min-height: 44px; padding: .4rem 0; font: inherit; color: var(--soft); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .castbar button:focus-visible { outline: 3px solid var(--screen); outline-offset: 2px; }
