@@ -2,7 +2,7 @@
 // Lessons that aren't out yet stay on our own player behind the email. They switch over by themselves (see functions/api/youtube.js).
 (() => {
   const page = document.documentElement, saved = 'yt1';
-  page.classList.add('ytwait'); // hides the "Sign up to watch" label until we know which lessons are open
+  page.classList.add('ytwait'); // hides the "Free with email" label until we know which lessons are open
   const loaded = new Promise(r => document.readyState === 'loading' || document.readyState === 'interactive' ? addEventListener('DOMContentLoaded', r, { once: true }) : r());
   let old = {}; try { old = JSON.parse(localStorage.getItem(saved)) || {}; } catch (e) {}
   const fresh = fetch('/api/youtube').then(r => r.json()).then(d => { try { localStorage.setItem(saved, JSON.stringify(d.lessons)); } catch (e) {} return d.lessons; }).catch(() => old);

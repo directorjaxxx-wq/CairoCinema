@@ -395,3 +395,7 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 .welcome p { margin: 0 auto; font-size: clamp(1.1rem, 2.4vw, 1.4rem); }
 .welcome .button { margin-top: .7rem; padding: .9rem 1.5rem; font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.25; text-align: center; justify-content: center; }
 .welcome .button[hidden] { display: none; }
+
+/* The view counter at the top of the front page. The line keeps its height, so nothing moves when the number arrives. */
+.viewcount { position: relative; z-index: 2; margin: 0; max-width: none; padding: 0.55rem 1rem; min-height: 2.6rem; text-align: center; font-size: 1rem; line-height: 1.5; background: rgb(4 25 30 / 0.55); color: var(--screen); }
+.viewcount b { color: #2fd598; font-size: 1.15rem; font-variant-numeric: tabular-nums; }

@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/images/*", "/video/*", "/style.css", "/app.js", "/booking.js", "/cast.js", "/count.js", "/gate.js", "/gear.js", "/hello.js", "/list.js", "/next.js", "/tips.js", "/youtube.js", "/sw.js", "/post-queue.json", "/manifest.webmanifest", "/offline"]
+  "exclude": ["/images/*", "/video/*", "/style.css", "/app.js", "/booking.js", "/cast.js", "/count.js", "/gate.js", "/gear.js", "/hello.js", "/list.js", "/next.js", "/tips.js", "/views.js", "/youtube.js", "/sw.js", "/post-queue.json", "/manifest.webmanifest", "/offline"]
 }

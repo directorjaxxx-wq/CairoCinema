@@ -8,7 +8,7 @@
   const longDay = fmt({ weekday: 'long', month: 'long', day: 'numeric' });
   const clock = fmt({ hour: 'numeric', minute: '2-digit' });
   const form = $('book');
-  const MAIL = 'directorjaxxx@gmail.com';
+  const MAIL = 'hello@filmschoolinaflash.com';
 
   let days = new Map(), months = [], at = 0, day = '', start = '';
 
