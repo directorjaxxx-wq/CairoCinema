@@ -2,11 +2,11 @@
 (() => {
   const card = document.getElementById('club'); if (!card) return;
   const form = card.querySelector('form'), say = card.querySelector('[role=status]'), hi = document.getElementById('clubhi'), text = document.getElementById('clubtext'), out = document.getElementById('clubout');
-  const { read, keep, join } = window.member, tip = card.querySelector('.clubtip');
+  const { read, keep, join } = window.member, tip = card.querySelector('.clubtip'), go = document.getElementById('clubgo');
   const post = body => fetch('/api/list', { method: 'POST', body: JSON.stringify(body) });
   const first = [hi.textContent, text.textContent];
   const show = (m, fresh) => {
-    form.hidden = !!m; out.hidden = !m; tip.hidden = !m; // email first, then Cash App
+    form.hidden = !!m; out.hidden = !m; tip.hidden = !m; if (go) go.hidden = !!m; // email first, then Cash App
     hi.textContent = m ? (fresh ? 'You\u2019re in' : 'Welcome back') + (m.name ? ', ' + m.name : '') + '!' : first[0];
     text.textContent = m ? (fresh ? 'Every lesson is open for a month. We\u2019ll email you when new ones come out.' : 'Good to see you again. If the lessons help, a dollar keeps them free.') : first[1];
   };
@@ -16,6 +16,8 @@
     show(me);
     if (me.day !== today && navigator.globalPrivacyControl !== true) { post({ act: 'back', email: me.email }).then(r => { if (r.ok) { me.day = today; keep(me); } }).catch(() => {}); }
   }
+  // The big button under the title goes straight to the email box.
+  if (go) go.addEventListener('click', e => { e.preventDefault(); form.email.focus({ preventScroll: true }); card.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   form.addEventListener('input', () => { say.textContent = ''; });
   form.addEventListener('submit', async e => {
     e.preventDefault();
