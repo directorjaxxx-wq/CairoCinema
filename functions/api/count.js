@@ -11,6 +11,8 @@ export function sourceName(from) {
   if (s === 'app') return 'The app';
   // Ad links carry their own code: ?from=ad-meta-keylight-fb is saved as "Ad: meta keylight fb".
   if (s.startsWith('ad-')) return /^ad-(meta|youtube|tiktok|google)-[a-z0-9-]{1,40}$/.test(s) ? 'Ad: ' + s.slice(3).replace(/-+/g, ' ').trim() : 'Ad: unknown';
+  // Short links like filmschoolinaflash.com/effy arrive as ?from=link-effy.
+  if (s.startsWith('link-')) return /^link-[a-z]{1,20}$/.test(s) ? 'Short link: ' + s.slice(5) : 'Other';
   const hit = SOURCES.find(([part]) => s.includes(part));
   return hit ? hit[1] : 'Other';
 }

@@ -50,8 +50,8 @@ function draw() {
   [['Page views', num(ev('view'))], ['Video plays', num(ev('play') + ev('replay'))], ['Watched to the end', pct(ev('done'), ev('play'))], ['Gear clicks', num(ev('gear'))], ['Tip clicks', num(ev('tip'))], ['Bookings', num(ev('booked'))], ['Email sign-ups', num(ev('signup'))]].forEach(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); $('top').append(d); });
   const names = group(r => r.event === 'play', 'item');
   table('lessons', ['Lesson', 'Plays', 'Halfway', 'Finished', 'Replays', 'Gear clicks'], names.map(([k, n]) => { const c = e => sum(r => r.item === k && r.event === e); return [nice(k), num(n), pct(c('p50'), n), pct(c('done'), n), num(c('replay')), num(c('gear'))]; }));
-  const flow = names => names.map(([k, n]) => { const c = e => sum(r => r.source === k && r.event === e); return [k, num(n), num(c('play')), pct(c('done'), c('play')), num(c('follow')), num(c('tip')), num(c('join')), num(c('booked'))]; });
-  const head = ['Page views', 'Plays', 'Finished', 'Social clicks', 'Tip clicks', 'Join clicks', 'Bookings'], from = group(view, 'source');
+  const flow = names => names.map(([k, n]) => { const c = e => sum(r => r.source === k && r.event === e); return [k, num(n), num(c('signup')), num(c('play')), pct(c('done'), c('play')), num(c('follow')), num(c('tip')), num(c('join')), num(c('booked'))]; });
+  const head = ['Page views', 'Email sign-ups', 'Plays', 'Finished', 'Social clicks', 'Tip clicks', 'Join clicks', 'Bookings'], from = group(view, 'source');
   table('ads', ['Ad', ...head], flow(from.filter(([k]) => k.startsWith('Ad: ')).map(([k, n]) => [k, n])));
   table('sources', ['Source', ...head], flow(from));
   table('pages', ['Page', 'Views'], group(view, 'item').map(([k, n]) => [k === '/' ? 'Home (tutorials)' : nice(k.slice(1)), num(n)]));
