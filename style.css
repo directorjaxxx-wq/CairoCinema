@@ -377,3 +377,14 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 .lesson .lock { align-items: center; background: rgb(4 25 30 / 0.4); } .lesson .lock span { font-size: 1.2rem; padding: 0.85rem 1.4rem; }
 @media (min-width: 860px) { .club:has(.clubtip[hidden]) { grid-template-columns: 1fr; } }
 .locked:has(.lock:not([hidden])) .upnext { display: none; }
+
+/* Lessons that play from YouTube */
+.ytwait .lock span { visibility: hidden; }
+.yt { width: 100%; max-width: 24rem; margin-inline: auto; align-self: start; }
+.yt iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 3px; background: #000; }
+.ytwide { max-width: 60rem; margin-inline: 0; } .ytwide iframe { aspect-ratio: 16 / 9; } .ytwide .upnext { margin-inline: 0; }
+.lesson.haswide .wrap { grid-template-columns: minmax(0, 1fr); }
+.ytlinks { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 1rem; } .ytlinks a:not(.button) { padding-block: 0.5rem; }
+.ytcard { position: relative; display: block; } .ytcard img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #000; border-radius: 3px; }
+.ytcard span { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); padding: 0.6rem 1rem; border-radius: 3px; background: var(--amber); color: var(--ink); font: 600 1rem/1.2 "Libre Franklin", system-ui, sans-serif; }
+.ytcard:hover span { background: #5fe5b2; } .ytcard:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }

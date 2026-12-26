@@ -1,4 +1,4 @@
-// The lessons open with an email. An email opens every lesson for a month, then we ask again.
+// Lessons that aren't on YouTube yet open with an email (youtube.js takes the others out from behind this). An email opens every lesson for a month, then we ask again.
 // The $1 on Cash App is offered after the email. Cash App doesn't tell this site who paid, so the email is what opens the lessons.
 (() => {
   const DAYS = 30, DAY = 864e5;
@@ -51,7 +51,7 @@
     wanted = video || null; say.textContent = '';
     const m = read(), again = m && m.email;
     box.querySelector('#gatehi').textContent = again ? 'Your month is up' : 'Your email opens every lesson';
-    box.querySelector('.gatetext').textContent = again ? 'Check your email below to open the lessons for another month. It\u2019s free.' : 'Watch all of Film School in a Flash for a month. It\u2019s free.';
+    box.querySelector('.gatetext').textContent = again ? 'Check your email below to open the lessons for another month. It\u2019s free.' : video ? 'This lesson isn\u2019t on YouTube yet. Your email opens it now, with every other lesson, for a month. It\u2019s free.' : 'Watch all of Film School in a Flash for a month. It\u2019s free.';
     if (again) { form.email.value = m.email; form.name2.value = m.name || ''; }
     one.hidden = false; two.hidden = true;
     if (!box.open) box.showModal();

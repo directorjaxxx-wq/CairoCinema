@@ -14,14 +14,18 @@
   video.replaceWith(side); side.append(video, box);
   let timer;
   const stop = () => { clearInterval(timer); };
-  video.addEventListener('ended', () => {
+  const ended = () => {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     let left = 6; box.classList.add('on');
     box.querySelector('p').textContent = 'Up next in ' + left;
     stop();
     timer = setInterval(() => { left -= 1; box.querySelector('p').textContent = 'Up next in ' + left; if (left <= 0) { stop(); location.href = url; } }, 1000);
-  });
-  video.addEventListener('play', () => { stop(); box.querySelector('p').textContent = 'Up next'; });
+  };
+  const played = () => { stop(); box.querySelector('p').textContent = 'Up next'; };
+  video.addEventListener('ended', ended); document.addEventListener('ytended', ended); // our player, or YouTube's
+  document.addEventListener('ytplay', played);
+  video.addEventListener('play', played);
   box.querySelector('button').addEventListener('click', () => { stop(); box.querySelector('p').textContent = 'Up next'; });
-  if (new URLSearchParams(location.search).get('play')) video.play().catch(() => {});
+  // A lesson on YouTube waits for the visitor to press play. Ours starts by itself.
+  if (new URLSearchParams(location.search).get('play')) (window.onYouTube || Promise.resolve()).then(() => { if (video.isConnected) video.play().catch(() => {}); });
 })();
