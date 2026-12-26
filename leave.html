@@ -39,7 +39,7 @@
     </nav>
     <div class="wrap split pitch">
       <h1>Stop the emails</h1>
-      <div><p>Type the email you signed up with and we'll stop. The lessons stay free either way.</p></div>
+      <div><p>Type the email you signed up with and we'll stop. Your lessons stay open until your month is up.</p></div>
     </div>
   </header>
 
@@ -62,7 +62,6 @@
         say.textContent = 'Working on it...';
         try {
           const r = await fetch('/api/list', { method: 'POST', body: JSON.stringify({ act: 'leave', email }) }); if (!r.ok) throw 0;
-          try { localStorage.removeItem('member'); } catch (x) {}
           f.hidden = true; f.style.display = 'none'; say.textContent = 'Done. If that email was on our list, we won\u2019t send it anything else.';
         } catch (x) { say.textContent = 'That didn\u2019t go through. Try again, or email directorjaxxx@gmail.com and we\u2019ll take you off.'; }
       });

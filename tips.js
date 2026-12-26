@@ -6,7 +6,7 @@ const pay = {
   paypal: PAYPALME && 'https://paypal.me/' + PAYPALME + '/1USD'
 };
 if (pay.cashapp || pay.paypal) {
-  document.querySelectorAll('.tip').forEach(e => { e.hidden = false; });
+  document.querySelectorAll('.tip:not(.clubtip)').forEach(e => { e.hidden = false; }); // list.js shows the one beside the sign-up
   document.querySelectorAll('[data-pay]').forEach(a => {
     if (pay[a.dataset.pay]) { a.href = pay[a.dataset.pay]; a.hidden = false; }
   });

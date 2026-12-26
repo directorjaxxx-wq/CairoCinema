@@ -150,8 +150,8 @@
       </div>
       <section class="club" id="club" aria-labelledby="clubhi">
         <div>
-          <h2 id="clubhi" tabindex="-1">Know when new lessons drop</h2>
-          <p id="clubtext">Sign up free and we'll email you when new lessons and shows come out. Been here before? Use the same email.</p>
+          <h2 id="clubhi" tabindex="-1">Your email opens every lesson</h2>
+          <p id="clubtext">Sign up free to watch everything for a month. We'll also email you when new lessons come out. Been here before? Use the same email.</p>
           <form novalidate>
             <div><label for="clubname">First name (optional)</label><input id="clubname" name="name2" autocomplete="given-name" maxlength="40"></div>
             <div><label for="clubemail">Email</label><input id="clubemail" name="email" type="email" autocomplete="email" maxlength="120" required></div>
@@ -611,6 +611,7 @@
     videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => { if (o !== v) o.pause(); })));
   </script>
   <script src="hello.js"></script>
+  <script src="gate.js"></script>
   <script src="list.js"></script>
   <script src="cast.js"></script>
   <script src="gear.js"></script>
