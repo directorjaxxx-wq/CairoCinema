@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Stats | CairoCinema</title>
-<link rel="stylesheet" href="style.css?v=1226b">
+<link rel="stylesheet" href="style.css?v=1226c">
 <style>
 main { background: var(--screen); color: var(--ink); min-height: 100vh; padding-block: 2.5rem 4rem; }
 h1 { font-size: 3.2rem; } h2 { font-size: 2rem; margin: 3rem 0 0.8rem; }
@@ -28,7 +28,6 @@ label.own { display: flex; gap: 0.5rem; align-items: center; margin-top: 2.5rem;
     <div class="bar"><label for="days">Show</label> <select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select> <button id="csv" type="button">Download for a spreadsheet</button> <button id="print" type="button">Print or save as PDF</button></div>
     <dl id="top"></dl>
     <h2>Email list</h2><p id="peoplesay">Loading...</p><p><button id="people" type="button" hidden>Download the email list</button></p><p class="note">Only email the people in this file, and put filmschoolinaflash.com/leave at the bottom of every email so they can stop it.</p>
-    <h2>The email wall</h2><dl id="wall"></dl><div class="scroll"><table id="walls"></table></div><p class="note">Counting started December 26, 2026. "Found it closed" is a lesson page that needed an email. "Asked" is the email window opening. "Left" is everyone who was asked and did not sign up.</p>
     <h2>Lessons</h2><div class="scroll"><table id="lessons"></table></div><p class="note">Halfway and Finished show how many plays got that far. A low Halfway means the opening needs work. A low Finished means the lesson runs long.</p>
     <h2>Ads</h2><div class="scroll"><table id="ads"></table></div><p class="note">Each ad has its own code, so you can see which one sends people and what they do next.</p>
     <h2>Where people come from</h2><div class="scroll"><table id="sources"></table></div>
@@ -45,16 +44,12 @@ const sum = (f) => rows.filter(f).reduce((t, r) => t + r.n, 0), ev = e => sum(r 
 const group = (f, k) => { const m = {}; rows.filter(f).forEach(r => { m[r[k]] = (m[r[k]] || 0) + r.n; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
 const table = (id, head, body) => { const t = $(id); t.replaceChildren(); const line = (cells, tag) => { const r = t.insertRow(); cells.forEach(c => { const x = document.createElement(tag); x.textContent = c; r.append(x); }); }; line(head, 'th'); body.length ? body.forEach(b => line(b, 'td')) : line(['Nothing yet', ...head.slice(1).map(() => '')], 'td'); };
 const nice = s => s.replace(/^\d+-/, '').replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
-const CL = { tip: 'Tip button', gear: 'Gear links', book: 'Book a shoot', booked: 'Bookings sent', join: 'Join us', follow: 'Social links', app: 'Get the app', signup: 'Email sign-ups', wall: 'Email window opened' };
+const CL = { tip: 'Tip button', gear: 'Gear links', book: 'Book a shoot', booked: 'Bookings sent', join: 'Join us', follow: 'Social links', app: 'Get the app', signup: 'Email sign-ups' };
 function draw() {
   const view = r => r.event === 'view'; $('top').replaceChildren();
   [['Page views', num(ev('view'))], ['Video plays', num(ev('play') + ev('replay'))], ['Watched to the end', pct(ev('done'), ev('play'))], ['Gear clicks', num(ev('gear'))], ['Tip clicks', num(ev('tip'))], ['Bookings', num(ev('booked'))], ['Email sign-ups', num(ev('signup'))]].forEach(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); $('top').append(d); });
   const names = group(r => r.event === 'play', 'item');
   table('lessons', ['Lesson', 'Plays', 'Halfway', 'Finished', 'Replays', 'Gear clicks'], names.map(([k, n]) => { const c = e => sum(r => r.item === k && r.event === e); return [nice(k), num(n), pct(c('p50'), n), pct(c('done'), n), num(c('replay')), num(c('gear'))]; }));
-  const asked = ev('wall'), shut = ev('closed'), inWall = sum(r => r.event === 'signup' && r.item !== '/'), out = Math.max(0, asked - inWall); $('wall').replaceChildren();
-  [['Found it closed', num(shut)], ['Asked for email', num(asked)], ['Signed up there', num(inWall)], ['Left instead', num(out)], ['Turned away', pct(out, asked)]].forEach(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); $('wall').append(d); });
-  const wallNames = group(r => ['wall', 'closed'].includes(r.event), 'item');
-  table('walls', ['Lesson they wanted', 'Found it closed', 'Asked', 'Signed up', 'Left', 'Turned away'], wallNames.map(([k]) => { const c = e => sum(r => r.item === k && r.event === e); return [nice(k), num(c('closed')), num(c('wall')), num(c('signup')), num(Math.max(0, c('wall') - c('signup'))), pct(Math.max(0, c('wall') - c('signup')), c('wall'))]; }));
   const flow = names => names.map(([k, n]) => { const c = e => sum(r => r.source === k && r.event === e); return [k, num(n), num(c('signup')), num(c('play')), pct(c('done'), c('play')), num(c('follow')), num(c('tip')), num(c('join')), num(c('booked'))]; });
   const head = ['Page views', 'Email sign-ups', 'Plays', 'Finished', 'Social clicks', 'Tip clicks', 'Join clicks', 'Bookings'], from = group(view, 'source');
   table('ads', ['Ad', ...head], flow(from.filter(([k]) => k.startsWith('Ad: ')).map(([k, n]) => [k, n])));

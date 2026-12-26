@@ -1,8 +1,7 @@
 // Lessons that are out on YouTube play from YouTube, open to everyone, so the views count there.
-// Lessons that aren't out yet stay on our own player behind the email. They switch over by themselves (see functions/api/youtube.js).
+// Lessons that aren't out yet play on our own player, open to everyone too. They switch over by themselves (see functions/api/youtube.js).
 (() => {
-  const page = document.documentElement, saved = 'yt1';
-  page.classList.add('ytwait'); // hides the "Free with email" label until we know which lessons are open
+  const saved = 'yt1';
   const loaded = new Promise(r => document.readyState === 'loading' || document.readyState === 'interactive' ? addEventListener('DOMContentLoaded', r, { once: true }) : r());
   let old = {}; try { old = JSON.parse(localStorage.getItem(saved)) || {}; } catch (e) {}
   const fresh = fetch('/api/youtube').then(r => r.json()).then(d => { try { localStorage.setItem(saved, JSON.stringify(d.lessons)); } catch (e) {} return d.lessons; }).catch(() => old);
@@ -14,7 +13,7 @@
     const k = key(v), hit = Object.hasOwn(lessons, k) && lessons[k]; if (!hit || !v.paused) return;
     v.closest('.shorts') ? card(v) : player(v, k, hit[0], !!hit[1]);
   });
-  window.onYouTube = Promise.race([fresh, slow]).then(async l => { await loaded; swap(l); page.classList.remove('ytwait'); });
+  window.onYouTube = Promise.race([fresh, slow]).then(async l => { await loaded; swap(l); });
   fresh.then(async l => { await window.onYouTube; swap(l); });
 
   // Front page: the picture opens the lesson, where the YouTube player is.
@@ -23,12 +22,12 @@
     const a = document.createElement('a'), img = document.createElement('img'), tag = document.createElement('span');
     a.className = 'ytcard'; a.href = link.href; a.setAttribute('aria-label', 'Watch ' + link.textContent);
     img.loading = 'lazy'; img.alt = ''; img.width = 540; img.height = 960; img.src = v.getAttribute('poster') || v.dataset.poster; tag.textContent = 'Watch';
-    a.append(img, tag); v.pause(); (v.closest('.locked') || v).replaceWith(a);
+    a.append(img, tag); v.pause(); v.replaceWith(a);
   }
 
   // Lesson page: YouTube's own player. It never starts by itself, because YouTube counts a view when the visitor presses play.
   function player(v, k, id, wide) {
-    const spot = v.closest('.locked') || v, up = document.querySelector('.lesson .upnext');
+    const spot = v, up = document.querySelector('.lesson .upnext');
     const quiet = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
     const box = document.createElement('div'); box.className = 'yt' + (wide ? ' ytwide' : '');
     const f = document.createElement('iframe'); f.id = 'ytplayer'; f.title = v.getAttribute('aria-label') || document.title;

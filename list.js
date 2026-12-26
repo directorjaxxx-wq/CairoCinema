@@ -8,11 +8,10 @@
   const show = (m, fresh) => {
     form.hidden = !!m; out.hidden = !m; tip.hidden = !m; if (go) go.hidden = !!m; // email first, then Cash App
     hi.textContent = m ? (fresh ? 'You\u2019re in' : 'Welcome back') + (m.name ? ', ' + m.name : '') + '!' : first[0];
-    text.textContent = m ? (fresh ? 'Every lesson is open for a month. We\u2019ll email you when new ones come out.' : 'Good to see you again. If the lessons help, a dollar keeps them free.') : first[1];
+    text.textContent = m ? (fresh ? 'Thank you. We\u2019ll email you when new lessons come out.' : 'Good to see you again. If the lessons help, a dollar keeps them free.') : first[1];
   };
   const me = read(); let today = new Date().toDateString();
-  document.addEventListener('member', () => { const m = read(); if (m && window.member.open() && out.hidden) show(m, true); });
-  if (me && me.email && window.member.open()) {
+  if (me && me.email) {
     show(me);
     if (me.day !== today && navigator.globalPrivacyControl !== true) { post({ act: 'back', email: me.email }).then(r => { if (r.ok) { me.day = today; keep(me); } }).catch(() => {}); }
   }
@@ -24,8 +23,10 @@
     const b = form.querySelector('button'), email = form.email.value.trim(), name = form.name2.value.trim();
     if (!form.email.checkValidity() || !email) { say.textContent = 'Check your email address and try again.'; form.email.focus(); return; }
     b.disabled = true; say.textContent = 'Signing you up...';
-    if (await join({ email, name, website: form.website.value })) { say.textContent = ''; show(read(), true); hi.focus(); }
-    else { say.textContent = 'Check your email address and try again.'; form.email.focus(); }
+    const said = await join({ email, name, website: form.website.value });
+    if (said === 'ok') { say.textContent = ''; show(read(), true); hi.focus(); }
+    else if (said === 'email') { say.textContent = 'Check your email address and try again.'; form.email.focus(); }
+    else say.textContent = 'That didn\u2019t go through. Please try again in a minute.';
     b.disabled = false;
   });
   document.getElementById('clubnot').addEventListener('click', () => { keep(null); form.reset(); show(null); form.email.focus(); });

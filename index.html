@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://filmschoolinaflash.com/images/reel-poster.jpg">
   <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=1226b">
+  <link rel="stylesheet" href="style.css?v=1226c">
   <link rel="canonical" href="https://filmschoolinaflash.com/">
   <meta property="og:url" content="https://filmschoolinaflash.com/">
   <meta property="og:type" content="website">
@@ -133,7 +133,7 @@
   <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Film School">
   <meta name="theme-color" content="#04191e">
-  <script src="/app.js?v=1226b" defer></script>
+  <script src="/app.js?v=1226c" defer></script>
 </head>
 <body>
   <header class="house opening">
@@ -151,7 +151,8 @@
     <h1 class="marquee flashname">Film School <span>in a Flash</span></h1>
     <div class="wrap front welcome">
       <p>Welcome to Film School in a Flash, my fellow film people.</p>
-      <a class="button" id="clubgo" href="#club">Enter your email and enjoy endless film tips and tricks</a>
+      <a class="button" href="#lessons">Watch every lesson free</a>
+      <p class="mailme" id="clubgo"><a href="#club">Or enter your email and enjoy endless film tips and tricks</a></p>
     </div>
     <div class="wrap hello">
       <div class="helloscreen">
@@ -161,7 +162,7 @@
       <section class="club" id="club" aria-labelledby="clubhi">
         <div>
           <h2 id="clubhi" tabindex="-1">Help us count who we help</h2>
-          <p id="clubtext">Your email lets us count how many people we help, and we'll tell you when a new lesson is out. It also opens the lessons that aren't on YouTube yet, for a month. It's free, and we don't sell your email.</p>
+          <p id="clubtext">Every lesson is open, and you don't need to sign up. If you'd like to leave your email, it helps us count how many people we help, and we'll tell you when a new lesson is out. We don't sell your email.</p>
           <form novalidate>
             <div><label for="clubname">First name (optional)</label><input id="clubname" name="name2" autocomplete="given-name" maxlength="40"></div>
             <div><label for="clubemail">Email</label><input id="clubemail" name="email" type="email" autocomplete="email" maxlength="120" required></div>
@@ -621,14 +622,14 @@
     const videos = document.querySelectorAll('.shorts video');
     videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => { if (o !== v) o.pause(); })));
   </script>
-  <script src="hello.js?v=1226b"></script>
-  <script src="youtube.js?v=1226b"></script>
-  <script src="gate.js?v=1226b"></script>
-  <script src="list.js?v=1226b"></script>
-  <script src="cast.js?v=1226b"></script>
-  <script src="gear.js?v=1226b"></script>
-  <script src="tips.js?v=1226b"></script>
-  <script src="count.js?v=1226b" defer></script>
-  <script src="views.js?v=1226b" defer></script>
+  <script src="hello.js?v=1226c"></script>
+  <script src="youtube.js?v=1226c"></script>
+  <script src="gate.js?v=1226c"></script>
+  <script src="list.js?v=1226c"></script>
+  <script src="cast.js?v=1226c"></script>
+  <script src="gear.js?v=1226c"></script>
+  <script src="tips.js?v=1226c"></script>
+  <script src="count.js?v=1226c" defer></script>
+  <script src="views.js?v=1226c" defer></script>
 </body>
 </html>
