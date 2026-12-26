@@ -2,5 +2,8 @@
   X-Robots-Tag: noindex
   Cache-Control: no-store
 
-/sw.js
+/*.js
+  Cache-Control: no-cache
+
+/*.css
   Cache-Control: no-cache
