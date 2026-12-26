@@ -376,3 +376,4 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 .gatex { position: absolute; top: 0.6rem; right: 0.6rem; width: 44px; height: 44px; border: 0; background: none; color: inherit; font: 400 2rem/1 "Libre Franklin", system-ui, sans-serif; cursor: pointer; }
 .lesson .lock { align-items: center; background: rgb(4 25 30 / 0.4); } .lesson .lock span { font-size: 1.2rem; padding: 0.85rem 1.4rem; }
 @media (min-width: 860px) { .club:has(.clubtip[hidden]) { grid-template-columns: 1fr; } }
+.locked:has(.lock:not([hidden])) .upnext { display: none; }
