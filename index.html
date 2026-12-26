@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://filmschoolinaflash.com/images/reel-poster.jpg">
   <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=1226d">
+  <link rel="stylesheet" href="style.css?v=1226e">
   <link rel="canonical" href="https://filmschoolinaflash.com/">
   <meta property="og:url" content="https://filmschoolinaflash.com/">
   <meta property="og:type" content="website">
@@ -133,7 +133,7 @@
   <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Film School">
   <meta name="theme-color" content="#04191e">
-  <script src="/app.js?v=1226d" defer></script>
+  <script src="/app.js?v=1226e" defer></script>
 </head>
 <body>
   <header class="house opening">
@@ -149,6 +149,14 @@
       </div>
     </nav>
     <h1 class="marquee flashname">Film School <span>in a Flash</span></h1>
+    <section class="wrap front series" id="series" aria-labelledby="followseries">
+      <div class="bulbs">
+        <h2 id="followseries">Follow the Series!!!</h2>
+        <div class="showing"><iframe id="seriesplayer" title="Director Jaxxx Talks to Talent, Season 2, Episode 1: The Sandbag" src="https://www.youtube.com/embed/bgZ6OkS8eU8?enablejsapi=1&amp;playsinline=1&amp;rel=0&amp;origin=https%3A%2F%2Ffilmschoolinaflash.com" width="1920" height="1080" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p class="showname"><b>Director Jaxxx Talks to Talent</b> <span>Season 2, Episode 1: The Sandbag</span></p>
+        <p class="showlinks"><a class="button" target="_blank" rel="noopener" href="https://www.youtube.com/@DIRECTORJAXXX?sub_confirmation=1">Subscribe on YouTube</a> <a href="https://www.instagram.com/filmschoolinaflash/">Instagram</a> <a href="https://www.tiktok.com/@filmschoolinaflash">TikTok</a> <a href="https://www.facebook.com/filmschoolinaflash">Facebook</a></p>
+      </div>
+    </section>
     <div class="wrap front welcome">
       <p>Welcome to Film School in a Flash, my fellow film people.</p>
       <a class="button" href="#lessons">Watch every lesson free</a>
@@ -622,14 +630,14 @@
     const videos = document.querySelectorAll('.shorts video');
     videos.forEach(v => v.addEventListener('play', () => videos.forEach(o => { if (o !== v) o.pause(); })));
   </script>
-  <script src="hello.js?v=1226d"></script>
-  <script src="youtube.js?v=1226d"></script>
-  <script src="gate.js?v=1226d"></script>
-  <script src="list.js?v=1226d"></script>
-  <script src="cast.js?v=1226d"></script>
-  <script src="gear.js?v=1226d"></script>
-  <script src="tips.js?v=1226d"></script>
-  <script src="count.js?v=1226d" defer></script>
-  <script src="views.js?v=1226d" defer></script>
+  <script src="hello.js?v=1226e"></script>
+  <script src="youtube.js?v=1226e"></script>
+  <script src="gate.js?v=1226e"></script>
+  <script src="list.js?v=1226e"></script>
+  <script src="cast.js?v=1226e"></script>
+  <script src="gear.js?v=1226e"></script>
+  <script src="tips.js?v=1226e"></script>
+  <script src="count.js?v=1226e" defer></script>
+  <script src="views.js?v=1226e" defer></script>
 </body>
 </html>

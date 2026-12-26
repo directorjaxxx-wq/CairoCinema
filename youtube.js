@@ -37,7 +37,7 @@
     p.innerHTML = `<a class="button" target="_blank" rel="noopener" href="https://www.youtube.com/${wide ? 'watch?v=' : 'shorts/'}${id}">Watch on YouTube</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@DIRECTORJAXXX?sub_confirmation=1">Subscribe</a>`;
     box.append(f, p); if (up) box.append(up);
     v.pause(); spot.replaceWith(box);
-    if (wide) box.closest('.lesson').classList.add('haswide');
+    if (wide) box.closest('.lesson')?.classList.add('haswide');
 
     // Our own counts (plays, how far, finished) and "Up next" keep working.
     const sent = new Set(), once = e => { if (!sent.has(e)) { sent.add(e); if (window.countIt) window.countIt(e, k); } };
@@ -55,5 +55,18 @@
     const make = () => new YT.Player(f, { events: { onStateChange: state, onError: gone } });
     if (window.YT && YT.Player) make();
     else { window.onYouTubeIframeAPIReady = make; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s); }
+  }
+
+  // The series frame at the top of the front page. The welcome video stays quiet while the show is playing, and our own counts work.
+  const show = document.getElementById('seriesplayer'), hi = document.getElementById('hello');
+  if (show) {
+    let on = false; const sent = new Set(), once = e => { if (!sent.has(e)) { sent.add(e); if (window.countIt) window.countIt(e, 's2-e1-the-sandbag'); } };
+    if (hi) hi.addEventListener('play', () => { if (on) hi.pause(); });
+    const make = () => new YT.Player(show, { events: { onStateChange: ({ data }) => {
+      on = data === 1 || data === 3; if (on && hi) hi.pause();
+      if (data === 1) once('play'); if (data === 0) once('done');
+    } } });
+    if (window.YT && YT.Player) make();
+    else { const before = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if (before) before(); make(); }; const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.append(t); }
   }
 })();
