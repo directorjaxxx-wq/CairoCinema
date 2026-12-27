@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Stats | CairoCinema</title>
+<title>Stats | Film School in a Flash</title>
 <link rel="stylesheet" href="style.css?v=1227L">
 <style>
 main { background: var(--screen); color: var(--ink); min-height: 100vh; padding-block: 2.5rem 4rem; }
@@ -21,7 +21,7 @@ label.own { display: flex; gap: 0.5rem; align-items: center; margin-top: 2.5rem;
 </head>
 <body>
 <main><div class="wrap">
-  <h1>CairoCinema stats</h1>
+  <h1>Film School in a Flash stats</h1>
   <form id="open"><label for="key">Stats key</label> <input id="key" type="password" autocomplete="current-password" required> <button>Open</button></form>
   <p id="say" role="status" class="note"></p>
   <div id="all" hidden>
@@ -71,7 +71,7 @@ async function load() {
   } catch (e) { $('say').textContent = 'The stats did not load. Check your connection and try again.'; }
 }
 $('open').onsubmit = e => { e.preventDefault(); key = $('key').value; load(); }; $('days').onchange = load; $('print').onclick = () => print();
-$('csv').onclick = () => { const h = ['day', 'event', 'item', 'source', 'country', 'device', 'n'], a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[h, ...rows.map(r => h.map(k => r[k]))].map(l => l.join(',')).join('\n')], { type: 'text/csv' })); a.download = 'cairocinema-stats.csv'; a.click(); };
+$('csv').onclick = () => { const h = ['day', 'event', 'item', 'source', 'country', 'device', 'n'], a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([[h, ...rows.map(r => h.map(k => r[k]))].map(l => l.join(',')).join('\n')], { type: 'text/csv' })); a.download = 'filmschoolinaflash-stats.csv'; a.click(); };
 let people = [];
 async function list() {
   try {

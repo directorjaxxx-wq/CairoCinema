@@ -9,7 +9,7 @@
   const cards = [
     { h: 'Watch the show', p: 'Director Jaxxx Talks to Talent, Episode 1. A light almost falls and nobody brought a sandbag.', a: 'Watch Episode 1', u: 'https://www.youtube.com/watch?v=bgZ6OkS8eU8' },
     { h: 'Subscribe for free', p: 'New lessons go up on our YouTube channel, Film School in a Flash.', a: 'Subscribe on YouTube', u: 'https://www.youtube.com/channel/UCix2G6NuE_vRSb7c-N9HTqw?sub_confirmation=1' },
-    { h: 'Did this help?', p: 'A dollar keeps the lights on and the lessons free. It\u2019s a tip to CairoCinema, not a charitable donation.', a: 'Tip $1 on Cash App', u: 'https://cash.app/$NaviosHL/1', pay: 1 }
+    { h: 'Did this help?', p: 'A dollar keeps the lights on and the lessons free. It\u2019s a tip to Navi O\u2019s LLC, not a charitable donation.', a: 'Tip $1 on Cash App', u: 'https://cash.app/$NaviosHL/1', pay: 1 }
   ];
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
   const box = el('section', 'band loop'), wrap = el('div', 'wrap'), list = el('ul', 'loops');
