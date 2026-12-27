@@ -1,15 +1,18 @@
-// Set dressing. Every page gets a strip of stage floor with film gear on it, and jokes on gaffer tape for people who know.
-// It's all drawn here, sits between sections, and never covers any words. SCENES says which props go on which page.
+// Set dressing. Film gear runs down both sides of every page like lapels, with jokes on gaffer tape for people who know.
+// Things from the shop are mixed in and link to the shop. On a phone there's no room at the sides, so a pair sits between sections.
+// It's all drawn here and never covers any words. SCENES says which props go first on which page.
 (() => {
   const I = '#120e10', T = { w: '#f7efdc', y: '#f6b93b', g: '#2cd596', r: '#b5304a', k: '#2b2d35' };
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   // a torn piece of gaffer tape with marker on it. l is one line or a list of lines
+  let cap = null;
   const tape = (x, y, w, l, c = 'w', r = 0, z = 19) => {
-    l = [].concat(l); z = Math.min(z, (w - 16) / (Math.max(...l.map(t => t.length)) * .69)); const h = l.length * z * 1.06 + 12; let a = '', b = '';
+    if (Array.isArray(l)) { cap = { l, c, r }; return ''; }
+    l = [l]; z = Math.min(z, (w - 16) / (Math.max(...l.map(t => t.length)) * .69)); const h = l.length * z * 1.06 + 12; let a = '', b = '';
     for (let i = 0; i <= 6; i++) { a += `L${(w / 2 + (i % 2 ? 4 : 0) + rnd() * 3).toFixed(1)} ${(-h / 2 + h * i / 6).toFixed(1)}`; b += `L${(-w / 2 - (i % 2 ? 4 : 0) - rnd() * 3).toFixed(1)} ${(h / 2 - h * i / 6).toFixed(1)}`; }
     return `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M${a.slice(1)}${b}Z" fill="${T[c]}"/><path d="M${-w / 2} ${-h / 6}H${w / 2}M${-w / 2} ${h / 6}H${w / 2}" stroke="#0001" stroke-width="1.5"/>${l.map((t, i) => `<text y="${((i - (l.length - 1) / 2) * z * 1.06 + z * .36).toFixed(1)}" font-size="${z}" fill="${c === 'k' || c === 'r' ? '#fff' : '#17130f'}">${t}</text>`).join('')}</g>`;
   };
-  const P = (w, body, say) => ({ w, body, say }), st = `stroke="${I}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+  const P = (w, body) => { const p = { w, body, cap }; cap = null; return p; }, st = `stroke="${I}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
   const line = (d, w = 7, c = '#aeb6c2') => `<path d="${d}" fill="none" stroke="${I}" stroke-width="${w + 6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const knob = (x, y) => `<circle cx="${x}" cy="${y}" r="8" fill="#5b6270" ${st}/><path d="M${x - 14} ${y}h28" ${st}/>`;
   const bag = (x, y, t = '') => `<path d="M${x - 44} ${y}q-7-34 12-36h22q10 5 20 0h22q19 2 12 36z" fill="#c4622d" ${st}/><path d="M${x - 14} ${y - 36}q14-20 28 0" fill="none" ${st}/><path d="M${x} ${y - 34}v32" stroke="${I}" stroke-width="3"/>${t && tape(x, y - 17, 72, t, 'w', -2, 15)}`;
@@ -77,37 +80,87 @@
     Set: [['walkie', 'callsheet', 'hotset', 'cstand', 'mark'], ['crafty', 'sandbag', 'lefty', 'tapes', 'martini']],
     Directing: [['slate', 'camera', 'chair', 'monitor', 'boxes'], ['hotset', 'mark', 'light', 'cstand', 'martini']],
   };
+
+  // things from the shop, drawn to match. [job on the shop page, words]
+  const JOBS = { director: 'DIRECTOR', 'assistant-director': 'AD', producer: 'PRODUCER', gaffer: 'GAFFER', sound: 'SOUND', editor: 'EDITOR', actress: 'ACTOR', 'production-assistant': 'PA', 'best-boy': 'BEST BOY', grip: 'GRIP', 'script-supervisor': 'SCRIPTY', 'makeup-artist': 'MAKEUP', 'craft-services': 'CRAFTY' };
+  const PIC = { actress: 'actor', 'production-assistant': 'pa' }, fit = (t, w, z) => Math.min(z, w / (t.length * .43)).toFixed(1);
+  const lg = (x, y, z, c, t) => `<text class="lg" x="${x}" y="${y}" font-size="${z}" fill="${c}">${t}</text>`;
+  const SHOP = {
+    tote: j => ({ to: 'props', price: 28, name: 'tote', svg: `<path d="M62 92Q62 14 100 14t38 78" fill="none" stroke="${I}" stroke-width="17"/><path d="M62 92Q62 14 100 14t38 78" fill="none" stroke="#e0d3b4" stroke-width="9"/><path d="M26 86h148l-6 128H32z" fill="#efe5cb" ${st}/>${lg(100, 112, 15, I, 'WE SEE YOU,')}${lg(100, 152, fit(JOBS[j], 122, 44), '#7b1f33', JOBS[j])}<path d="M48 162h104" stroke="${I}" stroke-width="3"/>${lg(100, 184, 13, I, 'FILM SCHOOL')}${lg(100, 199, 13, I, 'IN A FLASH')}` }),
+    beanie: j => ({ to: 'props', price: 32, name: 'beanie', svg: `<path d="M34 150Q30 30 100 22q70 8 66 128z" fill="#17181e" ${st}/><path d="M70 40q-14 40-14 100M100 24v116M130 40q14 40 14 100" stroke="#2b2d35" stroke-width="3" fill="none"/><rect x="24" y="142" width="152" height="60" rx="10" fill="#22242d" stroke="#4a4e5b" stroke-width="3"/>${lg(100, 178, fit(JOBS[j], 130, 36), '#fff', JOBS[j])}${lg(100, 194, 11, '#fff', 'FILM SCHOOL IN A FLASH')}` }),
+    tag: j => ({ to: 'props', price: 28, name: 'case tag', svg: `<path d="M88 52q-20-40 12-44t18 44" fill="none" stroke="${I}" stroke-width="13"/><path d="M88 52q-20-40 12-44t18 44" fill="none" stroke="#5a3a26" stroke-width="6"/><rect x="42" y="44" width="116" height="170" rx="12" fill="#7b1f33" ${st}/><circle cx="102" cy="58" r="6" fill="${I}"/>${lg(100, 92, 13, '#f6b93b', 'THIS CASE BELONGS')}${lg(100, 107, 13, '#f6b93b', 'TO THE')}${lg(100, 150, fit(JOBS[j], 96, 42), '#fdeacb', JOBS[j])}<path d="M62 162h76" stroke="#f6b93b" stroke-width="3"/>${lg(100, 190, 12, '#f6b93b', 'FILM SCHOOL IN A FLASH')}` }),
+    stickers: () => ({ to: 'props', price: 22, name: 'stickers', svg: [['#7b1f33', '#fdeacb', 'FIRST IN.', 'LAST OUT.', -7, 62, 60], ['#f6b93b', I, 'HOUR', 'FOURTEEN.', 6, 138, 92], ['#0b5d49', '#fdeacb', 'STAY FOR', 'THE CREDITS.', -4, 66, 146], ['#04262b', '#f6b93b', "YOU DIDN'T", 'NOTICE.', 5, 136, 182]].map(([b, c, t, u, a, x, y]) => `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-54" y="-30" width="108" height="60" rx="9" fill="${b}" stroke="#fff" stroke-width="5"/>${lg(0, -3, 21, c, t)}${lg(0, 19, 21, c, u)}</g>`).join('') }),
+    shirt: j => ({ to: '', name: 'shirt', img: `/images/crew-shop/tee/${PIC[j] || j}.webp` }),
+  };
   const css = document.createElement('style');
-  css.textContent = `.flr{position:relative;overflow:hidden;background:#052024;border-block:3px solid #0a3a40;line-height:1;pointer-events:none;color-scheme:dark}
-.flr .row{display:flex;justify-content:space-evenly;align-items:flex-end;gap:10px;max-width:1280px;margin:0 auto;padding:20px 12px 13px}
-.flr svg{height:clamp(166px,18vw,216px);width:auto;flex:none;overflow:visible;position:relative;z-index:1}.flr text{font-family:"Permanent Marker","Comic Sans MS",cursive;text-anchor:middle}
-.flr:before{content:"";position:absolute;inset:auto 0 0;height:26px;background:#0d2b2f;border-top:2px solid #1a464c}
-.flr .cbl{position:absolute;left:-10px;right:-10px;bottom:5px;height:9px;background:#0b0c10;border-radius:9px;box-shadow:0 2px 0 #0006}
-.flr .cbl i{position:absolute;top:-5px;width:46px;height:19px;background:#d9d2c0;transform:rotate(var(--r));opacity:.92}
-.flr .lit{animation:hum 5s steps(1) infinite}@keyframes hum{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.72}}
-.flr .rec{animation:rec 1.4s steps(1) infinite}@keyframes rec{50%{opacity:.15}}
-.flr .arm{transform-box:fill-box;transform-origin:0 100%;animation:clp 6s infinite}@keyframes clp{0%,80%,88%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}}
-@media(max-width:1130px){.flr svg:nth-of-type(n+5){display:none}}@media(max-width:900px){.flr svg:nth-of-type(n+4){display:none}}@media(max-width:620px){.flr svg:nth-of-type(n+3){display:none}.flr .row{gap:4px;padding-inline:4px}.flr svg{height:auto;width:46vw;max-height:210px}}
-@media(prefers-reduced-motion:reduce){.flr *{animation:none!important}}@media print{.flr{display:none}}
-.dip{position:absolute;top:0;right:30%;width:104px;height:150px;pointer-events:none;z-index:3;animation:dip 11s ease-in-out infinite}@keyframes dip{0%,56%,100%{transform:translateY(-92px)}66%,88%{transform:translateY(-38px)}}@media(max-width:1239px){.dip{display:none}}@media(prefers-reduced-motion:reduce){.dip{animation:none;transform:translateY(-38px)}}`;
+  css.textContent = `.it{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1;pointer-events:none}.it svg,.it img{width:100%;height:auto;max-height:250px;overflow:visible;display:block}
+.it text{font-family:"Permanent Marker","Comic Sans MS",cursive;text-anchor:middle}.it text.lg{font-family:"League Gothic",Impact,sans-serif}
+.it .tp{font:400 clamp(12.5px,1.02vw,17px)/1.12 "Permanent Marker","Comic Sans MS",cursive;color:#17130f;text-align:center;padding:7px 8px 6px;margin:-8px -5px 0;max-width:calc(100% + 10px);transform:rotate(var(--r,-3deg));position:relative;text-wrap:balance;clip-path:polygon(0 8%,3% 24%,0 42%,3% 58%,0 78%,2% 100%,100% 97%,97% 80%,100% 62%,97% 44%,100% 22%,98% 0)}
+.it.sh{pointer-events:auto;cursor:pointer}.it.sh .tp{background:#7b1f33;color:#fff}.it.sh:hover svg,.it.sh:hover img{transform:rotate(-3deg) scale(1.05)}.it.sh:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}@media(prefers-reduced-motion:no-preference){.it.sh svg,.it.sh img{transition:transform .2s}}
+.rail{position:absolute;top:0;bottom:0;width:var(--rail);background:#052024;overflow:hidden;z-index:4;display:none;color-scheme:dark}.rail.l{left:0;border-right:3px solid #0a3a40}.rail.r{right:0;border-left:3px solid #0a3a40}
+.rail:before{content:"";position:absolute;top:0;bottom:0;width:7px;background:#0b0c10}.rail:after{content:"";position:absolute;top:0;bottom:0;width:21px;background:repeating-linear-gradient(#0000 0 210px,#d9d2c0 210px 224px,#0000 224px 470px)}.rail.l:before{right:7px}.rail.l:after{right:0}.rail.r:before{left:7px}.rail.r:after{left:0}
+.rail .it{position:absolute;width:calc(100% - 50px)}.rail.l .it{left:14px}.rail.r .it{right:14px}
+@media(min-width:1000px){.rail{display:block}body.rails{position:relative;padding-inline:var(--rail);--rail:clamp(132px,11.5vw,220px)}.pair{display:none!important}body.rails #bag{padding-inline:calc(var(--rail) + 12px)}}
+.pair{background:#052024;border-block:3px solid #0a3a40;display:flex;justify-content:space-evenly;align-items:flex-end;gap:18px;padding:20px 18px 16px}.pair .it{width:38vw;max-width:170px}.pair .it .tp{font-size:14.5px}
+.lit{animation:hum 5s steps(1) infinite}@keyframes hum{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.72}}.rec{animation:rec 1.4s steps(1) infinite}@keyframes rec{50%{opacity:.15}}
+.it .arm{transform-box:fill-box;transform-origin:0 100%;animation:clp 6s infinite}@keyframes clp{0%,80%,88%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce){.it *{animation:none!important}}@media print{.rail,.pair{display:none!important}body.rails{padding-inline:0}}
+.dip{position:absolute;top:0;right:30%;width:104px;height:150px;pointer-events:none;z-index:3;animation:dip 11s ease-in-out infinite}@keyframes dip{0%,56%,100%{transform:translateY(-150px)}66%,88%{transform:translateY(-38px)}}@media(max-width:1439px){.dip{display:none}}@media(prefers-reduced-motion:reduce){.dip{animation:none;transform:translateY(-38px)}}`;
   const font = document.createElement('link'); font.rel = 'stylesheet'; font.href = 'https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap';
   document.head.append(font, css);
-  const floor = names => {
-    const d = document.createElement('div'); d.className = 'flr'; d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = `<div class="cbl">${[7, 29, 52, 74, 93].map((x, i) => `<i style="left:${x}%;--r:${[82, 98, 86, 94, 80][i]}deg"></i>`).join('')}</div><div class="row">${names.map(n => `<svg viewBox="0 0 ${PROPS[n].w} 220" width="${PROPS[n].w}" height="220">${PROPS[n].body}</svg>`).join('')}</div>`;
-    return d;
+  const TILT = [-4, 3, -2, 4, -3, 2];
+  // one thing: the drawing, then its tape under it. n is a prop name, or ['tote', 'gaffer'] for something from the shop
+  const item = (n, i) => {
+    const shop = Array.isArray(n), p = shop ? SHOP[n[0]](n[1]) : PROPS[n], e = document.createElement(shop ? 'a' : 'div'); e.className = 'it' + (shop ? ' sh' : '');
+    if (shop) { e.href = `/shop?for=${n[1]}` + (p.to ? '#' + p.to : ''); e.setAttribute('aria-label', `${n[0] === 'stickers' ? 'Film crew stickers' : JOBS[n[1]] + ' ' + p.name}, in the Crew Shop`); } else e.setAttribute('aria-hidden', 'true');
+    e.innerHTML = (p.img ? `<img src="${p.img}" width="560" height="600" alt="" loading="lazy">` : `<svg viewBox="0 0 ${p.w || 200} 220" aria-hidden="true">${p.svg || p.body}</svg>`)
+      + (shop ? `<span class="tp" style="--r:${TILT[i % 6]}deg">${p.price ? `${p.name.toUpperCase()}, $${p.price}` : 'WEAR YOUR JOB'}</span>` : p.cap ? `<span class="tp" style="--r:${p.cap.r}deg;background:${T[p.cap.c]}${p.cap.c === 'r' ? ';color:#fff' : ''}">${p.cap.l.join('<br>')}</span>` : '');
+    return e;
   };
+  // trim the empty space around a drawing once it's on the page
+  const trim = e => { const v = e.querySelector('svg'); if (!v) return; try { const b = v.getBBox(); if (b.width) v.setAttribute('viewBox', `${b.x - 4} ${b.y - 4} ${b.width + 8} ${b.height + 8}`); } catch (_) {} };
+
   const path = location.pathname.replace(/\.html$/, '').replace(/^\/|\/$/g, ''), main = document.querySelector('main'), foot = document.querySelector('footer');
-  let key = path === 'index' ? '' : path;
-  if (/^lessons\//.test(path)) {
+  let key = path === 'index' ? '' : path, job = { about: 'director', join: 'production-assistant', board: 'grip', reviews: 'craft-services', work: 'gaffer', book: 'assistant-director', 'director-jaxxx': 'director' }[key] || 'gaffer';
+  const lesson = /^lessons\//.test(path);
+  if (lesson) {
     const t = [...document.querySelectorAll('.lesson summary')].map(e => e.textContent).join(' ') || document.querySelector('.lesson')?.textContent || '';
-    key = [['Chilli', 'Lighting'], ['Effy', 'Editing'], ['Isaiah', 'Sound'], ['Nikki', 'Acting'], ['India', 'Budget'], ['the AD', 'Set']].find(([w]) => t.includes(w))?.[1] || 'Directing';
+    [, key, job] = [['Chilli', 'Lighting', 'gaffer'], ['Effy', 'Editing', 'editor'], ['Isaiah', 'Sound', 'sound'], ['Nikki', 'Acting', 'actress'], ['India', 'Budget', 'producer'], ['the AD', 'Set', 'assistant-director']].find(([w]) => t.includes(w)) || ['', 'Directing', 'director'];
   }
   const sc = SCENES[key]; if (!sc || !main) return;
-  const secs = [...main.children].filter(e => e.matches('section'));
-  if (path === 'shop') { document.getElementById('prices')?.before(floor(sc[0])); document.getElementById('feel')?.before(floor(sc[1])); return; }
-  if (/^lessons\//.test(path)) (secs[1] || foot).before(floor(sc[0])); else if (key === '') { document.getElementById('lessons')?.before(floor(sc[0])); document.getElementById('sound')?.before(floor(sc[1])); foot?.before(floor(['stinger', 'monitor', 'crafty', 'lefty', 'martini'])); return; } else main.prepend(floor(sc[0]));
-  foot?.before(floor(sc[1]));
+  // The nonprofit's page and the privacy page never sell anything. The shop doesn't need to send people to itself.
+  const sells = !['lights-camera-literature', 'privacy', 'shop'].includes(key);
+  const own = [...sc[0], ...sc[1]].filter((x, i, a) => a.indexOf(x) === i), props = [...own.filter(x => x !== 'martini'), ...Object.keys(PROPS).filter(x => !own.includes(x) && x !== 'martini' && x !== 'naan')];
+  const jobs = [job, ...Object.keys(JOBS).filter(j => j !== job)], kinds = ['tote', 'shirt', 'beanie', 'stickers', 'tag'];
+  let pi = 0, gi = 0;
+  const nextProp = () => props[pi++ % props.length];
+  const nextGood = () => { const k = kinds[gi % kinds.length], tags = ['gaffer', 'grip', 'sound', 'makeup-artist'], n = Math.floor(gi++ / 2); return [k, k === 'tag' ? (tags.includes(job) && gi < 6 ? job : tags[n % 4]) : jobs[n % jobs.length]]; };
+
+  // the lapels. slots fill in as they get close to the screen, so a long page stays quick
+  document.body.classList.add('rails');
+  const rails = ['l', 'r'].map(c => { const a = document.createElement('div'); a.className = 'rail ' + c; document.body.append(a); return a; });
+  const io = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting) { io.unobserve(x.target); const e = item(x.target.n, x.target.i); x.target.append(e); e.style.position = 'static'; e.style.width = '100%'; trim(e); } }, { rootMargin: '700px' });
+  const slots = [];
+  const STEP = 430;
+  const grow = () => {
+    if (!matchMedia('(min-width:1000px)').matches) return;
+    const h = document.body.scrollHeight;
+    for (let i = slots.length; ; i++) {
+      const side = i % 2, y = 40 + Math.floor(i / 2) * STEP + side * 215; if (y + 330 > h) break;
+      const d = document.createElement('div'); d.className = 'it'; d.style.top = y + 'px'; d.style.pointerEvents = 'auto'; d.i = i; d.n = sells && i % 3 === 1 ? nextGood() : nextProp(); rails[side].append(d); slots.push(d); io.observe(d);
+    }
+  };
+  grow(); addEventListener('load', grow); addEventListener('resize', grow); new ResizeObserver(grow).observe(main);
+
+  // phones: one pair near the top and one before the end
+  const pair = (a, b) => { const d = document.createElement('div'); d.className = 'pair'; d.append(item(a, 0), item(b, 1)); return d; };
+  const put = (d, at) => { if (at) { at.before(d); requestAnimationFrame(() => d.querySelectorAll('.it').forEach(trim)); } };
+  const secs = [...main.children].filter(e => e.matches('section')), g = (k, j, alt) => sells ? [k, j] : alt;
+  const top = path === 'shop' ? document.getElementById('prices') : key === '' ? document.getElementById('lessons') : lesson ? secs[1] || foot : main.firstElementChild;
+  put(pair(sc[0][0], g('tote', job, sc[0][1])), top);
+  put(pair(g('beanie', job, sc[1][0]), 'martini'), path === 'shop' ? document.getElementById('feel') : foot);
+  if (key === '') put(pair('fridge', ['shirt', 'sound']), document.getElementById('sound'));
+
   // the boom that always dips into frame, on wide screens where the corner is empty
   const head = document.querySelector('header.velvet');
   if (head) { if (getComputedStyle(head).position === 'static') head.style.position = 'relative'; const b = document.createElement('div'); b.className = 'dip'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = `<svg viewBox="0 0 104 150" width="104" height="150"><path d="M104-10L58 40" stroke="${I}" stroke-width="12"/><path d="M104-10L58 40" stroke="#8b93a1" stroke-width="6"/><rect x="36" y="34" width="36" height="96" rx="18" fill="#5b6270" ${st}/><path d="M42 60l-7 4M42 78l-7 4M42 96l-7 4M66 60l7 4M66 78l7 4M66 96l7 4M54 122v12" stroke="${I}" stroke-width="3"/></svg>`; head.append(b); }
