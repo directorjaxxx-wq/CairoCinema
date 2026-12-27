@@ -1,6 +1,6 @@
 // GET  /api/checkout             says if the shop is open
 // GET  /api/checkout?paid=cs_... says if that checkout was paid, so the thank-you scene only shows for real orders
-// POST /api/checkout             { cart: "gaffer:L:2,grip:XL:1", code: "FILMPRO", vet: false } makes a Stripe checkout page and returns its address
+// POST /api/checkout             { cart: "gaffer:L:2,grip:XL:1", code: "FILMPRO" or "STUDENT", vet: false } makes a Stripe checkout page and returns its address
 import { CODES, GOODS, SHIRTS, bill, canMake, cartNotes, codes, hasLook, isGood, isOpen, nameOf, readCart, ready, reply, stripe } from './shop-data.js';
 
 export async function onRequestGet({ request, env }) {
@@ -36,9 +36,7 @@ export async function onRequestPost({ request, env }) {
     // The price already includes sales tax. Stripe works out how much of it is tax in the states added under Tax > Registrations.
     'automatic_tax[enabled]': 'true',
   });
-  // The veteran $5 on a crew order comes off one shirt, so that shirt gets its own line.
-  const first = cart.find(c => !isGood(c));
-  const lines = cart.flatMap(c => isGood(c) ? [{ ...c, cents: GOODS[c.shirt][3] }] : c !== first || !pay.off ? [{ ...c, cents: pay.each }] : [{ ...c, n: 1, cents: pay.each - pay.off }, ...(c.n > 1 ? [{ ...c, n: c.n - 1, cents: pay.each }] : [])]);
+  const lines = cart.map(c => ({ ...c, cents: isGood(c) ? GOODS[c.shirt][3] : pay.each }));
   lines.forEach((c, i) => {
     const g = isGood(c) && GOODS[c.shirt], name = g ? '' : nameOf(c.shirt, c.look), pic = g ? '' : name === 'Actor' ? 'actor-m' : SHIRTS[c.shirt][2], k = `line_items[${i}]`;
     f.set(k + '[quantity]', c.n);

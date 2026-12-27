@@ -1,13 +1,12 @@
 // The crew shirts, in one place for the checkout and for the orders.
-export const PRICE = 4500; // cents, US shipping and sales tax included
-// $45 for everybody, $40 for film people with a code, $35 for veterans who check the box at checkout.
-// Three or more shirts get the crew price instead, and the veteran box takes $5 off that whole order.
+export const PRICE = 3500; // cents, US shipping and sales tax included
+// $35 for everybody, $32 for film people and students with a code, $30 for veterans who check the box at checkout.
+// Crews pay $32 each from three shirts, $31 from ten and $30 for all 13. Veterans pay $30 however many. (Deandre, Dec 27, 4:22 PM)
 // shop.html has the same math in "deal". Change both together.
-export const CODES = ['FILMPRO'];
-export function deal(n, film, vet) {
-  const each = n >= 13 ? 3000 : n >= 10 ? 3100 : n >= 5 ? 3200 : n >= 3 ? 3300 : vet ? 3500 : film ? 4000 : PRICE;
-  const off = n >= 3 && vet ? 500 : 0;
-  return { each, off, total: each * n - off };
+export const CODES = ['FILMPRO', 'STUDENT'];
+export function deal(n, code, vet) {
+  const each = vet || n >= 13 ? 3000 : n >= 10 ? 3100 : n >= 3 || code ? 3200 : PRICE;
+  return { each, total: each * n };
 }
 export const PRINTIFY_SHOP = '30254217';
 export const SIZES = { S: 18100, M: 18101, L: 18102, XL: 18103, '2XL': 18104, '3XL': 18105 };
@@ -49,8 +48,8 @@ export const GOODS = {
 };
 // Shirts get the crew math above. Everything on the prop table is its own price.
 export const isGood = c => Object.hasOwn(GOODS, c.shirt);
-export function bill(cart, film, vet) {
-  const n = cart.filter(c => !isGood(c)).reduce((a, c) => a + c.n, 0), d = n ? deal(n, film, vet) : { each: 0, off: 0, total: 0 };
+export function bill(cart, code, vet) {
+  const n = cart.filter(c => !isGood(c)).reduce((a, c) => a + c.n, 0), d = n ? deal(n, code, vet) : { each: 0, total: 0 };
   return { ...d, total: d.total + cart.filter(isGood).reduce((a, c) => a + c.n * GOODS[c.shirt][3], 0) };
 }
 
