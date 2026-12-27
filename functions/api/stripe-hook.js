@@ -19,7 +19,7 @@ async function signed(secret, header, body) {
 export async function onRequestPost({ request, env }) {
   if (!env.STRIPE_HOOK_SECRET || !env.STRIPE_KEY || !env.PRINTIFY_TOKEN || !env.DB) return reply({ error: 'setup' }, 503);
   const body = await request.text();
-  if (!await signed(env.STRIPE_HOOK_SECRET, request.headers.get('stripe-signature'), body)) return reply({ error: 'signature' }, 400);
+  if (!await signed(env.STRIPE_HOOK_SECRET.trim(), request.headers.get('stripe-signature'), body)) return reply({ error: 'signature' }, 400);
   const event = JSON.parse(body), id = event.data?.object?.id;
   if (!EVENTS.has(event.type) || event.data.object.metadata?.shop !== 'crew') return reply({ skipped: true });
 
@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
     const ship = s.collected_information?.shipping_details || s.shipping_details, a = ship.address, who = s.customer_details || {};
     const name = String(ship.name || who.name || '').trim().split(/\s+/), last = name.length > 1 ? name.pop() : '-';
     const r = await fetch((env.PRINTIFY_API || 'https://api.printify.com') + `/v1/shops/${PRINTIFY_SHOP}/orders.json`, {
-      method: 'POST', headers: { authorization: 'Bearer ' + env.PRINTIFY_TOKEN, 'content-type': 'application/json', 'user-agent': 'FilmSchoolInAFlash' },
+      method: 'POST', headers: { authorization: 'Bearer ' + env.PRINTIFY_TOKEN.trim(), 'content-type': 'application/json', 'user-agent': 'FilmSchoolInAFlash' },
       body: JSON.stringify({
         external_id: id, label: 'Crew-' + id.slice(-8), shipping_method: 1, send_shipping_notification: true,
         line_items: cart.map(c => ({ product_id: SHIRTS[c.shirt][1], variant_id: SIZES[c.size], quantity: c.n })),

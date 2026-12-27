@@ -22,6 +22,14 @@ export const SHIRTS = {
 // so nobody can ever pay for a shirt that we have no way to send.
 export const isOpen = env => env.SHOP_OPEN === 'yes' && !!(env.STRIPE_KEY && env.STRIPE_HOOK_SECRET && env.PRINTIFY_TOKEN && env.DB);
 
+// Which codes are in place and look like the right kind. Yes or no only, never the codes themselves.
+export const ready = env => ({
+  stripe: /^(rk|sk)_live_\S{20,}$/.test(String(env.STRIPE_KEY || '').trim()),
+  hook: /^whsec_\S{16,}$/.test(String(env.STRIPE_HOOK_SECRET || '').trim()),
+  printify: /^\S{40,}$/.test(String(env.PRINTIFY_TOKEN || '').trim()),
+  list: !!env.DB,
+});
+
 // A cart is saved as "gaffer:L:2,grip:XL:1". Returns null if anything in it isn't a real shirt.
 export function readCart(text) {
   const lines = String(text || '').split(',').map(x => x.split(':'));
@@ -37,7 +45,7 @@ export function readCart(text) {
 export async function stripe(env, path, form) {
   const r = await fetch((env.STRIPE_API || 'https://api.stripe.com') + '/v1/' + path, {
     method: form ? 'POST' : 'GET', body: form,
-    headers: { authorization: 'Bearer ' + env.STRIPE_KEY, 'stripe-version': '2026-12-16.endive', ...(form ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) },
+    headers: { authorization: 'Bearer ' + env.STRIPE_KEY.trim(), 'stripe-version': '2026-12-16.endive', ...(form ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) },
   });
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error('Stripe ' + r.status + ' ' + ((body.error && (body.error.code || body.error.type)) || ''));
