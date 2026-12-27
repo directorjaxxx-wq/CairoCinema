@@ -34,7 +34,7 @@
     f.src = `https://www.youtube${quiet ? '-nocookie' : ''}.com/embed/${id}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
     f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
     const p = document.createElement('p'); p.className = 'ytlinks';
-    p.innerHTML = `<a class="button" target="_blank" rel="noopener" href="https://www.youtube.com/${wide ? 'watch?v=' : 'shorts/'}${id}">Watch on YouTube</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@DIRECTORJAXXX?sub_confirmation=1">Subscribe</a>`;
+    p.innerHTML = `<a class="button" target="_blank" rel="noopener" href="https://www.youtube.com/${wide ? 'watch?v=' : 'shorts/'}${id}">Watch on YouTube</a><a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCix2G6NuE_vRSb7c-N9HTqw?sub_confirmation=1">Subscribe</a>`;
     box.append(f, p); if (up) box.append(up);
     v.pause(); spot.replaceWith(box);
     if (wide) box.closest('.lesson')?.classList.add('haswide');

@@ -10,7 +10,7 @@ const SHORT = {
   free: '/', freedom: '/', tip: '/#tip', cause: '/lights-camera-literature', shoot: '/book', crew: '/join', shirts: '/shop', guild: '/board', food: '/reviews',
 };
 const SOCIAL = {
-  youtube: 'https://www.youtube.com/@DIRECTORJAXXX', tiktok: 'https://www.tiktok.com/@filmschoolinaflash',
+  youtube: 'https://www.youtube.com/channel/UCix2G6NuE_vRSb7c-N9HTqw', tiktok: 'https://www.tiktok.com/@filmschoolinaflash',
   instagram: 'https://www.instagram.com/filmschoolinaflash/', facebook: 'https://www.facebook.com/filmschoolinaflash',
 };
 const go = (to, status, age) => new Response(null, { status, headers: { location: to, 'cache-control': 'public, max-age=' + age } });
