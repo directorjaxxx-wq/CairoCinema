@@ -18,34 +18,22 @@ export const SHIRTS = {
   'craft-services': ['Craft Services', '6b308ee7f35f50dcc306e1d3', 'craft-services'],
 };
 
+// The three private codes, found by how they start, so one saved under the wrong name still works.
+// The expected name wins if it holds the right kind of code.
+const KIND = { STRIPE_KEY: /^(rk|sk)_live_\S{20,}$/, STRIPE_HOOK_SECRET: /^whsec_\S{16,}$/, PRINTIFY_TOKEN: /^eyJ\S{100,}$/ };
+const find = (env, name) => [env[name], ...Object.values(env)]
+  .filter(x => typeof x === 'string').map(x => x.trim()).find(x => KIND[name].test(x)) || '';
+export const codes = env => ({ stripe: find(env, 'STRIPE_KEY'), hook: find(env, 'STRIPE_HOOK_SECRET'), printify: find(env, 'PRINTIFY_TOKEN') });
+
+// Which codes are in place. Yes or no only, never the codes themselves.
+export const ready = env => {
+  const c = codes(env);
+  return { stripe: !!c.stripe, hook: !!c.hook, printify: !!c.printify, list: !!env.DB };
+};
+
 // The shop opens only when SHOP_OPEN is "yes" AND everything an order needs is in place,
 // so nobody can ever pay for a shirt that we have no way to send.
-export const isOpen = env => env.SHOP_OPEN === 'yes' && !!(env.STRIPE_KEY && env.STRIPE_HOOK_SECRET && env.PRINTIFY_TOKEN && env.DB);
-
-// Which codes are in place and look like the right kind. Yes or no only, never the codes themselves.
-const KEY = /^(rk|sk)_live_\S{20,}$/;
-// Why the Stripe code isn't working, in one word. Never the code, and never the names people typed.
-const why = env => {
-  const v = String(env.STRIPE_KEY || '').trim();
-  const all = Object.entries(env).filter(([, x]) => typeof x === 'string');
-  if (KEY.test(v)) return 'ok';
-  if (all.some(([n]) => /_live_/i.test(n))) return 'code typed as the name';
-  if (all.some(([, x]) => KEY.test(x.trim()))) return 'saved under another name';
-  if (!v) return 'missing';
-  if (/\.\.\.|\u2026|\u2022|\*/.test(v)) return 'shortened';
-  if (/^pk_/.test(v)) return 'publishable';
-  if (/_test_/.test(v)) return 'test';
-  if (/^whsec_/.test(v)) return 'signing secret';
-  if (/(rk|sk)_live_/.test(v)) return 'extra text around it';
-  return 'something else';
-};
-export const ready = env => ({
-  why: why(env),
-  stripe: /^(rk|sk)_live_\S{20,}$/.test(String(env.STRIPE_KEY || '').trim()),
-  hook: /^whsec_\S{16,}$/.test(String(env.STRIPE_HOOK_SECRET || '').trim()),
-  printify: /^\S{40,}$/.test(String(env.PRINTIFY_TOKEN || '').trim()),
-  list: !!env.DB,
-});
+export const isOpen = env => env.SHOP_OPEN === 'yes' && Object.values(ready(env)).every(Boolean);
 
 // A cart is saved as "gaffer:L:2,grip:XL:1". Returns null if anything in it isn't a real shirt.
 export function readCart(text) {
@@ -62,7 +50,7 @@ export function readCart(text) {
 export async function stripe(env, path, form) {
   const r = await fetch((env.STRIPE_API || 'https://api.stripe.com') + '/v1/' + path, {
     method: form ? 'POST' : 'GET', body: form,
-    headers: { authorization: 'Bearer ' + env.STRIPE_KEY.trim(), 'stripe-version': '2026-12-16.endive', ...(form ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) },
+    headers: { authorization: 'Bearer ' + codes(env).stripe, 'stripe-version': '2026-12-16.endive', ...(form ? { 'content-type': 'application/x-www-form-urlencoded' } : {}) },
   });
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error('Stripe ' + r.status + ' ' + ((body.error && (body.error.code || body.error.type)) || ''));

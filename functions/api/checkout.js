@@ -1,12 +1,12 @@
 // GET  /api/checkout             says if the shop is open
 // GET  /api/checkout?paid=cs_... says if that checkout was paid, so the thank-you scene only shows for real orders
 // POST /api/checkout             { cart: "gaffer:L:2,grip:XL:1" } makes a Stripe checkout page and returns its address
-import { PRICE, SHIRTS, isOpen, readCart, ready, reply, stripe } from './shop-data.js';
+import { PRICE, SHIRTS, codes, isOpen, readCart, ready, reply, stripe } from './shop-data.js';
 
 export async function onRequestGet({ request, env }) {
   const id = new URL(request.url).searchParams.get('paid');
   if (!id) return reply({ open: isOpen(env), ready: ready(env) });
-  if (!env.STRIPE_KEY || !/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(id)) return reply({ paid: false });
+  if (!codes(env).stripe || !/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(id)) return reply({ paid: false });
   try {
     const s = await stripe(env, 'checkout/sessions/' + id);
     return reply({ paid: s.metadata?.shop === 'crew' && s.payment_status === 'paid', waiting: s.status === 'complete' && s.payment_status === 'unpaid' });
