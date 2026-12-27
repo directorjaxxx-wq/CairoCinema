@@ -446,3 +446,17 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 .loops p { margin: .6rem 0 1.25rem; }
 .loops .button { margin-top: auto; }
 .loops img { width: 9rem; height: auto; margin-bottom: .75rem; }
+
+/* the Shop sign: a small lit marquee, so nobody misses it */
+.nav div a[href="/shop"]:not(.button) { padding: 0.35rem 1.3rem 0.45rem; min-height: 60px; font: 400 2.3rem/1 var(--display); letter-spacing: 0.02em; color: #fdeacb; background: #7b1f33; border: 5px dotted #ffcf5a; border-radius: 10px; box-shadow: 0 0 0 3px #7b1f33, 0 0 0 6px #f6b93b, 0 0 26px #f6b93b77; margin: 6px 8px; }
+.nav div a[href="/shop"]:not(.button):hover, .nav div a[href="/shop"]:not(.button):focus-visible { background: #a02a45; color: #fff; border-color: #fff; }
+.nav div { align-items: center; }
+@media (max-width: 700px) { .nav div a[href="/shop"]:not(.button) { order: -1; width: calc(100% - 16px); justify-content: center; font-size: 2.1rem; } }
+@media (prefers-reduced-motion: no-preference) { .nav div a[href="/shop"]:not(.button) { animation: bulbs 1.6s steps(1) infinite; } @keyframes bulbs { 50% { border-color: #fdeacb; } } }
+@media (min-width: 1000px) {
+  .nav:not(.front) div a[href="/shop"]:not(.button) { position: absolute; top: 0.25rem; right: 0.6rem; margin: 6px; min-height: 74px; padding-inline: 1.8rem; font-size: 3rem; }
+  .nav.front div { justify-content: center; }
+  .nav.front div::before { content: ""; order: 0; flex-basis: 100%; }
+  .nav.front div a { order: 1; }
+  .nav.front div a[href="/shop"]:not(.button) { order: -1; min-height: 74px; padding-inline: 1.8rem; font-size: 3rem; }
+}
