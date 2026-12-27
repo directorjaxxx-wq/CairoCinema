@@ -33,7 +33,7 @@ export async function onRequestPost({ request, env }) {
     const s = await stripe(env, 'checkout/sessions/' + encodeURIComponent(id));
     if (s.payment_status !== 'paid') return reply({ waiting: true }); // a slow bank payment. Stripe calls again when it clears
     const cart = readCart(s.metadata?.cart), n = (cart || []).reduce((a, c) => a + c.n, 0);
-    if (!cart || s.currency !== 'usd' || s.amount_subtotal !== PRICE * n) { await save('check', '', 'cart and amount do not match'); return reply({ check: true }); }
+    if (!cart || s.currency !== 'usd' || s.amount_total !== PRICE * n) { await save('check', '', 'cart and amount do not match'); return reply({ check: true }); }
     if (!s.livemode) { await save('test', '', 'test payment, no shirt ordered'); return reply({ test: true }); }
     const ship = s.collected_information?.shipping_details || s.shipping_details, a = ship.address, who = s.customer_details || {};
     const name = String(ship.name || who.name || '').trim().split(/\s+/), last = name.length > 1 ? name.pop() : '-';

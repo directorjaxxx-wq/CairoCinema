@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
     'shipping_options[0][shipping_rate_data][display_name]': 'US shipping, included',
     'shipping_options[0][shipping_rate_data][fixed_amount][amount]': '0',
     'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd',
-    // Stripe adds sales tax only in the states added under Tax > Registrations. With none added, it charges none.
+    // The $35 already includes sales tax. Stripe works out how much of it is tax in the states added under Tax > Registrations.
     'automatic_tax[enabled]': 'true',
   });
   cart.forEach((c, i) => {
@@ -38,7 +38,7 @@ export async function onRequestPost({ request, env }) {
     f.set(k + '[quantity]', c.n);
     f.set(k + '[price_data][currency]', 'usd');
     f.set(k + '[price_data][unit_amount]', PRICE);
-    f.set(k + '[price_data][tax_behavior]', 'exclusive');
+    f.set(k + '[price_data][tax_behavior]', 'inclusive');
     f.set(k + '[price_data][product_data][name]', name + ' Crew Shirt');
     f.set(k + '[price_data][product_data][description]', 'Black, size ' + c.size);
     f.set(k + '[price_data][product_data][tax_code]', 'txcd_30011000'); // clothing, the default on this Stripe account
