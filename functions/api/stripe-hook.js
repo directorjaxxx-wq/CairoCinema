@@ -37,12 +37,13 @@ export async function onRequestPost({ request, env }) {
     if (!s.livemode) { await save('test', '', 'test payment, no shirt ordered'); return reply({ test: true }); }
     const ship = s.collected_information?.shipping_details || s.shipping_details, a = ship.address, who = s.customer_details || {};
     const name = String(ship.name || who.name || '').trim().split(/\s+/), last = name.length > 1 ? name.pop() : '-';
+    // Printify turns an order away when the phone is blank. Checkout asks for one now. For an order from before that, we can add the number to its notes in Stripe.
     const items = [];
     for (const c of cart) items.push({ product_id: await productFor(env, c.shirt, c.look), variant_id: SIZES[c.size], quantity: c.n });
     const { ok, status, out } = await sendOrder(env, {
         external_id: id, label: 'Crew-' + id.slice(-8), shipping_method: 1, send_shipping_notification: true,
         line_items: items,
-        address_to: { first_name: name.join(' '), last_name: last, email: who.email || '', phone: who.phone || '', country: a.country, region: a.state || '', address1: a.line1 || '', address2: a.line2 || '', city: a.city || '', zip: a.postal_code || '' },
+        address_to: { first_name: name.join(' '), last_name: last, email: who.email || '', phone: who.phone || s.metadata?.phone || '000-000-0000', country: a.country, region: a.state || '', address1: a.line1 || '', address2: a.line2 || '', city: a.city || '', zip: a.postal_code || '' },
     });
     if (!ok && status !== 409) throw new Error('Printify ' + status); // 409 means this order is already there
     await save('sent', out.id || '', '');

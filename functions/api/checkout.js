@@ -27,6 +27,7 @@ export async function onRequestPost({ request, env }) {
     'metadata[shop]': 'crew', 'metadata[cart]': notes.cart, ...(notes.cart2 ? { 'metadata[cart2]': notes.cart2 } : {}),
     'payment_intent_data[description]': 'Film School in a Flash crew shirts',
     'shipping_address_collection[allowed_countries][0]': 'US',
+    'phone_number_collection[enabled]': 'true', // Printify won't take an order without a phone number
     'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
     'shipping_options[0][shipping_rate_data][display_name]': 'US shipping, included',
     'shipping_options[0][shipping_rate_data][fixed_amount][amount]': '0',
