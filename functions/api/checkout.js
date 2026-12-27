@@ -1,7 +1,7 @@
 // GET  /api/checkout             says if the shop is open
 // GET  /api/checkout?paid=cs_... says if that checkout was paid, so the thank-you scene only shows for real orders
-// POST /api/checkout             { cart: "gaffer:L:2,grip:XL:1" } makes a Stripe checkout page and returns its address
-import { PRICE, SHIRTS, canMake, cartNotes, codes, hasLook, isOpen, nameOf, readCart, ready, reply, stripe } from './shop-data.js';
+// POST /api/checkout             { cart: "gaffer:L:2,grip:XL:1", code: "FILMPRO", vet: false } makes a Stripe checkout page and returns its address
+import { CODES, SHIRTS, canMake, cartNotes, codes, deal, hasLook, isOpen, nameOf, readCart, ready, reply, stripe } from './shop-data.js';
 
 export async function onRequestGet({ request, env }) {
   const id = new URL(request.url).searchParams.get('paid');
@@ -17,14 +17,15 @@ export async function onRequestPost({ request, env }) {
   if (!isOpen(env)) return reply({ closed: true }, 503);
   const here = new URL(request.url), origin = request.headers.get('origin');
   if (!origin || new URL(origin).host !== here.host) return reply({ error: 'origin' }, 403);
-  let cart = null;
-  try { const t = await request.text(); if (t.length < 700) cart = readCart(JSON.parse(t).cart); } catch (e) { /* cart stays empty */ }
+  let cart = null, code = '', vet = false;
+  try { const t = await request.text(); if (t.length < 800) { const b = JSON.parse(t); cart = readCart(b.cart); code = CODES.find(c => c === String(b.code || '').trim().toUpperCase()) || ''; vet = b.vet === true; } } catch (e) { /* cart stays empty */ }
   if (!cart || (cart.some(c => c.look) && !canMake(env))) return reply({ error: 'cart' }, 400);
-  const notes = cartNotes(cart);
+  const notes = cartNotes(cart), pay = deal(cart.reduce((a, c) => a + c.n, 0), !!code, vet);
   const f = new URLSearchParams({
     mode: 'payment', submit_type: 'pay', integration_identifier: 'crew_shop_qzvtkmra',
     success_url: here.origin + '/shop?paid={CHECKOUT_SESSION_ID}', cancel_url: here.origin + '/shop?back=1',
     'metadata[shop]': 'crew', 'metadata[cart]': notes.cart, ...(notes.cart2 ? { 'metadata[cart2]': notes.cart2 } : {}),
+    'metadata[total]': pay.total, ...(code ? { 'metadata[code]': code } : {}), // the total is what stripe-hook.js checks. Who served isn't written down
     'payment_intent_data[description]': 'Film School in a Flash crew shirts',
     'shipping_address_collection[allowed_countries][0]': 'US',
     'phone_number_collection[enabled]': 'true', // Printify won't take an order without a phone number
@@ -32,14 +33,16 @@ export async function onRequestPost({ request, env }) {
     'shipping_options[0][shipping_rate_data][display_name]': 'US shipping, included',
     'shipping_options[0][shipping_rate_data][fixed_amount][amount]': '0',
     'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd',
-    // The $35 already includes sales tax. Stripe works out how much of it is tax in the states added under Tax > Registrations.
+    // The price already includes sales tax. Stripe works out how much of it is tax in the states added under Tax > Registrations.
     'automatic_tax[enabled]': 'true',
   });
-  cart.forEach((c, i) => {
+  // The veteran $5 on a crew order comes off one shirt, so that shirt gets its own line.
+  const lines = cart.flatMap((c, i) => i || !pay.off ? [{ ...c, cents: pay.each }] : [{ ...c, n: 1, cents: pay.each - pay.off }, ...(c.n > 1 ? [{ ...c, n: c.n - 1, cents: pay.each }] : [])]);
+  lines.forEach((c, i) => {
     const name = nameOf(c.shirt, c.look), pic = name === 'Actor' ? 'actor-m' : SHIRTS[c.shirt][2], k = `line_items[${i}]`;
     f.set(k + '[quantity]', c.n);
     f.set(k + '[price_data][currency]', 'usd');
-    f.set(k + '[price_data][unit_amount]', PRICE);
+    f.set(k + '[price_data][unit_amount]', c.cents);
     f.set(k + '[price_data][tax_behavior]', 'inclusive');
     f.set(k + '[price_data][product_data][name]', name + ' Crew Shirt');
     f.set(k + '[price_data][product_data][description]', 'Black, size ' + c.size);

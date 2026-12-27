@@ -1,6 +1,6 @@
 // Stripe calls this when someone has paid. It sends the shirts to Printify, once per order.
 // If anything goes wrong it answers with an error, and Stripe tries again by itself.
-import { PRICE, SIZES, cartFrom, codes, productFor, ready, reply, sendOrder, stripe } from './shop-data.js';
+import { SIZES, cartFrom, codes, productFor, ready, reply, sendOrder, stripe } from './shop-data.js';
 const TABLE = 'CREATE TABLE IF NOT EXISTS shop_orders (session TEXT PRIMARY KEY, state TEXT, printify TEXT, note TEXT, updated TEXT)';
 const EVENTS = new Set(['checkout.session.completed', 'checkout.session.async_payment_succeeded']);
 
@@ -33,7 +33,8 @@ export async function onRequestPost({ request, env }) {
     const s = await stripe(env, 'checkout/sessions/' + encodeURIComponent(id));
     if (s.payment_status !== 'paid') return reply({ waiting: true }); // a slow bank payment. Stripe calls again when it clears
     const cart = cartFrom(s.metadata), n = (cart || []).reduce((a, c) => a + c.n, 0);
-    if (!cart || s.currency !== 'usd' || s.amount_total !== PRICE * n) { await save('check', '', 'cart and amount do not match'); return reply({ check: true }); }
+    const due = s.metadata?.total ? +s.metadata.total : 3500 * n; // checkout writes the total down. Pages opened before the new prices were $35 a shirt
+    if (!cart || s.currency !== 'usd' || s.amount_total !== due) { await save('check', '', 'cart and amount do not match'); return reply({ check: true }); }
     if (!s.livemode) { await save('test', '', 'test payment, no shirt ordered'); return reply({ test: true }); }
     const ship = s.collected_information?.shipping_details || s.shipping_details, a = ship.address, who = s.customer_details || {};
     const name = String(ship.name || who.name || '').trim().split(/\s+/), last = name.length > 1 ? name.pop() : '-';

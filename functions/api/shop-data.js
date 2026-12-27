@@ -1,5 +1,14 @@
 // The crew shirts, in one place for the checkout and for the orders.
-export const PRICE = 3500; // cents, US shipping included
+export const PRICE = 4500; // cents, US shipping and sales tax included
+// $45 for everybody, $40 for film people with a code, $35 for veterans who check the box at checkout.
+// Three or more shirts get the crew price instead, and the veteran box takes $5 off that whole order.
+// shop.html has the same math in "deal". Change both together.
+export const CODES = ['FILMPRO'];
+export function deal(n, film, vet) {
+  const each = n >= 13 ? 3000 : n >= 10 ? 3100 : n >= 5 ? 3200 : n >= 3 ? 3300 : vet ? 3500 : film ? 4000 : PRICE;
+  const off = n >= 3 && vet ? 500 : 0;
+  return { each, off, total: each * n - off };
+}
 export const PRINTIFY_SHOP = '30254217';
 export const SIZES = { S: 18100, M: 18101, L: 18102, XL: 18103, '2XL': 18104, '3XL': 18105 };
 export const SHIRTS = {

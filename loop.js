@@ -27,7 +27,7 @@
   const spot = document.getElementById('loopspot');
   if (spot) spot.replaceWith(box); else main.append(box);
   // The shirt shows only while the shop is really open, so nobody is sent to a closed register.
-  const shirt = () => { const [slug, name, pic] = SHIRT[who] || SHIRT.lessons; list.prepend(card({ h: 'Wear your position', p: `The ${name} shirt. $35, with US shipping and tax included.`, a: 'See the shirt', u: '/shop?for=' + slug, img: `/images/crew-shop/img/${pic || slug}-front.webp`, alt: `${name} crew shirt` })); };
+  const shirt = () => { const [slug, name, pic] = SHIRT[who] || SHIRT.lessons; list.prepend(card({ h: 'Wear your position', p: `The ${name} shirt. $45, or $40 for film people with code FILMPRO. US shipping and tax included.`, a: 'See the shirt', u: '/shop?for=' + slug, img: `/images/crew-shop/img/${pic || slug}-front.webp`, alt: `${name} crew shirt` })); };
   // On since Deandre's test order reached Printify (Dec 27, 3 PM). Change to false to hide the shirt cards.
   const SHIRTS_READY = true; if (!SHIRTS_READY) return;
   let was = null; try { was = sessionStorage.getItem('shop'); } catch (e) {}
