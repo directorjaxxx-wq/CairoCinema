@@ -1,0 +1,49 @@
+// GET  /api/checkout             says if the shop is open
+// GET  /api/checkout?paid=cs_... says if that checkout was paid, so the thank-you scene only shows for real orders
+// POST /api/checkout             { cart: "gaffer:L:2,grip:XL:1" } makes a Stripe checkout page and returns its address
+import { PRICE, SHIRTS, isOpen, readCart, reply, stripe } from './shop-data.js';
+
+export async function onRequestGet({ request, env }) {
+  const id = new URL(request.url).searchParams.get('paid');
+  if (!id) return reply({ open: isOpen(env) });
+  if (!env.STRIPE_KEY || !/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(id)) return reply({ paid: false });
+  try {
+    const s = await stripe(env, 'checkout/sessions/' + id);
+    return reply({ paid: s.metadata?.shop === 'crew' && s.payment_status === 'paid', waiting: s.status === 'complete' && s.payment_status === 'unpaid' });
+  } catch (e) { return reply({ paid: false }); }
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!isOpen(env)) return reply({ closed: true }, 503);
+  const here = new URL(request.url), origin = request.headers.get('origin');
+  if (!origin || new URL(origin).host !== here.host) return reply({ error: 'origin' }, 403);
+  let cart = null;
+  try { const t = await request.text(); if (t.length < 700) cart = readCart(JSON.parse(t).cart); } catch (e) { /* cart stays empty */ }
+  if (!cart) return reply({ error: 'cart' }, 400);
+  const f = new URLSearchParams({
+    mode: 'payment', submit_type: 'pay', integration_identifier: 'crew_shop_qzvtkmra',
+    success_url: here.origin + '/shop?paid={CHECKOUT_SESSION_ID}', cancel_url: here.origin + '/shop?back=1',
+    'metadata[shop]': 'crew', 'metadata[cart]': cart.map(c => `${c.shirt}:${c.size}:${c.n}`).join(','),
+    'payment_intent_data[description]': 'Film School in a Flash crew shirts',
+    'shipping_address_collection[allowed_countries][0]': 'US',
+    'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
+    'shipping_options[0][shipping_rate_data][display_name]': 'US shipping, included',
+    'shipping_options[0][shipping_rate_data][fixed_amount][amount]': '0',
+    'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd',
+    // Stripe adds sales tax only in the states added under Tax > Registrations. With none added, it charges none.
+    'automatic_tax[enabled]': 'true',
+  });
+  cart.forEach((c, i) => {
+    const [name, , pic] = SHIRTS[c.shirt], k = `line_items[${i}]`;
+    f.set(k + '[quantity]', c.n);
+    f.set(k + '[price_data][currency]', 'usd');
+    f.set(k + '[price_data][unit_amount]', PRICE);
+    f.set(k + '[price_data][tax_behavior]', 'exclusive');
+    f.set(k + '[price_data][product_data][name]', name + ' Crew Shirt');
+    f.set(k + '[price_data][product_data][description]', 'Black, size ' + c.size);
+    f.set(k + '[price_data][product_data][tax_code]', 'txcd_30011000'); // clothing, the default on this Stripe account
+    f.set(k + '[price_data][product_data][images][0]', `https://filmschoolinaflash.com/images/crew-shop/pay/${pic}.jpg`);
+  });
+  try { return reply({ url: (await stripe(env, 'checkout/sessions', f)).url }); }
+  catch (e) { console.error('checkout', e.message); return reply({ error: 'stripe' }, 502); }
+}
