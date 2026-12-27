@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The guild board: film jobs, crew and project help | Film School in a Flash</title>
+  <meta name="description" content="Find crew, find work or get help with your film. Pin a free job card on the guild board. A person reads every card before it goes up.">
+  <meta property="og:title" content="The guild board: film jobs, crew and project help | Film School in a Flash">
+  <meta property="og:description" content="Find crew, find work or get help with your film. Pin a free job card on the guild board. A person reads every card before it goes up.">
+  <meta property="og:image" content="https://filmschoolinaflash.com/images/set-door.jpg">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=1227g">
+  <link rel="canonical" href="https://filmschoolinaflash.com/board">
+  <meta property="og:url" content="https://filmschoolinaflash.com/board">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CairoCinema">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="author" content="Deandre Jackson">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://filmschoolinaflash.com/#company",
+   "name": "CairoCinema",
+   "alternateName": "Cairo Cinema",
+   "url": "https://filmschoolinaflash.com/",
+   "logo": "https://filmschoolinaflash.com/images/logo.png",
+   "image": "https://filmschoolinaflash.com/images/reel-poster.jpg",
+   "description": "CairoCinema (Cairo Cinema) is the Orlando production company of director Deandre Jackson, also known as Director Jaxxx. The team films and photographs models, events and film projects.",
+   "founder": {
+    "@id": "https://filmschoolinaflash.com/about#deandre-jackson"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Orlando",
+    "addressRegion": "FL",
+    "addressCountry": "US"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Orlando"
+   },
+   "knowsAbout": [
+    "Film production",
+    "Video production",
+    "Commercial photography",
+    "Portrait photography",
+    "Model portfolio photography",
+    "Event photography",
+    "Event videography",
+    "Live streaming",
+    "Social media video",
+    "Film tutorials",
+    "Film lighting",
+    "Video editing",
+    "DaVinci Resolve"
+   ],
+   "sameAs": [
+    "https://www.youtube.com/@DIRECTORJAXXX",
+    "https://www.tiktok.com/@filmschoolinaflash",
+    "https://www.instagram.com/filmschoolinaflash/",
+    "https://www.facebook.com/filmschoolinaflash",
+    "https://www.tiktok.com/@directorjaxxx",
+    "https://www.instagram.com/directorjaxx/"
+   ],
+   "parentOrganization": {
+    "@type": "Organization",
+    "@id": "https://filmschoolinaflash.com/#parent",
+    "name": "Navi O's LLC",
+    "alternateName": [
+     "Navi O's",
+     "Navi Os",
+     "Navi Os LLC",
+     "Navios LLC"
+    ],
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Livonia",
+     "addressRegion": "MI",
+     "addressCountry": "US"
+    }
+   }
+  }
+ ]
+}
+  </script>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Film School">
+  <meta name="theme-color" content="#04191e">
+  <script src="/app.js?v=1226e" defer></script>
+</head>
+<body>
+  <header class="velvet">
+    <nav class="nav wrap" aria-label="Main">
+      <a class="home" href="/"><span>CairoCinema</span><img src="images/logo.png" width="1280" height="962" alt="Director Jaxxx"></a>
+      <div>
+        <a href="/">Film School in a Flash</a>
+        <a href="/work">Work</a>
+        <a href="/board" aria-current="page">Guild board</a>
+        <a href="/reviews">Food reviews</a>
+        <a href="/about">About us</a>
+        <a href="/join">Join us</a>
+        <a class="button" href="/book">Book a shoot</a>
+      </div>
+    </nav>
+    <div class="wrap split pitch">
+      <h1>The guild board</h1>
+      <div>
+        <p>Film people looking for work, and projects looking for film people. Take a job off the wall, or pin one up.</p>
+        <div class="actions"><a class="button" href="#post">Pin a job</a><a class="button quiet" href="#shoutout">Get your film mentioned</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="guild">
+    <section class="band" id="jobs">
+      <div class="wrap">
+        <div class="boardtop">
+          <h2>Open jobs</h2>
+          <div class="sifts">
+          <div class="sift" id="where" role="group" aria-label="Where">
+            <button type="button" data-place="" aria-pressed="true">Everywhere</button>
+            <button type="button" data-place="Orlando" aria-pressed="false">Orlando</button>
+            <button type="button" data-place="Detroit" aria-pressed="false">Detroit</button>
+            <button type="button" data-place="Florida" aria-pressed="false">Florida</button>
+          </div>
+          <div class="sift" id="what" role="group" aria-label="What">
+            <button type="button" data-kind="" aria-pressed="true">All cards</button>
+            <button type="button" data-kind="crew" aria-pressed="false">Crew wanted</button>
+            <button type="button" data-kind="help" aria-pressed="false">Project needs help</button>
+            <button type="button" data-kind="work" aria-pressed="false">Looking for work</button>
+          </div>
+          </div>
+        </div>
+        <p id="boardsay" role="status"></p>
+        <ul class="cards" id="cards">
+          <li class="card crew" data-city="Orlando Detroit">
+            <p class="tape">Crew wanted</p>
+            <h3>Cast and crew for our short films</h3>
+            <p class="facts">Orlando and Detroit<br><b>Unpaid, with credit</b></p>
+            <p class="body">First-timers are welcome, in front of the camera or behind it. When a film is listed on IMDb, we submit a credit for everyone who worked on it.</p>
+            <p class="from">CairoCinema</p>
+            <a class="reach" href="/join">See the roles</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band lit" id="post">
+      <div class="wrap story">
+        <div>
+          <h2>Pin a job</h2>
+          <p style="margin-top:1.5rem">For now the board covers Orlando, Detroit and the rest of Florida.</p>
+          <p style="margin-top:1.25rem">It's free. We read every card before it goes up, and it stays for 30 days.</p>
+          <p style="margin-top:1.25rem">There are no comments here. People contact you directly, using the email or link you choose to show.</p>
+          <ul class="house-rules">
+            <li>You need to be 18 or older to pin a card.</li>
+            <li>Say what it pays, even if that's nothing.</li>
+            <li>Leave out phone numbers and home addresses.</li>
+            <li>Nobody should pay to get a job. If someone asks you to, tell us at <a href="mailto:hello@filmschoolinaflash.com">hello@filmschoolinaflash.com</a>.</li>
+          </ul>
+        </div>
+        <form id="pin" novalidate>
+          <label for="kind">What do you need?
+            <select id="kind" name="kind"><option value="crew">I need crew or cast</option><option value="help">My project needs help</option><option value="work">I'm looking for work</option></select>
+          </label>
+          <label for="pay">Pay
+            <select id="pay" name="pay" required><option value="">Choose one</option><option>Paid</option><option>Unpaid, with credit</option><option>Trade</option><option>Volunteer</option></select>
+          </label>
+          <label for="title" class="full">Headline <input id="title" name="title" maxlength="80" placeholder="Gaffer for a two-day short" required></label>
+          <fieldset class="full places"><legend>Where is it?</legend>
+            <label><input type="radio" name="city" value="Orlando" required> <span>Orlando</span></label>
+            <label><input type="radio" name="city" value="Detroit"> <span>Detroit</span></label>
+            <label><input type="radio" name="city" value="Florida"> <span>Florida</span></label>
+          </fieldset>
+          <label for="body" class="full">The details <textarea id="body" name="body" rows="6" maxlength="700" placeholder="Dates, what the job is, and how much it pays" required></textarea></label>
+          <label for="contact" class="full">Email or link to show on the card <input id="contact" name="contact" maxlength="200" autocapitalize="off" required></label>
+          <label for="name">Your name or company <input id="name" name="name" maxlength="60" autocomplete="name" required></label>
+          <label for="email">Your email, just for us <input id="email" name="email" type="email" maxlength="120" autocomplete="email" required></label>
+          <label class="check full"><input type="checkbox" name="adult" required> I'm 18 or older</label>
+          <label class="check full"><input type="checkbox" name="shout"> I also want a $10 shout-out for my film</label>
+          <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="full"><button class="button" type="submit">Send my card</button><p id="status" role="status"></p></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="band velvet" id="shoutout">
+      <div class="wrap split">
+        <div>
+          <h2>Get your film mentioned for $10</h2>
+          <p style="margin-top:1.25rem">Chip in $10 and we'll shout out your film or project on our pages. Put its name in the Cash App note, then send us the link at <a href="mailto:hello@filmschoolinaflash.com?subject=Shout-out">hello@filmschoolinaflash.com</a>.</p>
+          <p style="margin-top:1rem">We tell viewers it's a paid mention. If a project isn't right for our pages, we send the $10 back. It goes to CairoCinema and isn't a charitable donation.</p>
+        </div>
+        <div><a class="button" href="https://cash.app/$NaviosHL/10" data-pay="cashapp" target="_blank" rel="noopener">Send $10 on Cash App</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>CairoCinema (Cairo Cinema) is the production company of director Deandre Jackson in Orlando, Florida. It operates under Navi O's LLC of Livonia, Michigan.</p>
+      <p>All photography is by Deandre Jackson.</p>
+      <p>Our why: we want young people to learn film even if they can't pay for film school. We also give our time to <a href="/lights-camera-literature">Lights Camera Literature</a>, a Maryland nonprofit.</p>
+      <p><a href="https://cash.app/$NaviosHL" data-pay="cashapp" target="_blank" rel="noopener">Tip us on Cash App</a> to keep the lessons free. Tips go to CairoCinema and aren't charitable donations.</p>
+      <p>Film School in a Flash: <a href="https://www.youtube.com/@DIRECTORJAXXX">YouTube</a>, <a href="https://www.tiktok.com/@filmschoolinaflash">TikTok</a>, <a href="https://www.instagram.com/filmschoolinaflash/">Instagram</a>, <a href="https://www.facebook.com/filmschoolinaflash">Facebook</a></p>
+      <p><a href="/director-jaxxx">Director Jaxxx</a>: <a href="https://www.tiktok.com/@directorjaxxx">TikTok</a>, <a href="https://www.instagram.com/directorjaxx/">Instagram</a></p>
+      <p><a href="mailto:hello@filmschoolinaflash.com">hello@filmschoolinaflash.com</a></p>
+      <p><a href="/privacy">Privacy</a></p>
+    </div>
+  </footer>
+  <script src="board.js?v=1227g" defer></script>
+  <script src="count.js?v=1226e" defer></script>
+</body>
+</html>

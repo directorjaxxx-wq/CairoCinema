@@ -7,7 +7,7 @@ const MOVED = new Set([OLD, 'www.filmschoolinaflash.com', 'business.filmschoolin
 // Short links to say out loud or put on screen, like filmschoolinaflash.com/effy. Each shows up as "Short link: effy" on /stats.
 const SHORT = {
   effy: '/#effy', nikki: '/#nikki', india: '/#india', chilli: '/#chilli', isaiah: '/#sound', jaxxx: '/director-jaxxx',
-  free: '/', freedom: '/', tip: '/#tip', cause: '/lights-camera-literature', shoot: '/book', crew: '/join', shirts: '/shop',
+  free: '/', freedom: '/', tip: '/#tip', cause: '/lights-camera-literature', shoot: '/book', crew: '/join', shirts: '/shop', guild: '/board', food: '/reviews',
 };
 const SOCIAL = {
   youtube: 'https://www.youtube.com/@DIRECTORJAXXX', tiktok: 'https://www.tiktok.com/@filmschoolinaflash',
@@ -29,10 +29,12 @@ export async function onRequest({ request, next }) {
   const url = new URL(request.url);
   if (request.method !== 'GET' && request.method !== 'HEAD') return next();
   if (/^\/(media|api)\//.test(url.pathname)) return next();
+  // The business plans came off the site on Dec 27, 2026. Old links, ads and bookmarks land on the guild board.
+  if (/^\/business(\.html)?\/?$/.test(url.pathname)) return go(HOME + '/board' + url.search, 302, 300);
   const short = shortLink(url);
   if (short) return go(short, 302, 300);
   if (!MOVED.has(url.host)) return next();
-  if (url.host.startsWith('business.') && url.pathname === '/') return go(HOME + '/business' + (url.search || '?from=link-business'), 302, 300);
+  if (url.host.startsWith('business.') && url.pathname === '/') return go(HOME + '/board' + (url.search || '?from=link-business'), 302, 300);
   const path = /^\/tutorials(\.html)?\/?$/.test(url.pathname) ? '/' : url.pathname;
   return go(HOME + path + url.search, 301, 3600);
 }

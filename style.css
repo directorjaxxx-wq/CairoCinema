@@ -395,3 +395,36 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 .showname { margin: 0.8rem auto 0; max-width: none; color: #fff3df; font-size: clamp(1.05rem, 2.4vw, 1.35rem); } .showname span { display: block; color: #ffd86b; }
 .showlinks { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1.2rem; margin: 0.8rem auto 0.2rem; max-width: none; } .showlinks a:not(.button) { color: #fff3df; padding-block: 0.6rem; }
 @media (max-width: 699px) { .series { padding-inline: 0.5rem; } .bulbs { padding: 1.5rem 1.25rem; } .bulbs::before { inset: 0.4rem; border-width: 0.42rem; } }
+
+/* The guild board: job cards taped to a set wall */
+.guild #jobs { background: var(--house); }
+.boardtop { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; }
+.sift { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sifts { display: grid; gap: .75rem; }
+.sift button { min-height: 44px; padding: .4rem 1rem; font: 600 1rem/1.3 "Libre Franklin", system-ui, sans-serif; color: var(--screen); background: transparent; border: 2px solid var(--seat); border-radius: 3px; cursor: pointer; }
+.sift button:hover { border-color: var(--screen); }
+.sift button[aria-pressed="true"] { background: var(--screen); border-color: var(--screen); color: var(--ink); }
+.sift button:focus-visible { outline-color: var(--amber); }
+#boardsay:not(:empty) { margin-top: 1.75rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 2.75rem 1.75rem; margin: 3rem 0 0; padding: 0; list-style: none; align-items: start; }
+.card { --tape: #2bd391; position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 2.4rem 1.5rem 1.5rem; background: #fff6e4; color: var(--ink); box-shadow: 0 14px 30px rgb(0 0 0 / .35); }
+.card.help { --tape: #ffb84d; } .card.work { --tape: #8fd4ff; }
+.card .tape { position: absolute; top: -.95rem; left: 1.25rem; padding: .3rem 1rem; background: var(--tape); font-weight: 600; line-height: 1.3; rotate: -1.5deg; }
+.card:nth-child(3n+2) .tape { rotate: 1.2deg; left: 2.25rem; }
+.card h3 { font-size: 2.1rem; overflow-wrap: anywhere; }
+.card .facts { margin-top: .8rem; line-height: 1.5; }
+.card .body { margin-top: .9rem; white-space: pre-line; overflow-wrap: anywhere; }
+.card .from { margin-top: .9rem; color: #3f5a60; overflow-wrap: anywhere; }
+.card .reach { display: inline-flex; align-items: center; min-height: 44px; margin-top: .75rem; font-weight: 600; }
+.card a:focus-visible { outline-color: var(--velvet); }
+.places { display: flex; flex-wrap: wrap; gap: .6rem; }
+.places label { display: block; position: relative; cursor: pointer; }
+.places input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; }
+.places span { display: inline-flex; align-items: center; min-height: 48px; padding: .5rem 1.4rem; border: 2px solid currentColor; border-radius: 3px; }
+.places input:checked + span { background: var(--velvet); border-color: var(--velvet); color: var(--screen); }
+.velvet .places input:checked + span { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.places input:focus-visible + span { outline: 3px solid var(--seat); outline-offset: 2px; }
+.velvet .places input:focus-visible + span { outline-color: var(--screen); }
+.house-rules { margin-top: 1.5rem; padding-left: 1.1rem; max-width: 62ch; }
+.house-rules li + li { margin-top: .6rem; }
+.guild form .check { display: flex; }

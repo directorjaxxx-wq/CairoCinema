@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Board desk | Film School in a Flash</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css?v=1227g">
+<style>
+main { background: var(--screen); color: var(--ink); min-height: 100vh; padding-block: 2.5rem 4rem; }
+h1 { font-size: 3.2rem; } h2 { font-size: 2.2rem; margin-top: 3rem; } #open { display: flex; flex-wrap: wrap; align-items: end; margin-top: 1.5rem; } #open label { width: min(20rem, 100%); }
+.one { padding-block: 1.5rem; border-top: 2px solid var(--velvet); margin-top: 1rem; } .one h3 { font-size: 1.9rem; } .one p { margin-top: .5rem; white-space: pre-line; overflow-wrap: anywhere; }
+.acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; } .flag { font-weight: 600; }
+</style>
+</head>
+<body>
+<main><div class="wrap">
+  <h1>Board desk</h1>
+  <p>Read each card, then pin it or pass. Nothing shows on the site until you pin it.</p>
+  <form id="open"><label for="key">Stats key <input id="key" type="password" autocomplete="current-password" required></label> <button class="button">Open</button></form>
+  <p id="say" role="status" style="margin-top:1rem"></p>
+  <div id="lists"></div>
+</div></main>
+<script>
+const $ = id => document.getElementById(id), KIND = { crew: 'Crew wanted', help: 'Project needs help', work: 'Looking for work', food: 'Food review invite' };
+let key = ''; try { key = sessionStorage.getItem('statskey') || ''; } catch (e) {}
+const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
+const call = (url, o = {}) => fetch(url, { ...o, headers: { 'x-stats-key': key } });
+async function act(id, what) {
+  if (what === 'erase' && !confirm('Erase this card for good?')) return;
+  const r = await call('/api/board', { method: 'POST', body: JSON.stringify({ act: what, id }) }).catch(() => null);
+  if (!r || !r.ok) { $('say').textContent = "That didn't save. Try again."; return; } load();
+}
+async function load() {
+  const r = await call('/api/board?desk').catch(() => null);
+  if (!r || !r.ok) { $('say').textContent = r && r.status === 401 ? "That key didn't match. Try again." : "The cards didn't load. Try again."; return; }
+  try { sessionStorage.setItem('statskey', key); } catch (e) {}
+  const { cards } = await r.json(); $('open').hidden = true; $('say').textContent = ''; $('lists').replaceChildren();
+  [['Waiting for you', c => c.state === 'new' && c.kind !== 'food'], ['Food review invites', c => c.state !== 'down' && c.kind === 'food'], ['On the board', c => c.state === 'up' && c.kind !== 'food'], ['Passed', c => c.state === 'down']].forEach(([title, f]) => {
+    const some = cards.filter(f); $('lists').append(el('h2', title + ' (' + some.length + ')'));
+    some.forEach(c => {
+      const d = el('div', '', 'one'), a = el('div', '', 'acts');
+      d.append(el('h3', c.title), el('p', [KIND[c.kind], c.city, c.pay].filter(Boolean).join(', ')), el('p', c.body), el('p', 'Shown contact: ' + (c.contact || 'none') + '\nFrom: ' + c.name + ', ' + c.email + '\nSent: ' + c.sent + (c.shown ? ', pinned ' + c.shown : '')));
+      if (c.shout) d.append(el('p', 'Wants a $10 shout-out. Check Cash App before you post it.', 'flag'));
+      const b = (t, w, q) => { const x = el('button', t, 'button' + (q ? ' quiet' : '')); x.type = 'button'; x.onclick = () => act(c.id, w); a.append(x); };
+      if (c.kind !== 'food' && c.state !== 'up') b('Pin it', 'up'); if (c.state !== 'down') b(c.state === 'up' ? 'Take it down' : 'Pass', 'down', 1); if (c.state === 'down') b('Erase', 'erase', 1);
+      d.append(a); $('lists').append(d);
+    });
+  });
+}
+$('open').onsubmit = e => { e.preventDefault(); key = $('key').value; load(); };
+if (key) load();
+</script>
+</body>
+</html>
