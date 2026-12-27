@@ -31,21 +31,109 @@ export const ready = env => {
   return { stripe: !!c.stripe, hook: !!c.hook, printify: !!c.printify, list: !!env.DB };
 };
 
+// Who else can be on the front. Each person is one see-through picture that sits on top of the job's quote,
+// so any person works on any job. [person, whole front for the Director, 1 if a woman]
+// These are picture numbers inside our own Printify library, not links and not secrets.
+export const PEOPLE = {
+  'jda': ['6b313c8ae2ae91b0b9a5c870', '6b313a6048b57e1183d3f546', 0],
+  'natural': ['6b313c8d819289f90371c109', '6b313a63fb24ba729656ad05', 1],
+  'turban': ['6b313c97819289f90371c10b', '6b313a71fb24ba729656ad1d', 0],
+  'waves': ['6b313c973c7c005950637cf3', '6b313a78567d5b04f46cf598', 1],
+  'crop': ['6b313c8660cbc2d8271b7f6f', '6b313a59f53623491c6c3f14', 0],
+  'hijab': ['6b313c8d59bdeaba4779c988', '6b313a5d1aa5cfce30bbda9d', 1],
+  'redbeard': ['6b313c8f02a523880da93d7c', '6b313a6b567d5b04f46cf594', 0],
+  'silverbob': ['6b313c923c7c005950637cf0', '6b313a6802a523880da93d0c', 1],
+  'straight': ['6b313c91fc6b8fb3b5cfb2f8', '6b313a6c39a89373e70ebda5', 0],
+  'graywise': ['6b313c8853edb65d2c9d9436', '6b313a5a78ff96ae3867ae20', 0],
+  'braid': ['6b313c86819289f90371c108', '6b313a59bfdc7294674ab3d8', 1],
+  'vitiligo': ['6b313c971b07ba786e989c3a', '6b313a783c7c005950637b60', 1],
+  'swept': ['6b313c9479a9dd92d51bdea1', '6b313a7204c17cfb2772b459', 0],
+  'topknot': ['6b313c94e51e1ce7c6a55a26', '6b313a7299d4f6b16769f31e', 0],
+  'undercut': ['6b313c96ce1a6768a35447f0', '6b313a738a5867eedc20f5d1', 0],
+  'lob': ['6b313c8b79a9dd92d51bde9f', '6b313a63567d5b04f46cf592', 1],
+  'fade': ['6b313c8699d4f6b16769f3ec', '6b313a5bec5f3f5bf263c555', 0],
+  'pony': ['6b313c9078ff96ae3867afd6', '6b313a6839a89373e70ebda4', 1],
+};
+// The picture with the job's quote, and the job's back.
+const ART = {
+  'director': ['', '6b309a852f9e62b0744c68b8'],
+  'assistant-director': ['6b313c9af51d69663da44f95', '6b309a81b44254b45b505447'],
+  'producer': ['6b313cac3c7c005950637cf7', '6b309a8b8ac85a327ebaf435'],
+  'gaffer': ['6b313ca5567d5b04f46cf5dd', '6b309a898a803cb448979b6d'],
+  'sound': ['6b313cb0f53623491c6c4017', '6b309a8e31b2d0cfaa6480fe'],
+  'editor': ['6b313ca17d6a493dabfc6cef', '6b309a86b44254b45b505449'],
+  'actress': ['6b313c9e60cbc2d8271b7f72', '6b309a82a654a5d3a7f25b25'],
+  'production-assistant': ['6b31403f65f4adceadc78467', '6b309a8c348e4a03ecb8fba8'],
+  'best-boy': ['6b313c9ece9325e554c4590c', '6b309a82dac15c2e2dff8405'],
+  'grip': ['6b313ca4ce1a6768a35447f3', '6b309a869711d6259b1bb429'],
+  'script-supervisor': ['6b313cac740ea35c02d3be35', '6b309a8dedee65233546fe33'],
+  'makeup-artist': ['6b313ca67d6a493dabfc6cf0', '6b309a8ab31c8cb388569bd8'],
+  'craft-services': ['6b313ca160cbc2d8271b7f73', '6b309a81b44254b45b505448'],
+};
+const ACTOR_BACK = '6b313c8748b57e1183d3f690';
+export const nameOf = (shirt, look) => shirt === 'actress' && look && !PEOPLE[look][2] ? 'Actor' : SHIRTS[shirt][0];
+
+// Printify's code says inside it what it's allowed to do. Making a new shirt needs "products.write".
+export const canMake = env => {
+  try { return JSON.parse(atob(codes(env).printify.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).scopes.includes('products.write'); } catch (e) { return false; }
+};
+// A person can be sold on a job only when all the pictures for it are in the library.
+export const hasLook = (shirt, look) => Object.hasOwn(PEOPLE, look) && !!(shirt === 'director' ? PEOPLE[look][1] : PEOPLE[look][0] && ART[shirt][0]);
+
+const printify = async (env, path, body) => {
+  const r = await fetch((env.PRINTIFY_API || 'https://api.printify.com') + `/v1/shops/${PRINTIFY_SHOP}/${path}`, {
+    method: 'POST', headers: { authorization: 'Bearer ' + codes(env).printify, 'content-type': 'application/json', 'user-agent': 'FilmSchoolInAFlash' }, body: JSON.stringify(body),
+  });
+  return { ok: r.ok, status: r.status, out: await r.json().catch(() => ({})) };
+};
+export const sendOrder = (env, order) => printify(env, 'orders.json', order);
+
+// The Printify shirt for a job and a person. The first time somebody buys one, it gets made as a draft and remembered.
+export async function productFor(env, shirt, look) {
+  if (!look) return SHIRTS[shirt][1];
+  const key = shirt + ':' + look;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS shop_products (key TEXT PRIMARY KEY, printify TEXT, made TEXT)').run();
+  const old = await env.DB.prepare('SELECT printify FROM shop_products WHERE key = ?').bind(key).first();
+  if (old) return old.printify;
+  const at = id => ({ id, x: 0.5, y: 0.5, scale: 0.92, angle: 0 }), ids = Object.values(SIZES), name = nameOf(shirt, look);
+  const front = shirt === 'director' ? [at(PEOPLE[look][1])] : [at(ART[shirt][0]), at(PEOPLE[look][0])];
+  const r = await printify(env, 'products.json', {
+    title: name + ' Crew Shirt - Film School in a Flash',
+    description: 'Soft, breathable black cotton tee. A quote on the front in marker on gaffer tape. On the back, your position and what you really do all day.',
+    blueprint_id: 12, print_provider_id: 29, is_economy_shipping_enabled: true,
+    variants: ids.map(id => ({ id, price: PRICE, is_enabled: true })),
+    print_areas: [{ variant_ids: ids, placeholders: [
+      { position: 'front', decoration_method: 'dtg', images: front },
+      { position: 'back', decoration_method: 'dtg', images: [at(name === 'Actor' ? ACTOR_BACK : ART[shirt][1])] },
+    ] }],
+  });
+  if (!r.ok || !r.out.id) throw new Error('Printify shirt ' + r.status);
+  await env.DB.prepare('INSERT INTO shop_products VALUES (?1, ?2, ?3) ON CONFLICT(key) DO NOTHING').bind(key, r.out.id, new Date().toISOString()).run();
+  return r.out.id;
+}
+
 // The shop opens only when SHOP_OPEN is "yes" AND everything an order needs is in place,
 // so nobody can ever pay for a shirt that we have no way to send.
 export const isOpen = env => env.SHOP_OPEN === 'yes' && Object.values(ready(env)).every(Boolean);
 
-// A cart is saved as "gaffer:L:2,grip:XL:1". Returns null if anything in it isn't a real shirt.
+// A cart is saved as "gaffer:L:2,grip:XL:1:jda". The last part is who's on the front, left out for our cast member.
+// Returns null if anything in it isn't a real shirt.
 export function readCart(text) {
   const lines = String(text || '').split(',').map(x => x.split(':'));
   if (!text || lines.length > 15) return null;
   const cart = [];
-  for (const [shirt, size, n] of lines) {
-    if (!Object.hasOwn(SHIRTS, shirt || '') || !Object.hasOwn(SIZES, size || '') || !/^([1-9]|10)$/.test(n || '')) return null;
-    cart.push({ shirt, size, n: +n });
+  for (const [shirt, size, n, look = '', more] of lines) {
+    if (!Object.hasOwn(SHIRTS, shirt || '') || !Object.hasOwn(SIZES, size || '') || !/^([1-9]|10)$/.test(n || '') || more !== undefined || (look && !hasLook(shirt, look))) return null;
+    cart.push({ shirt, size, n: +n, look });
   }
   return cart;
 }
+// Stripe keeps 500 letters per note, so a long cart is kept in two.
+export const cartNotes = cart => {
+  const t = cart.map(c => [c.shirt, c.size, c.n, c.look].filter(Boolean).join(':'));
+  return { cart: t.slice(0, 8).join(','), ...(t.length > 8 ? { cart2: t.slice(8).join(',') } : {}) };
+};
+export const cartFrom = m => readCart([m?.cart, m?.cart2].filter(Boolean).join(','));
 
 export async function stripe(env, path, form) {
   const r = await fetch((env.STRIPE_API || 'https://api.stripe.com') + '/v1/' + path, {

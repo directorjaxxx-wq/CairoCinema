@@ -1,11 +1,11 @@
 // GET  /api/checkout             says if the shop is open
 // GET  /api/checkout?paid=cs_... says if that checkout was paid, so the thank-you scene only shows for real orders
 // POST /api/checkout             { cart: "gaffer:L:2,grip:XL:1" } makes a Stripe checkout page and returns its address
-import { PRICE, SHIRTS, codes, isOpen, readCart, ready, reply, stripe } from './shop-data.js';
+import { PRICE, SHIRTS, canMake, cartNotes, codes, hasLook, isOpen, nameOf, readCart, ready, reply, stripe } from './shop-data.js';
 
 export async function onRequestGet({ request, env }) {
   const id = new URL(request.url).searchParams.get('paid');
-  if (!id) return reply({ open: isOpen(env), ready: ready(env) });
+  if (!id) return reply({ open: isOpen(env), ready: ready(env), people: canMake(env) ? Object.keys(SHIRTS).filter(s => hasLook(s, 'jda')) : [] });
   if (!codes(env).stripe || !/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(id)) return reply({ paid: false });
   try {
     const s = await stripe(env, 'checkout/sessions/' + id);
@@ -19,11 +19,12 @@ export async function onRequestPost({ request, env }) {
   if (!origin || new URL(origin).host !== here.host) return reply({ error: 'origin' }, 403);
   let cart = null;
   try { const t = await request.text(); if (t.length < 700) cart = readCart(JSON.parse(t).cart); } catch (e) { /* cart stays empty */ }
-  if (!cart) return reply({ error: 'cart' }, 400);
+  if (!cart || (cart.some(c => c.look) && !canMake(env))) return reply({ error: 'cart' }, 400);
+  const notes = cartNotes(cart);
   const f = new URLSearchParams({
     mode: 'payment', submit_type: 'pay', integration_identifier: 'crew_shop_qzvtkmra',
     success_url: here.origin + '/shop?paid={CHECKOUT_SESSION_ID}', cancel_url: here.origin + '/shop?back=1',
-    'metadata[shop]': 'crew', 'metadata[cart]': cart.map(c => `${c.shirt}:${c.size}:${c.n}`).join(','),
+    'metadata[shop]': 'crew', 'metadata[cart]': notes.cart, ...(notes.cart2 ? { 'metadata[cart2]': notes.cart2 } : {}),
     'payment_intent_data[description]': 'Film School in a Flash crew shirts',
     'shipping_address_collection[allowed_countries][0]': 'US',
     'shipping_options[0][shipping_rate_data][type]': 'fixed_amount',
@@ -34,7 +35,7 @@ export async function onRequestPost({ request, env }) {
     'automatic_tax[enabled]': 'true',
   });
   cart.forEach((c, i) => {
-    const [name, , pic] = SHIRTS[c.shirt], k = `line_items[${i}]`;
+    const name = nameOf(c.shirt, c.look), pic = name === 'Actor' ? 'actor-m' : SHIRTS[c.shirt][2], k = `line_items[${i}]`;
     f.set(k + '[quantity]', c.n);
     f.set(k + '[price_data][currency]', 'usd');
     f.set(k + '[price_data][unit_amount]', PRICE);

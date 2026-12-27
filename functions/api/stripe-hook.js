@@ -1,6 +1,6 @@
 // Stripe calls this when someone has paid. It sends the shirts to Printify, once per order.
 // If anything goes wrong it answers with an error, and Stripe tries again by itself.
-import { PRICE, PRINTIFY_SHOP, SHIRTS, SIZES, codes, readCart, ready, reply, stripe } from './shop-data.js';
+import { PRICE, SIZES, cartFrom, codes, productFor, ready, reply, sendOrder, stripe } from './shop-data.js';
 const TABLE = 'CREATE TABLE IF NOT EXISTS shop_orders (session TEXT PRIMARY KEY, state TEXT, printify TEXT, note TEXT, updated TEXT)';
 const EVENTS = new Set(['checkout.session.completed', 'checkout.session.async_payment_succeeded']);
 
@@ -32,21 +32,19 @@ export async function onRequestPost({ request, env }) {
   try {
     const s = await stripe(env, 'checkout/sessions/' + encodeURIComponent(id));
     if (s.payment_status !== 'paid') return reply({ waiting: true }); // a slow bank payment. Stripe calls again when it clears
-    const cart = readCart(s.metadata?.cart), n = (cart || []).reduce((a, c) => a + c.n, 0);
+    const cart = cartFrom(s.metadata), n = (cart || []).reduce((a, c) => a + c.n, 0);
     if (!cart || s.currency !== 'usd' || s.amount_total !== PRICE * n) { await save('check', '', 'cart and amount do not match'); return reply({ check: true }); }
     if (!s.livemode) { await save('test', '', 'test payment, no shirt ordered'); return reply({ test: true }); }
     const ship = s.collected_information?.shipping_details || s.shipping_details, a = ship.address, who = s.customer_details || {};
     const name = String(ship.name || who.name || '').trim().split(/\s+/), last = name.length > 1 ? name.pop() : '-';
-    const r = await fetch((env.PRINTIFY_API || 'https://api.printify.com') + `/v1/shops/${PRINTIFY_SHOP}/orders.json`, {
-      method: 'POST', headers: { authorization: 'Bearer ' + code.printify, 'content-type': 'application/json', 'user-agent': 'FilmSchoolInAFlash' },
-      body: JSON.stringify({
+    const items = [];
+    for (const c of cart) items.push({ product_id: await productFor(env, c.shirt, c.look), variant_id: SIZES[c.size], quantity: c.n });
+    const { ok, status, out } = await sendOrder(env, {
         external_id: id, label: 'Crew-' + id.slice(-8), shipping_method: 1, send_shipping_notification: true,
-        line_items: cart.map(c => ({ product_id: SHIRTS[c.shirt][1], variant_id: SIZES[c.size], quantity: c.n })),
+        line_items: items,
         address_to: { first_name: name.join(' '), last_name: last, email: who.email || '', phone: who.phone || '', country: a.country, region: a.state || '', address1: a.line1 || '', address2: a.line2 || '', city: a.city || '', zip: a.postal_code || '' },
-      }),
     });
-    const out = await r.json().catch(() => ({}));
-    if (!r.ok && r.status !== 409) throw new Error('Printify ' + r.status); // 409 means this order is already there
+    if (!ok && status !== 409) throw new Error('Printify ' + status); // 409 means this order is already there
     await save('sent', out.id || '', '');
     return reply({ sent: true });
   } catch (e) {
