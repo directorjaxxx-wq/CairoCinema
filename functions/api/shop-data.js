@@ -29,17 +29,23 @@ export const SHIRTS = {
 
 // The prop table: things that aren't shirts. Same price for everybody, US shipping and tax included.
 // [name, Printify product, variant, cents, Stripe tax code, picture]. shop.html lists the same names and prices in GOODS.
-const PIC = 'https://images-api.printify.com/mockup/', BLACK = 116417;
-const beanie = (job, id) => [job + ' Beanie', id, BLACK, 3200, 'txcd_30011000', `${PIC}${id}/${BLACK}/109382/beanie.jpg?camera_label=front`];
+const PIC = 'https://images-api.printify.com/mockup/', CLOTHES = 'txcd_30011000', OTHER = 'txcd_99999999';
+const good = (name, id, variant, cents, tax, camera, label = 'front') => [name, id, variant, cents, tax, `${PIC}${id}/${variant}/${camera}/item.jpg?camera_label=${label}&v=2`];
+const jobName = j => j.replace(/-/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
+// One Printify product for each job.
+const BEANIES = { 'director': '6b317768e37fb489c5081141', 'assistant-director': '6b317df2bc4398eb8b0b6c2f', 'producer': '6b317dbd78a16247300295a3', 'gaffer': '6b31776aea96acd39e06212a', 'sound': '6b317772cd7e506eb001e478', 'editor': '6b317dbe826cd3cbb50f2c78', 'actor': '6b317dbfcd7e506eb001e8a2', 'production-assistant': '6b317dcae4f46741d20a5458', 'best-boy': '6b317dcbcd7e506eb001e8af', 'grip': '6b31776be37fb489c508114d', 'script-supervisor': '6b317dcc4cf25bba590c5db6', 'makeup-artist': '6b317dcd65de9239b8086a2c', 'craft-services': '6b317dcf65de9239b8086a2f' };
+const TOTES = { 'director': '6b317d6dbc4398eb8b0b6bdd', 'assistant-director': '6b317d6ef8ce4989690f8633', 'producer': '6b317d6ff342b0dbd009bce8', 'gaffer': '6b317d70f8ce4989690f8636', 'sound': '6b317dbacd7e506eb001e897', 'editor': '6b317d73e4f46741d20a5406', 'actor': '6b317d7478a1624730029524', 'production-assistant': '6b317d7578a1624730029527', 'best-boy': '6b317d7678a162473002952a', 'grip': '6b317d7778a1624730029532', 'script-supervisor': '6b317dbbe4f46741d20a5448', 'makeup-artist': '6b317d7a78a162473002953f', 'craft-services': '6b317d7bf342b0dbd009bd01' };
+const TAGS = { 'gaffer': '6b317dd03b38c2db5e06807d', 'grip': '6b317dd14cf25bba590c5dbe', 'sound': '6b317dd2cd7e506eb001e8bc', 'makeup-artist': '6b317dd5cd7e506eb001e8c2' };
+const each = (kind, ids, make) => Object.fromEntries(Object.entries(ids).map(([j, id]) => [`${kind}-${j}`, make(jobName(j), id)]));
 export const GOODS = {
-  'desk-mat': ['Fix It In Post Desk Mat', '6b317762fb1bf67baa03c654', 65241, 3200, 'txcd_99999999', PIC + '6b317762fb1bf67baa03c654/65241/6569/mat.jpg?camera_label=front'],
-  'tote': ['This Is Not A Sandbag Tote', '6b3177643b38c2db5e067b7a', 101409, 2800, 'txcd_99999999', PIC + '6b3177643b38c2db5e067b7a/101409/93895/tote.jpg?camera_label=front'],
-  'case-tag': ['Lenses Case Tag', '6b3177654cf25bba590c5972', 99003, 2800, 'txcd_99999999', PIC + '6b3177654cf25bba590c5972/99003/89070/tag.jpg?camera_label=front-vertical'],
-  'stickers': ['Set Sticker Sheet', '6b3177674cf25bba590c5977', 72841, 2200, 'txcd_99999999', PIC + '6b3177674cf25bba590c5977/72841/16668/stickers.jpg?camera_label=front'],
-  'beanie-director': beanie('Director', '6b317768e37fb489c5081141'),
-  'beanie-gaffer': beanie('Gaffer', '6b31776aea96acd39e06212a'),
-  'beanie-grip': beanie('Grip', '6b31776be37fb489c508114d'),
-  'beanie-sound': beanie('Sound', '6b317772cd7e506eb001e478'),
+  'desk-mat': good('We See You, Editor Desk Mat', '6b317762fb1bf67baa03c654', 65241, 3200, OTHER, 6569),
+  'stickers': good('Film Crew Sticker Sheet', '6b3177674cf25bba590c5977', 72841, 2200, OTHER, 16668),
+  ...each('beanie', BEANIES, (j, id) => good(j + ' Beanie', id, 116417, 3200, CLOTHES, 109382)),
+  ...each('tote', TOTES, (j, id) => good('We See You, ' + j + ' Tote', id, 101409, 2800, OTHER, 93895)),
+  ...each('tag', TAGS, (j, id) => good(j + ' Case Tag', id, 99003, 2800, OTHER, 89070, 'front-vertical')),
+  // Off the page since the job totes and tags came in. Kept so an order already on the way still gets made.
+  'tote': good('This Is Not A Sandbag Tote', '6b3177643b38c2db5e067b7a', 101409, 2800, OTHER, 93895),
+  'case-tag': good('Lenses Case Tag', '6b3177654cf25bba590c5972', 99003, 2800, OTHER, 89070, 'front-vertical'),
 };
 // Shirts get the crew math above. Everything on the prop table is its own price.
 export const isGood = c => Object.hasOwn(GOODS, c.shirt);
