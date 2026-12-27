@@ -1,6 +1,6 @@
 // Stripe calls this when someone has paid. It sends the shirts to Printify, once per order.
 // If anything goes wrong it answers with an error, and Stripe tries again by itself.
-import { SIZES, cartFrom, codes, productFor, ready, reply, sendOrder, stripe } from './shop-data.js';
+import { GOODS, SIZES, cartFrom, codes, isGood, productFor, ready, reply, sendOrder, stripe } from './shop-data.js';
 const TABLE = 'CREATE TABLE IF NOT EXISTS shop_orders (session TEXT PRIMARY KEY, state TEXT, printify TEXT, note TEXT, updated TEXT)';
 const EVENTS = new Set(['checkout.session.completed', 'checkout.session.async_payment_succeeded']);
 
@@ -40,7 +40,7 @@ export async function onRequestPost({ request, env }) {
     const name = String(ship.name || who.name || '').trim().split(/\s+/), last = name.length > 1 ? name.pop() : '-';
     // Printify turns an order away when the phone is blank. Checkout asks for one now. For an order from before that, we can add the number to its notes in Stripe.
     const items = [];
-    for (const c of cart) items.push({ product_id: await productFor(env, c.shirt, c.look), variant_id: SIZES[c.size], quantity: c.n });
+    for (const c of cart) items.push(isGood(c) ? { product_id: GOODS[c.shirt][1], variant_id: GOODS[c.shirt][2], quantity: c.n } : { product_id: await productFor(env, c.shirt, c.look), variant_id: SIZES[c.size], quantity: c.n });
     const { ok, status, out } = await sendOrder(env, {
         external_id: id, label: 'Crew-' + id.slice(-8), shipping_method: 1, send_shipping_notification: true,
         line_items: items,

@@ -27,6 +27,27 @@ export const SHIRTS = {
   'craft-services': ['Craft Services', '6b308ee7f35f50dcc306e1d3', 'craft-services'],
 };
 
+// The prop table: things that aren't shirts. Same price for everybody, US shipping and tax included.
+// [name, Printify product, variant, cents, Stripe tax code, picture]. shop.html lists the same names and prices in GOODS.
+const PIC = 'https://images-api.printify.com/mockup/', BLACK = 116417;
+const beanie = (job, id) => [job + ' Beanie', id, BLACK, 3200, 'txcd_30011000', `${PIC}${id}/${BLACK}/109382/beanie.jpg?camera_label=front`];
+export const GOODS = {
+  'desk-mat': ['Fix It In Post Desk Mat', '6b317762fb1bf67baa03c654', 65241, 3200, 'txcd_99999999', PIC + '6b317762fb1bf67baa03c654/65241/6569/mat.jpg?camera_label=front'],
+  'tote': ['This Is Not A Sandbag Tote', '6b3177643b38c2db5e067b7a', 101409, 2800, 'txcd_99999999', PIC + '6b3177643b38c2db5e067b7a/101409/93895/tote.jpg?camera_label=front'],
+  'case-tag': ['Lenses Case Tag', '6b3177654cf25bba590c5972', 99003, 2800, 'txcd_99999999', PIC + '6b3177654cf25bba590c5972/99003/89070/tag.jpg?camera_label=front-vertical'],
+  'stickers': ['Set Sticker Sheet', '6b3177674cf25bba590c5977', 72841, 2200, 'txcd_99999999', PIC + '6b3177674cf25bba590c5977/72841/16668/stickers.jpg?camera_label=front'],
+  'beanie-director': beanie('Director', '6b317768e37fb489c5081141'),
+  'beanie-gaffer': beanie('Gaffer', '6b31776aea96acd39e06212a'),
+  'beanie-grip': beanie('Grip', '6b31776be37fb489c508114d'),
+  'beanie-sound': beanie('Sound', '6b317772cd7e506eb001e478'),
+};
+// Shirts get the crew math above. Everything on the prop table is its own price.
+export const isGood = c => Object.hasOwn(GOODS, c.shirt);
+export function bill(cart, film, vet) {
+  const n = cart.filter(c => !isGood(c)).reduce((a, c) => a + c.n, 0), d = n ? deal(n, film, vet) : { each: 0, off: 0, total: 0 };
+  return { ...d, total: d.total + cart.filter(isGood).reduce((a, c) => a + c.n * GOODS[c.shirt][3], 0) };
+}
+
 // The three private codes, found by how they start, so one saved under the wrong name still works.
 // The expected name wins if it holds the right kind of code.
 const KIND = { STRIPE_KEY: /^(rk|sk)_live_\S{20,}$/, STRIPE_HOOK_SECRET: /^whsec_\S{16,}$/, PRINTIFY_TOKEN: /^eyJ\S{100,}$/ };
@@ -125,13 +146,17 @@ export async function productFor(env, shirt, look) {
 // so nobody can ever pay for a shirt that we have no way to send.
 export const isOpen = env => env.SHOP_OPEN === 'yes' && Object.values(ready(env)).every(Boolean);
 
-// A cart is saved as "gaffer:L:2,grip:XL:1:jda". The last part is who's on the front, left out for our cast member.
+// A cart is saved as "gaffer:L:2,grip:XL:1:jda,tote:one:1". The last part is who's on the front, left out for our cast member.
 // Returns null if anything in it isn't a real shirt.
 export function readCart(text) {
   const lines = String(text || '').split(',').map(x => x.split(':'));
   if (!text || lines.length > 15) return null;
   const cart = [];
   for (const [shirt, size, n, look = '', more] of lines) {
+    if (Object.hasOwn(GOODS, shirt || '')) {
+      if (size !== 'one' || !/^([1-9]|10)$/.test(n || '') || look || more !== undefined) return null;
+      cart.push({ shirt, size, n: +n, look: '' }); continue;
+    }
     if (!Object.hasOwn(SHIRTS, shirt || '') || !Object.hasOwn(SIZES, size || '') || !/^([1-9]|10)$/.test(n || '') || more !== undefined || (look && !hasLook(shirt, look))) return null;
     cart.push({ shirt, size, n: +n, look });
   }
