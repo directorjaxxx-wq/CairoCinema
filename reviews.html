@@ -7,7 +7,7 @@
   <meta name="description" content="Run a restaurant, food truck or bakery? Invite a film crew to eat, film it and tell the truth about it.">
   <meta property="og:title" content="Food reviews by a film crew: invite us | Film School in a Flash">
   <meta property="og:description" content="Run a restaurant, food truck or bakery? Invite a film crew to eat, film it and tell the truth about it.">
-  <meta property="og:image" content="https://filmschoolinaflash.com/images/chef.jpg">
+  <meta property="og:image" content="https://filmschoolinaflash.com/images/food/food-reviews-share.jpg">
   <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css?v=1227h">
@@ -92,9 +92,37 @@
   <meta name="apple-mobile-web-app-title" content="Film School">
   <meta name="theme-color" content="#04191e">
   <script src="/app.js?v=1226e" defer></script>
+  <style>
+    .plate { position: relative; overflow: hidden; }
+    .plate .pitch { position: relative; z-index: 1; }
+    .plate .split { grid-template-columns: 1fr; gap: 1.5rem; }
+    .plate .pitch { padding-bottom: 0; }
+    .plate h1 { max-width: 9ch; }
+    .plate > img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 40% 60%; margin-top: -1.5rem;
+      -webkit-mask-image: linear-gradient(#0000, #000 22%); mask-image: linear-gradient(#0000, #000 22%); }
+    .menu3 { grid-template-columns: 1fr 1fr; }
+    .menu3 img, .menu3 img:first-child { aspect-ratio: 4 / 5; }
+    .menu3 img:first-child { grid-column: 1 / -1; aspect-ratio: 1; object-position: 50% 22%; }
+    .menu3 img:nth-child(2) { object-position: 50% 12%; }
+    @media (min-width: 860px) {
+      .plate { min-height: 52vw; }
+      .plate .nav { position: relative; z-index: 2; }
+      .plate .pitch { padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 5vw, 5rem); }
+      .plate .pitch > * { max-width: 44%; }
+      .plate h1 { font-size: clamp(4.5rem, 9vw, 8.75rem); }
+      .plate > img { position: absolute; right: 0; bottom: 0; width: 58%; height: auto; aspect-ratio: 1600 / 1304; margin: 0;
+        -webkit-mask-image: linear-gradient(90deg, #0000, #000 16%), linear-gradient(#0000, #000 16%); -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(90deg, #0000, #000 16%), linear-gradient(#0000, #000 16%); mask-composite: intersect; }
+      .service.table { grid-template-columns: 1fr; }
+      .table .menu3 { grid-template-columns: repeat(3, 1fr); }
+      .table .menu3 img:first-child { grid-column: auto; aspect-ratio: 4 / 5; object-position: 50% 30%; }
+      .table .copy { width: min(72rem, 100% - 2.5rem); margin-inline: auto; padding-inline: 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2rem clamp(2rem, 4vw, 4rem); align-items: start; }
+      .table .copy p { margin-top: 0.5rem; }
+    }
+  </style>
 </head>
 <body>
-  <header class="velvet">
+  <header class="velvet plate">
     <nav class="nav wrap" aria-label="Main">
       <a class="home" href="/"><span>CairoCinema</span><img src="images/logo.png" width="1280" height="962" alt="Director Jaxxx"></a>
       <div>
@@ -114,6 +142,7 @@
         <div class="actions"><a class="button" href="#invite">Invite us over</a></div>
       </div>
     </div>
+    <img src="images/food/glazed-fish.jpg" width="1600" height="1304" alt="Whole fried fish in a glossy red sauce with green onion, over peppers and carrots" fetchpriority="high">
   </header>
 
   <main class="guild">
@@ -124,11 +153,11 @@
       </span>
     </a>
 
-    <section class="service lit">
-      <div class="pics">
-        <img src="images/chef.jpg" alt="Chef in a brown apron at a restaurant table">
-        <img src="images/cocktail.jpg" alt="Cocktail being finished with an orange slice and cherry" loading="lazy">
-        <img src="images/bear-waffle.jpg" alt="Blue ice cream in a bear-shaped waffle cone" loading="lazy">
+    <section class="service lit table">
+      <div class="pics menu3">
+        <img src="images/food/peppers-in-the-pan.jpg" width="1200" height="1600" alt="Peppers, carrots and onions sizzling in a black pan over a blue flame" loading="lazy">
+        <img src="images/food/orange-cherry-drink.jpg" width="1200" height="1783" alt="Amber cocktail over one big ice cube with orange and a dark cherry" loading="lazy">
+        <img src="images/food/chef-al.jpg" width="1000" height="1250" alt="Chef in white with a brown apron, talking with guests" loading="lazy">
       </div>
       <div class="copy">
         <h2>How it works</h2>
