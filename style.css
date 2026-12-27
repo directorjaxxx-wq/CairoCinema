@@ -437,3 +437,12 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 .freecall:hover { background: #5fe5b2; }
 .freecall:focus-visible { outline: 4px solid var(--screen); outline-offset: -8px; }
 @media (min-width: 860px) { .freecall .wrap { grid-template-columns: auto 1fr; } }
+
+/* Keep it rolling: the next step at the end of a page */
+.loop { background: var(--house); }
+.loops { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 2.25rem clamp(1.5rem, 3vw, 2.5rem); }
+.loops li { display: flex; flex-direction: column; align-items: flex-start; border-top: 3px solid var(--seat); padding-top: 1.25rem; }
+.loops h3 { font-size: 2rem; }
+.loops p { margin: .6rem 0 1.25rem; }
+.loops .button { margin-top: auto; }
+.loops img { width: 9rem; height: auto; margin-bottom: .75rem; }
