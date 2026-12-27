@@ -28,8 +28,8 @@
   if (spot) spot.replaceWith(box); else main.append(box);
   // The shirt shows only while the shop is really open, so nobody is sent to a closed register.
   const shirt = () => { const [slug, name, pic] = SHIRT[who] || SHIRT.lessons; list.prepend(card({ h: 'Wear your position', p: `The ${name} shirt. $35, with US shipping and tax included.`, a: 'See the shirt', u: '/shop?for=' + slug, img: `/images/crew-shop/img/${pic || slug}-front.webp`, alt: `${name} crew shirt` })); };
-  // Off until Deandre's own test order has gone through (Dec 27). Change to true to show the shirt cards.
-  const SHIRTS_READY = false; if (!SHIRTS_READY) return;
+  // On since Deandre's test order reached Printify (Dec 27, 3 PM). Change to false to hide the shirt cards.
+  const SHIRTS_READY = true; if (!SHIRTS_READY) return;
   let was = null; try { was = sessionStorage.getItem('shop'); } catch (e) {}
   if (was) { if (was === 'open') shirt(); return; }
   fetch('/api/checkout').then(r => r.json()).then(d => { try { sessionStorage.setItem('shop', d.open === true ? 'open' : 'shut'); } catch (e) {} if (d.open === true) shirt(); }).catch(() => {});
