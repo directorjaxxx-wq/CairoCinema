@@ -428,3 +428,12 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 .house-rules { margin-top: 1.5rem; padding-left: 1.1rem; max-width: 62ch; }
 .house-rules li + li { margin-top: .6rem; }
 .guild form .check { display: flex; }
+
+/* The free call, big on purpose */
+.freecall { display: block; background: var(--amber); color: var(--ink); text-decoration: none; }
+.freecall .wrap { display: grid; gap: .75rem clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(1.75rem, 4vw, 3rem); }
+.freecall strong { font: 400 clamp(3.75rem, 11vw, 8.5rem)/.9 var(--display); text-wrap: balance; }
+.freecall .wrap > span { font-size: 1.2rem; line-height: 1.5; font-weight: 600; max-width: 34ch; }
+.freecall:hover { background: #5fe5b2; }
+.freecall:focus-visible { outline: 4px solid var(--screen); outline-offset: -8px; }
+@media (min-width: 860px) { .freecall .wrap { grid-template-columns: auto 1fr; } }
