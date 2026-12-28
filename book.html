@@ -114,7 +114,7 @@
         <p class="where">We film in Florida, Maryland and Detroit, and we travel often.</p>
         <h2 class="ask" id="ask">What do you need?</h2>
         <div class="kinds" id="kinds" role="group" aria-labelledby="ask">
-          <button type="button" data-v="Restaurant or food video" aria-pressed="false"><b>Restaurant or food</b>Your dishes, your place, your people</button>
+          <button type="button" data-v="Film my business" aria-pressed="false"><b>Restaurant or small business</b>We film it, manage your social media, or both</button>
           <button type="button" data-v="Event video" aria-pressed="false"><b>Event</b>Video, photos or a live stream</button>
           <button type="button" data-v="Model photo shoot" aria-pressed="false"><b>Model</b>Photos, or photos and video</button>
           <button type="button" data-v="Something else" aria-pressed="false"><b>Something else</b>Tell us on the call</button>
@@ -144,7 +144,9 @@
               <label for="service" class="full">Service
                 <select id="service" name="service" required>
                   <option value="">Choose a service</option>
-                  <option>Restaurant or food video</option>
+                  <optgroup label="Restaurants and small businesses">
+                    <option>Film my business</option><option>Social media management</option><option value="Film my business and manage social media">Both</option>
+                  </optgroup>
                   <optgroup label="Models">
                     <option value="Model photo shoot">Photo shoot</option>
                     <option value="Model photo and video shoot">Photo and video shoot</option>

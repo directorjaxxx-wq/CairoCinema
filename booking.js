@@ -15,7 +15,7 @@
   const wanted = new URLSearchParams(location.search).get('for');
   if ([...form.service.options].some((o) => o.value === wanted)) form.service.value = wanted;
   // The big buttons fill in the Service box. Each one covers a few services.
-  const KIND = { 'Model photo and video shoot': 'Model photo shoot', 'Event photography': 'Event video', 'Live stream': 'Event video' };
+  const KIND = { 'Social media management': 'Film my business', 'Film my business and manage social media': 'Film my business', 'Model photo and video shoot': 'Model photo shoot', 'Event photography': 'Event video', 'Live stream': 'Event video' };
   const kind = () => { for (const b of $('kinds').children) b.setAttribute('aria-pressed', b.dataset.v === (KIND[form.service.value] || form.service.value)); };
   $('kinds').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; form.service.value = b.dataset.v; form.service.classList.remove('bad'); kind(); };
   form.service.onchange = kind;
@@ -94,16 +94,17 @@
     });
     if (bad.length) { say('Fill in the outlined boxes, then book again.'); bad[0].focus(); return; }
     const booking = { ...Object.fromEntries(new FormData(form)), start }, asked = booking.service;
-    // The Google script knows the older services and has no place box, so these two go at the top of the notes.
-    booking.notes = [asked === 'Restaurant or food video' ? asked + '.' : '', 'Place: ' + booking.city + '.', booking.notes].filter(Boolean).join(' ').slice(0, 1000);
-    if (asked === 'Restaurant or food video') booking.service = 'Something else';
+    // The Google script has no place box, so the place goes at the top of the notes.
+    booking.notes = ['Place: ' + booking.city + '.', booking.notes].filter(Boolean).join(' ').slice(0, 1000);
     delete booking.city;
     $('send').disabled = true;
     say('Booking the call.');
     try {
       // Plain text keeps this a simple request, which Google's script service needs.
-      const res = await fetch(API, { method: 'POST', body: JSON.stringify(booking) });
-      const out = await res.json();
+      const post = async (b) => (await fetch(API, { method: 'POST', body: JSON.stringify(b) })).json();
+      let out = await post(booking);
+      // If the calendar script doesn't know a newer service yet, book it as "Something else" and put the service in the notes.
+      if (out.error === 'invalid' && /business|social media/i.test(booking.service)) out = await post({ ...booking, service: 'Something else', notes: `${booking.service}. ${booking.notes || ''}`.trim().slice(0, 1000) });
       if (out.ok) {
         const when = new Date(out.start);
         if (window.countIt) window.countIt('booked', '/book');
