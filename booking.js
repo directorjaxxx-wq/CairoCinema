@@ -90,8 +90,10 @@
     say('Booking the call.');
     try {
       // Plain text keeps this a simple request, which Google's script service needs.
-      const res = await fetch(API, { method: 'POST', body: JSON.stringify(booking) });
-      const out = await res.json();
+      const post = async (b) => (await fetch(API, { method: 'POST', body: JSON.stringify(b) })).json();
+      let out = await post(booking);
+      // If the calendar script doesn't know a newer service yet, book it as "Something else" and put the service in the notes.
+      if (out.error === 'invalid' && /business|social media/i.test(booking.service)) out = await post({ ...booking, service: 'Something else', notes: `${booking.service}. ${booking.notes || ''}`.trim().slice(0, 1000) });
       if (out.ok) {
         const when = new Date(out.start);
         if (window.countIt) window.countIt('booked', '/book');
