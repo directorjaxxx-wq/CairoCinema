@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>The Crew Shop | Film School in a Flash</title>
 <meta name="description" content="A shirt for every person on a film set, from the director to craft services. $35, or $32 for film people and students. US shipping included. It helps keep our film lessons free.">
+
 <link rel="canonical" href="https://filmschoolinaflash.com/shop"><link rel="icon" href="/images/logo.png">
 <meta property="og:title" content="The Crew Shop | Film School in a Flash"><meta property="og:description" content="A shirt for every person on your set. $35, or $32 for film people and students. US shipping included."><meta property="og:image" content="https://filmschoolinaflash.com/images/crew-shop/pay/director.jpg"><meta property="og:url" content="https://filmschoolinaflash.com/shop">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,12 +22,15 @@ p{margin:0}img{display:block;max-width:100%;height:auto}a{color:var(--green)}
 .top p{font-size:clamp(17px,2.2vw,21px);max-width:34em;margin:8px auto 20px}
 .top .name{font:400 clamp(34px,6.4vw,64px)/1 "League Gothic",Impact,sans-serif;color:var(--green);letter-spacing:.03em;text-transform:uppercase;margin:0 auto 4px;max-width:none}
 .sign{background:var(--wine);border:5px solid var(--gold);border-radius:20px;position:relative;padding:30px 24px 28px;overflow:hidden;scroll-margin-top:8px}
+.direct .peek{display:none!important}
+.peek{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--ink);text-decoration:none;margin:0 auto 18px;max-width:640px}.peek span{display:flex;gap:6px}.peek img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:2px solid var(--gold)}.peek b{font:400 32px/1.05 "League Gothic",Impact,sans-serif;color:#ffcf5a;display:block}.peek em{font-style:normal;font-weight:700;color:var(--green);text-decoration:underline}.peek:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .direct .top{padding-top:12px}.direct .top h1,.direct .top .w>p:not(.name){display:none}.direct .top .name{margin-bottom:12px;font-size:34px}
 .sign::before{content:"";position:absolute;inset:7px;border:9px dotted #ffd877;border-radius:12px;pointer-events:none}
 .sign h2{font-size:clamp(34px,6vw,62px);color:#ffcf5a;text-shadow:0 4px 0 #3c0a16}
 </style>
 <div class="note" id="soon" hidden><p id="soont">The Crew Shop opens soon. Nothing here is for sale yet.</p><form id="tell" novalidate><label for="te">Want an email when it opens?</label><input id="te" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Your email" required><input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button>Tell me</button><p class="fine">You'll also hear about new free lessons. <a href="/leave">Stop them</a> any time. Ages 13 and up. <a href="/privacy">Privacy</a></p></form><p id="told" role="status"></p></div>
 <div id="shop"><header class="top"><div class="w"><nav class="home" aria-label="Main"><a href="/">Home</a><a href="/#lessons">Free lessons</a><a href="https://www.youtube.com/watch?v=bgZ6OkS8eU8" target="_blank" rel="noopener">Watch the show</a><a href="/lights-camera-literature">Our cause</a></nav><p class="name">Film School in a Flash</p><h1>The Crew Shop</h1><p>One shirt for every person who has ever said "we're almost ready" and known it was a lie.</p>
+<a class="peek" href="#allshirts"><span><img src="/images/crew-shop/pay/director.jpg" width="84" height="84" alt=""><img src="/images/crew-shop/pay/gaffer.jpg" width="84" height="84" alt=""><img src="/images/crew-shop/pay/editor.jpg" width="84" height="84" alt=""></span><div><b>Shirts are $35. US shipping included.</b><em>See all 13 shirts</em></div></a>
 <div class="sign" id="hero"><h2 id="hq">What do you do on set?</h2>
 <div class="rm" id="rm"><div class="view"><img class="bg" src="/images/crew-shop/set/studio.webp" width="2000" height="1125" alt=""><img class="crowd" src="/images/crew-shop/img/crew.webp" width="1362" height="610" alt="The Film School in a Flash crew standing together: India, Isaiah, Effy, Jaxxx, Nikki, Chilli and the AD"><div class="dark"></div><div class="beam"></div>
 <div class="hang2" id="hk" hidden><svg viewBox="0 0 100 26" aria-hidden="true"><path d="M50-4V9c7 0 7 7 1 8L8 26M51 17l41 9" fill="none" stroke="#dfe5ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button class="tee" id="tee"><img id="tb" width="560" height="600" alt=""><img id="tf" width="560" height="600" alt=""></button></div>
@@ -112,7 +116,7 @@ dialog{border:0;padding:0;background:var(--deep);color:var(--ink);border-radius:
 <li><h3>Students</h3><b>$32</b><p>You're in school, for film or anything else.</p><button class="go" data-code="STUDENT" aria-pressed="false">Use code STUDENT</button></li>
 <li><h3>Veterans</h3><b>$30</b><p>Veterans, active duty, Guard and Reserve. Thank you.</p><span class="at">Check the box at checkout</span></li></ul>
 <p class="crewp">Dressing the whole crew? 3 for $96. 5 for $160. 10 for $310. All 13 jobs for $390.</p><p>We take your word for it. Crews don't need a code. Mix any jobs and sizes.</p></section>
-<section class="shop w"><h2>The whole rack</h2><p class="size"><a href="#size">Not sure of your size?</a></p><div id="g"><ul class="grid" id="g1"></ul><div class="low"><h2>The bottom of the call sheet</h2><p>The ones who never get a shirt. Until now.</p></div><ul class="grid" id="g2"></ul></div></section>
+<section class="shop w" id="allshirts"><h2>The whole rack</h2><p class="size"><a href="#size">Not sure of your size?</a></p><div id="g"><ul class="grid" id="g1"></ul><div class="low"><h2>The bottom of the call sheet</h2><p>The ones who never get a shirt. Until now.</p></div><ul class="grid" id="g2"></ul></div></section>
 <dialog id="d" aria-label="Shirt up close"><div class="big"><img id="bi" src="/images/crew-shop/img/director-back.webp" width="1000" height="1100" alt=""><button class="ar pv" id="pv" aria-label="Previous shirt">&#8592;</button><button class="ar nx" id="nx" aria-label="Next shirt">&#8594;</button><button class="x" id="x" aria-label="Close">&#10005;</button></div><div class="tabs" id="bt"><button data-v="back">Back</button><button data-v="front">Front</button></div><div class="cap"><h3 id="bn"></h3><p id="bp"></p></div></dialog>
 <style>
 .feel{padding-block:30px 6px}.feel>h2{font-size:clamp(36px,6vw,56px);text-align:center}.feel>p{text-align:center;max-width:34em;margin:8px auto 24px;font-size:19px}
