@@ -157,7 +157,7 @@
   const put = (d, at) => { if (at) { at.before(d); requestAnimationFrame(() => d.querySelectorAll('.it').forEach(trim)); } };
   const secs = [...main.children].filter(e => e.matches('section')), g = (k, j, alt) => sells ? [k, j] : alt;
   const top = path === 'shop' ? document.getElementById('prices') : key === '' ? document.getElementById('lessons') : lesson ? secs[1] || foot : main.firstElementChild;
-  put(pair(sc[0][0], g('tote', job, sc[0][1])), top);
+  if (key !== 'book') put(pair(sc[0][0], g('tote', job, sc[0][1])), top); // booking a shoot comes first on that page
   put(pair(g('beanie', job, sc[1][0]), 'martini'), path === 'shop' ? document.getElementById('feel') : foot);
   if (key === '') put(pair('fridge', ['shirt', 'sound']), document.getElementById('sound'));
 

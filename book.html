@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book a photo or video shoot in Orlando | Film School in a Flash</title>
-  <meta name="description" content="Book a free call or request a photographer or videographer in Orlando. Director Deandre Jackson and his crew shoot models, portraits, events and live streams.">
-  <meta property="og:title" content="Book a photo or video shoot in Orlando | Film School in a Flash">
-  <meta property="og:description" content="Book a free call or request a photographer or videographer in Orlando. Director Deandre Jackson and his crew shoot models, portraits, events and live streams.">
+  <title>Book a photo or video shoot | Film School in a Flash</title>
+  <meta name="description" content="Book a photo or video shoot for your restaurant, event or portfolio. We film in Florida, Maryland and Detroit. Video shoots start at $300, travel is extra. The first call is free.">
+  <meta property="og:title" content="Book a photo or video shoot | Film School in a Flash">
+  <meta property="og:description" content="Book a photo or video shoot for your restaurant, event or portfolio. We film in Florida, Maryland and Detroit. Video shoots start at $300, travel is extra. The first call is free.">
   <meta property="og:image" content="https://filmschoolinaflash.com/images/reel-poster.jpg">
   <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=1227M">
+  <link rel="stylesheet" href="style.css?v=1228A">
   <link rel="canonical" href="https://filmschoolinaflash.com/book">
   <meta property="og:url" content="https://filmschoolinaflash.com/book">
   <meta property="og:type" content="website">
@@ -110,8 +110,17 @@
     <section class="band velvet" id="call">
       <div class="wrap">
         <h1 class="title">Book a shoot</h1>
-        <p style="margin-top:1.5rem">Every shoot starts with a free one-hour phone call. Choose a day and a time, and the team will confirm the shoot date and the price on the call.</p>
-        <p>The crew is mobile and often flies in from another project, so prices reflect travel.</p>
+        <p class="from">Video shoots start at $300. Travel is extra.</p>
+        <p class="where">We film in Florida, Maryland and Detroit, and we travel often.</p>
+        <h2 class="ask" id="ask">What do you need?</h2>
+        <div class="kinds" id="kinds" role="group" aria-labelledby="ask">
+          <button type="button" data-v="Restaurant or food video" aria-pressed="false"><b>Restaurant or food</b>Your dishes, your place, your people</button>
+          <button type="button" data-v="Event video" aria-pressed="false"><b>Event</b>Video, photos or a live stream</button>
+          <button type="button" data-v="Model photo shoot" aria-pressed="false"><b>Model</b>Photos, or photos and video</button>
+          <button type="button" data-v="Something else" aria-pressed="false"><b>Something else</b>Tell us on the call</button>
+        </div>
+        <h2 class="ask">Pick a time for your free call</h2>
+        <p>We talk for up to an hour. We'll give you a price and a shoot date on the call.</p>
         <div class="booker lit" id="booker">
           <div>
             <div class="month">
@@ -135,6 +144,7 @@
               <label for="service" class="full">Service
                 <select id="service" name="service" required>
                   <option value="">Choose a service</option>
+                  <option>Restaurant or food video</option>
                   <optgroup label="Models">
                     <option value="Model photo shoot">Photo shoot</option>
                     <option value="Model photo and video shoot">Photo and video shoot</option>
@@ -142,6 +152,12 @@
                   <optgroup label="Events and one-off jobs">
                     <option>Event photography</option><option>Event video</option><option>Live stream</option><option>Something else</option>
                   </optgroup>
+                </select>
+              </label>
+              <label for="city" class="full">Where is the shoot?
+                <select id="city" name="city" required>
+                  <option value="">Choose a place</option>
+                  <option>Orlando or somewhere else in Florida</option><option>Maryland</option><option>Detroit or somewhere else in Michigan</option><option>Another place</option>
                 </select>
               </label>
               <label for="name">Name <input id="name" name="name" autocomplete="name" maxlength="80" required></label>
@@ -177,9 +193,9 @@
       <p><a href="/privacy">Privacy</a></p>
     </div>
   </footer>
-  <script src="booking.js?v=1227U"></script>
+  <script src="booking.js?v=1228A"></script>
   <script src="/loop.js?v=1227Z" defer></script>
   <script src="count.js?v=1226e" defer></script>
-<script src="/set.js?v=1227c" defer></script>
+<script src="/set.js?v=1228A" defer></script>
 </body>
 </html>

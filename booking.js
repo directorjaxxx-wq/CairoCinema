@@ -14,6 +14,12 @@
 
   const wanted = new URLSearchParams(location.search).get('for');
   if ([...form.service.options].some((o) => o.value === wanted)) form.service.value = wanted;
+  // The big buttons fill in the Service box. Each one covers a few services.
+  const KIND = { 'Model photo and video shoot': 'Model photo shoot', 'Event photography': 'Event video', 'Live stream': 'Event video' };
+  const kind = () => { for (const b of $('kinds').children) b.setAttribute('aria-pressed', b.dataset.v === (KIND[form.service.value] || form.service.value)); };
+  $('kinds').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; form.service.value = b.dataset.v; form.service.classList.remove('bad'); kind(); };
+  form.service.onchange = kind;
+  kind();
 
   async function load() {
     const res = await fetch(API);
@@ -26,7 +32,7 @@
     }
     months = [...new Set([...days.keys()].map((k) => k.slice(0, 7)))];
     at = Math.max(0, Math.min(at, months.length - 1));
-    if (!days.has(day)) { day = ''; }
+    if (!days.has(day)) { day = [...days.keys()][0] || ''; } // open on the first free day, so the times show right away
     if (!(days.get(day) || []).includes(start)) start = '';
     draw();
   }
@@ -57,6 +63,8 @@
         cell.append(b);
       }
     }
+    // weeks that are already gone only push the open days down
+    while ($('days').rows.length > 1 && !$('days').rows[0].querySelector('button')) $('days').deleteRow(0);
     $('pick').hidden = !day;
     form.hidden = !start;
     if (!day) return;
@@ -85,7 +93,11 @@
       return wrong;
     });
     if (bad.length) { say('Fill in the outlined boxes, then book again.'); bad[0].focus(); return; }
-    const booking = { ...Object.fromEntries(new FormData(form)), start };
+    const booking = { ...Object.fromEntries(new FormData(form)), start }, asked = booking.service;
+    // The Google script knows the older services and has no place box, so these two go at the top of the notes.
+    booking.notes = [asked === 'Restaurant or food video' ? asked + '.' : '', 'Place: ' + booking.city + '.', booking.notes].filter(Boolean).join(' ').slice(0, 1000);
+    if (asked === 'Restaurant or food video') booking.service = 'Something else';
+    delete booking.city;
     $('send').disabled = true;
     say('Booking the call.');
     try {
@@ -95,7 +107,7 @@
       if (out.ok) {
         const when = new Date(out.start);
         if (window.countIt) window.countIt('booked', '/book');
-        $('summary').textContent = `The Film School in a Flash team will call ${booking.phone.trim()} on ${longDay.format(when)} at ${clock.format(when)} Eastern Time about: ${booking.service}. A calendar invitation is on its way to ${booking.email.trim()}.`;
+        $('summary').textContent = `The Film School in a Flash team will call ${booking.phone.trim()} on ${longDay.format(when)} at ${clock.format(when)} Eastern Time about: ${asked}. A calendar invitation is on its way to ${booking.email.trim()}.`;
         $('pick').hidden = true; form.hidden = true; $('done').hidden = false;
         document.querySelectorAll('.month button, #days button').forEach((b) => { b.disabled = true; });
         $('done').querySelector('h2').focus();

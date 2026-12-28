@@ -460,3 +460,16 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
   .nav.front div a { order: 1; }
   .nav.front div a[href="/shop"]:not(.button) { order: -1; min-height: 74px; padding-inline: 1.8rem; font-size: 3rem; }
 }
+
+/* Book a shoot: the price, the places and the four big buttons */
+#call { padding-top: clamp(2rem, 6vw, 4.5rem); }
+#call .from { margin-top: 1rem; font: 400 clamp(1.9rem, 5vw, 2.9rem)/1.1 var(--display); color: var(--amber); }
+#call .where { font-size: 1.125rem; }
+#call .ask { margin-top: 1.75rem; font-size: clamp(1.9rem, 4vw, 2.5rem); }
+#call .kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+#call .kinds button { padding: 0.9rem; text-align: left; font: 400 0.95rem/1.35 "Libre Franklin", system-ui, sans-serif; color: var(--ink); background: var(--screen); border: 0; border-radius: 6px; cursor: pointer; }
+#call .kinds b { display: block; margin-bottom: 0.25rem; font: 400 1.7rem/1 var(--display); }
+#call .kinds [aria-pressed="true"] { background: var(--amber); }
+#call .kinds button:focus-visible { outline: 3px solid #fff; }
+@media (min-width: 900px) { #call .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#call .booker { margin-top: 1.25rem; }
