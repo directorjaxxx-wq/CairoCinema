@@ -23,7 +23,10 @@
   addEventListener('touchmove', () => { moved = true; }, { passive: true });
   ['touchend', 'click', 'keydown'].forEach(t => addEventListener(t, first));
   v.addEventListener('click', () => { if (!loud || v.ended) restart(); else if (v.paused) v.play(); else v.pause(); });
-  v.addEventListener('ended', () => { if (loud && window.countIt) window.countIt('done', 'welcome'); ask(loud ? 'Play again' : 'Play with sound'); });
+  // How far people got, only with the sound on, the same as plays. A finish always counts as halfway too.
+  const sent = new Set(), far = (p) => { if (loud && window.countIt) [['p25', 0.25], ['p50', 0.5], ['p75', 0.75], ['done', 1]].forEach(([e, at]) => { if (p >= at && !sent.has(e)) { sent.add(e); window.countIt(e, 'welcome'); } }); };
+  v.addEventListener('timeupdate', () => { if (!v.seeking && v.duration) far(Math.min(v.currentTime / v.duration, 0.99)); });
+  v.addEventListener('ended', () => { far(1); ask(loud ? 'Play again' : 'Play with sound'); });
   // Pause when it scrolls off screen, and when a lesson starts.
   new IntersectionObserver(([e]) => {
     if (!e.isIntersecting && !v.paused) { away = true; v.pause(); } else if (e.isIntersecting && away) { away = false; v.play().catch(() => {}); }

@@ -29,7 +29,8 @@
       if (p >= 0.5) once('p50');
       if (p >= 0.75) once('p75');
     });
-    v.addEventListener('ended', () => { once('done'); ends = ends || 1; });
+    v.addEventListener('ended', () => { ['p25', 'p50', 'p75', 'done'].forEach(once); // a finish always counts as halfway too
+      ends = ends || 1; });
   });
 
   document.addEventListener('click', e => {
