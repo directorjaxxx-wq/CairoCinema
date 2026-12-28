@@ -2,7 +2,7 @@
 // It reads the channel's public feed at most every 10 minutes and remembers what it finds, so new videos switch over by themselves.
 import { LESSONS, WIDE } from '../youtube-titles.js';
 const FEED = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCix2G6NuE_vRSb7c-N9HTqw';
-const FIRST = { '01-key-light': 'CvqhUaKkK2Y', '02-fill-light': 'mNm8BC00GcY', '03-backlight': '0o18A7K_Noc', 'chilli-01-hard-or-soft-light': 'ogeL2Fbrxcs', '09-high-or-low-angle': 'uPg2RR0ivKM', 'chilli-04-butterfly-light': 'KVkEoBECoQo', '19-dolly-zoom': 'ZZG-1H87rYo', '36-proxies': '9wyZx240Ld4' };
+const FIRST = { '01-key-light': 'CvqhUaKkK2Y', '02-fill-light': 'mNm8BC00GcY', '03-backlight': '0o18A7K_Noc', 'chilli-01-hard-or-soft-light': 'ogeL2Fbrxcs', '09-high-or-low-angle': 'uPg2RR0ivKM', 'chilli-04-butterfly-light': 'IlRZqdj9tnM', '19-dolly-zoom': 'ZZG-1H87rYo', '36-proxies': 'QsG0W66vats', '37-one-cut-four-apps': 'fDO4sN7VYDk' };
 const plain = s => s.replace(/&#39;|&apos;|['\u2019]/g, '').replace(/&quot;/g, ' ').replace(/&amp;/g, ' ').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 export function readFeed(xml) {
