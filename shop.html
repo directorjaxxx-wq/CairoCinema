@@ -22,39 +22,49 @@ p{margin:0}img{display:block;max-width:100%;height:auto}a{color:var(--green)}
 .top p{font-size:clamp(17px,2.2vw,21px);max-width:34em;margin:8px auto 20px}
 .top .name{font:400 clamp(34px,6.4vw,64px)/1 "League Gothic",Impact,sans-serif;color:var(--green);letter-spacing:.03em;text-transform:uppercase;margin:0 auto 4px;max-width:none}
 .sign{background:var(--wine);border:5px solid var(--gold);border-radius:20px;position:relative;padding:30px 24px 28px;overflow:hidden;scroll-margin-top:8px}
-.direct .peek{display:none!important}
-.peek{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--ink);text-decoration:none;margin:0 auto 18px;max-width:640px}.peek span{display:flex;gap:6px}.peek img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:2px solid var(--gold)}.peek b{font:400 32px/1.05 "League Gothic",Impact,sans-serif;color:#ffcf5a;display:block}.peek em{font-style:normal;font-weight:700;color:var(--green);text-decoration:underline}.peek:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.direct .top{padding-top:12px}.direct .top h1,.direct .top .w>p:not(.name){display:none}.direct .top .name{margin-bottom:12px;font-size:34px}
+.direct .top{padding-top:12px}.direct header h1,.direct header .find{display:none}.direct .top .name{margin-bottom:12px;font-size:34px}
 .sign::before{content:"";position:absolute;inset:7px;border:9px dotted #ffd877;border-radius:12px;pointer-events:none}
 .sign h2{font-size:clamp(34px,6vw,62px);color:#ffcf5a;text-shadow:0 4px 0 #3c0a16}
 </style>
 <div class="note" id="soon" hidden><p id="soont">The Crew Shop opens soon. Nothing here is for sale yet.</p><form id="tell" novalidate><label for="te">Want an email when it opens?</label><input id="te" name="email" type="email" autocomplete="email" maxlength="120" placeholder="Your email" required><input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button>Tell me</button><p class="fine">You'll also hear about new free lessons. <a href="/leave">Stop them</a> any time. Ages 13 and up. <a href="/privacy">Privacy</a></p></form><p id="told" role="status"></p></div>
-<div id="shop"><header class="top"><div class="w"><nav class="home" aria-label="Main"><a href="/">Home</a><a href="/#lessons">Free lessons</a><a href="https://www.youtube.com/watch?v=bgZ6OkS8eU8" target="_blank" rel="noopener">Watch the show</a><a href="/lights-camera-literature">Our cause</a></nav><p class="name">Film School in a Flash</p><h1>The Crew Shop</h1><p>One shirt for every person who has ever said "we're almost ready" and known it was a lie.</p>
-<a class="peek" href="#allshirts"><span><img src="/images/crew-shop/pay/director.jpg" width="84" height="84" alt=""><img src="/images/crew-shop/pay/gaffer.jpg" width="84" height="84" alt=""><img src="/images/crew-shop/pay/editor.jpg" width="84" height="84" alt=""></span><div><b>Shirts are $35. US shipping included.</b><em>See all 13 shirts</em></div></a>
-<div class="sign" id="hero"><h2 id="hq">What do you do on set?</h2>
+<div id="shop"><header class="top"><div class="w"><nav class="home" aria-label="Main"><a href="/">Home</a><a href="/#lessons">Free lessons</a><a href="https://www.youtube.com/watch?v=bgZ6OkS8eU8" target="_blank" rel="noopener">Watch the show</a><a href="/lights-camera-literature">Our cause</a></nav><p class="name">Film School in a Flash</p><h1>The Crew Shop</h1><p class="find">Find your job. <b>$35, US shipping and tax included.</b></p><div id="spot"></div></div></header><main><style>
+header.top{text-align:left;padding-top:18px}.top .name{display:block}header.top .name{font-size:22px;margin:0}header.top h1{font-size:clamp(46px,8vw,78px)}header.top .find{margin:4px 0 14px;max-width:none}.find b{color:#ffcf5a}header.top .home{justify-content:flex-start}.direct header.top,.direct header.top .home{text-align:center;justify-content:center}.stage2 .sign{scroll-margin-top:76px}.stage2{padding-top:40px}.direct header .sign{margin-bottom:20px}
+.chips{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #ffffff22}.chips .w{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}.chips button{flex:none;border-radius:24px;padding:0 18px;background:#ffffff14}.chips [aria-pressed=true]{background:var(--gold);color:#241300}
+.rack{padding-block:4px 10px;scroll-margin-top:64px}.grp{padding-top:24px}.grp h2{font-size:36px;margin-bottom:12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ti{position:relative;overflow:hidden;border-radius:14px;padding:0;text-align:left;display:flex;flex-direction:column;background:var(--c);width:100%}.ti:focus-visible,.sheet2 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ti .sh{display:block;width:112%;max-width:none;height:auto;margin:-2% -6% 0;transition:transform .25s}@media(hover:hover){.ti:hover .sh{transform:scale(1.05)}}
+.ti .n{display:flex;justify-content:space-between;align-items:end;gap:8px;padding:12px;background:#021a1ee6;position:relative;flex:1}.ti strong{display:block;font:400 26px/1 "League Gothic",Impact,sans-serif}.ti .n b{flex:none;color:#ffcf5a;font-size:19px}.ti small{display:block;font-weight:400;font-size:15px;line-height:1.35;margin-top:6px}
+.ti.bigt{grid-column:span 2}.bigt .ph{position:relative;height:clamp(250px,68vw,330px);flex:none;width:100%;display:block}.bigt .sh{position:absolute;width:auto;height:106%;right:-12%;top:-1%;margin:0}.bigt .wh{position:absolute;left:0;bottom:0;height:66%;max-width:40%;object-fit:contain;object-position:left bottom}.bigt strong{font-size:36px}.bigt .n{flex:none}
+.dl{grid-column:span 2;background:var(--gold);color:#241300;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px}.dl h3{font-size:42px}.dl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dl li{background:#120e10;color:var(--ink);border-radius:10px;padding:10px 4px;text-align:center;font-size:15px}.dl li b{display:block;font:400 34px/1 "League Gothic",Impact,sans-serif;color:#ffcf5a}.miss{margin-top:18px;text-align:center}
+@media(min-width:800px){.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.bigt .ph{height:auto;min-height:330px;flex:1}}
+#d{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;background:var(--bg);margin:0;overflow:hidden}.sheet2{display:grid;grid-template-rows:42vh minmax(0,1fr);height:100%}.shot{position:relative;background:var(--c);overflow:hidden}.shot #bi{position:absolute;left:50%;top:0;height:112%;width:auto;max-width:none;transform:translate(-50%,-3%);cursor:pointer}
+.sheet2 .x{background:var(--wine);z-index:2}.sheet2 .tabs{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;z-index:2}.sheet2 .tabs button{border-radius:10px;padding:0 16px}
+.inf{padding:16px 18px 0;overflow:auto;display:flex;flex-direction:column;gap:12px}.inf h3{font-size:42px}.pr2{display:flex;justify-content:space-between;align-items:end;gap:12px}.pr2 b{font:400 42px/1 "League Gothic",Impact,sans-serif;color:#ffcf5a}.lb{display:flex;justify-content:space-between;align-items:center;font-weight:700}.inf .link{color:var(--green);text-decoration:underline;padding:0;font-size:16px;text-align:left}
+#dz button{min-height:50px}#dz [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#241300}#dz.need button{border-color:#ff8a7a}#dz.need{outline:3px solid #ff8a7a;outline-offset:3px;border-radius:9px}
+.inf table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.inf th,.inf td{text-align:right;padding:6px 4px;border-bottom:1px solid #2a5a60}.inf tr>:first-child{text-align:left}.inf .sm2{font-size:15px}.ad2{position:sticky;bottom:0;background:var(--bg);padding:8px 0 14px;margin-top:auto}.ad2 .go{width:100%;min-height:54px;font-size:18px}
+@media(min-width:800px){#d{width:min(960px,94vw);height:min(640px,92vh);margin:auto;border-radius:18px}.sheet2{grid-template:minmax(0,1fr)/1.1fr 1fr}.shot #bi{height:auto;width:112%;top:50%;transform:translate(-50%,-50%)}.inf{padding:24px 26px 0}}
+</style>
+<nav class="chips" aria-label="Departments"><div class="w" id="chips"></div></nav>
+<section class="rack w" id="allshirts" aria-label="All 13 shirts"><div id="g"></div><p class="miss">Don't see your job? Wardrobe, props, camera assistant, driver. Email <a href="mailto:hello@filmschoolinaflash.com">hello@filmschoolinaflash.com</a> and tell us which one to make next.</p></section>
+<dialog id="d" aria-labelledby="bn"><div class="sheet2"><div class="shot" id="shot"><img id="bi" width="560" height="600" alt=""><button class="x" id="x" aria-label="Close">&#10005;</button><div class="tabs" id="bt"><button data-v="back">Back</button><button data-v="front">Front</button></div></div>
+<div class="inf"><div class="pr2"><h3 id="bn"></h3><b class="px"></b></div><p id="bp"></p><button class="link pk" id="dw" hidden>Pick who's on the front</button><p><b>Color:</b> Black</p>
+<div class="lb"><span>Size</span><button class="link" id="dc" aria-expanded="false" aria-controls="dt">Size chart</button></div><div class="szs" id="dz" role="group" aria-label="Size"></div><div id="dt" hidden></div>
+<p class="sm2">US shipping and tax included. If it shows up damaged or wrong, we send a new one free. All sales are final, so check the size chart.</p><div class="ad2"><button class="go" id="da"></button></div></div></div></dialog>
+<div class="top stage2" id="stagebox"><div class="w"><div class="sign" id="hero"><h2 id="hq">What do you do on set?</h2>
 <div class="rm" id="rm"><div class="view"><img class="bg" src="/images/crew-shop/set/studio.webp" width="2000" height="1125" alt=""><img class="crowd" src="/images/crew-shop/img/crew.webp" width="1362" height="610" alt="The Film School in a Flash crew standing together: India, Isaiah, Effy, Jaxxx, Nikki, Chilli and the AD"><div class="dark"></div><div class="beam"></div>
 <div class="hang2" id="hk" hidden><svg viewBox="0 0 100 26" aria-hidden="true"><path d="M50-4V9c7 0 7 7 1 8L8 26M51 17l41 9" fill="none" stroke="#dfe5ea" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><button class="tee" id="tee"><img id="tb" width="560" height="600" alt=""><img id="tf" width="560" height="600" alt=""></button></div>
 <button class="snd" id="snd" aria-pressed="false" aria-label="Set sound"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="sw" d="M17 9l5 6M22 9l-5 6"/></svg><span id="sl">Set sound off</span></button><p class="turn" id="turn" hidden>Tap the shirt to turn it around</p></div>
 <div class="cast" id="cast" hidden><img class="act" id="act" width="460" height="535" alt=""><div id="card"></div></div></div>
-<div class="jobs" id="jobs" role="group" aria-label="Pick your position"></div></div></div></header>
+<div class="jobs" id="jobs" role="group" aria-label="Pick your position"></div></div></div></div>
 <style>
-.shop{padding-block:44px 10px}.shop>h2{font-size:clamp(36px,6vw,56px);text-align:center;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:0;padding:0;list-style:none}
-@media(min-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.grid li{background:var(--deep);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 button{font:700 16px/1 "Libre Franklin",sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;min-height:44px}
 button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-.pic{padding:0;display:block;width:100%}.pic img{width:100%}
 .tabs{display:grid;grid-template-columns:1fr 1fr}.tabs button{background:#0b363c}.tabs [aria-pressed=true]{background:var(--ink);color:#1d1408}
-.low{text-align:center;padding:52px 0 24px}.low h2{font-size:clamp(36px,6vw,56px)}.low p{font-size:19px;margin-top:6px}.b.msg{justify-content:center;text-align:center}.msg h3{font-size:44px;color:#ffcf5a}.b.msg p{flex:none}@media(min-width:980px){.wide{grid-column:span 2}}
 .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}.b p{flex:1}
 .r{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.r b{font:400 40px/1 "League Gothic",Impact,sans-serif;color:#ffcf5a}
 .r span{color:var(--green);font-weight:700}
 dialog{border:0;padding:0;background:var(--deep);color:var(--ink);border-radius:18px;width:min(94vw,600px);max-height:96vh;overflow:auto}dialog::backdrop{background:#000c}
-.big{position:relative}.big img{width:auto;max-width:100%;max-height:66vh;margin:auto}
-.ar{position:absolute;top:50%;translate:0 -50%;background:#000a;border-radius:50%;width:50px;height:50px;font-size:24px}.pv{left:10px}.nx{right:10px}
 .x{position:absolute;top:10px;right:10px;background:#000a;border-radius:50%;width:46px;height:46px;font-size:22px}
-.cap{padding:16px 20px 20px;text-align:center}.cap h3{font-size:38px;color:#ffcf5a}
 </style>
 <style>
 .rm{position:relative;margin-top:16px;border-radius:12px;overflow:hidden;background:#0c332f;text-align:left;--mx:0;--my:0}
@@ -87,8 +97,7 @@ dialog{border:0;padding:0;background:var(--deep);color:var(--ink);border-radius:
 @media(hover:hover){.jobs button:hover{border-color:var(--gold)}.mates button:hover{background:#125059}}
 @media(min-width:900px){.snd span{display:inline}.snd{padding:0 16px 0 12px}.view,.rm.on .view{position:absolute;inset:0;height:auto;aspect-ratio:auto}.rm{height:684px}.crowd{left:12%;width:76%}.on .beam{margin-left:-84%}.beam{width:112%}.hang2{left:26%;width:46%;max-width:500px}
 .cast{position:absolute;right:2.6%;bottom:22px;width:45%;border-radius:12px;padding:22px 24px 14px;--aw:224px}.act{right:auto;left:50%;margin-left:calc(var(--aw)/-2)}.top .turn{left:22px;bottom:16px;max-width:none}}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.grid li{animation:lit linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes lit{from{opacity:.25;transform:translateY(34px)}}}}
-</style><main><style>
+</style><style>
 .prop{padding-block:30px 20px;text-align:center}.prop h2{font-size:clamp(38px,6vw,60px)}.prop>p{max-width:36em;margin:8px auto 20px}
 #gds{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
 #gds li{background:#f7efdc;color:#1b1710;color-scheme:light;border-radius:12px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
@@ -116,8 +125,7 @@ dialog{border:0;padding:0;background:var(--deep);color:var(--ink);border-radius:
 <li><h3>Students</h3><b>$32</b><p>You're in school, for film or anything else.</p><button class="go" data-code="STUDENT" aria-pressed="false">Use code STUDENT</button></li>
 <li><h3>Veterans</h3><b>$30</b><p>Veterans, active duty, Guard and Reserve. Thank you.</p><span class="at">Check the box at checkout</span></li></ul>
 <p class="crewp">Dressing the whole crew? 3 for $96. 5 for $160. 10 for $310. All 13 jobs for $390.</p><p>We take your word for it. Crews don't need a code. Mix any jobs and sizes.</p></section>
-<section class="shop w" id="allshirts"><h2>The whole rack</h2><p class="size"><a href="#size">Not sure of your size?</a></p><div id="g"><ul class="grid" id="g1"></ul><div class="low"><h2>The bottom of the call sheet</h2><p>The ones who never get a shirt. Until now.</p></div><ul class="grid" id="g2"></ul></div></section>
-<dialog id="d" aria-label="Shirt up close"><div class="big"><img id="bi" src="/images/crew-shop/img/director-back.webp" width="1000" height="1100" alt=""><button class="ar pv" id="pv" aria-label="Previous shirt">&#8592;</button><button class="ar nx" id="nx" aria-label="Next shirt">&#8594;</button><button class="x" id="x" aria-label="Close">&#10005;</button></div><div class="tabs" id="bt"><button data-v="back">Back</button><button data-v="front">Front</button></div><div class="cap"><h3 id="bn"></h3><p id="bp"></p></div></dialog>
+
 <style>
 .feel{padding-block:30px 6px}.feel>h2{font-size:clamp(36px,6vw,56px);text-align:center}.feel>p{text-align:center;max-width:34em;margin:8px auto 24px;font-size:19px}
 .two{display:grid;gap:34px}@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px}}
@@ -147,7 +155,6 @@ footer{background:var(--deep);padding:24px 0;text-align:center;font-size:15px}
 <h3>Returns</h3><p>All sales are final. We're a small crew, so we can't take returns or swap sizes. Please <a href="#size">check the size chart</a> before you order.</p></div></div></section>
 <section class="why w"><h2>Why we do this</h2><p>We want young people to learn film even if they can't pay for film school. That's why every lesson is free.</p><p>We also give our time to Lights Camera Literature, a Maryland nonprofit. Buying a shirt supports Film School in a Flash. It isn't a charitable donation.</p><p>Just want to say thanks? Tips are welcome on Cash App at $NaviosHL. Tips go to Navi O's LLC and aren't charitable donations.</p></section></main></div>
 <style>
-.buy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 select{font:600 16px "Libre Franklin",sans-serif;color:var(--ink);background:#0b363c;border:1px solid #4d8087;border-radius:9px;min-height:46px;padding:0 10px}
 .add,.go{background:var(--gold);color:#241300;border-radius:9px;min-height:46px;padding:0 16px}
 select:focus-visible,.go:focus-visible,.step button:focus-visible,.link:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -240,19 +247,25 @@ const $=i=>document.getElementById(i),side=S.map(()=>'back');let n=0;
 let HAS=[];const PEOPLE=[["jda", "the lion J-Da", "x"],["natural", "short natural hair, gold hoops", "w"],["turban", "turban and full beard", "m"],["waves", "long dark waves", "w"],["crop", "textured black crop", "m"],["hijab", "hijab in soft plum", "w"],["redbeard", "bald, red beard, big build", "m"],["silverbob", "silver bob and red glasses", "w"],["straight", "long straight black hair, silver studs", "m"],["braid", "one long braid", "w"],["graywise", "gray hair and gray beard, glasses", "m"],["vitiligo", "box braid bun, vitiligo", "w"],["swept", "swept dark waves, short beard, green hearing aid", "m"],["lob", "shoulder length black hair, middle part", "w"],["topknot", "curly top knot, big build", "m"],["pony", "blond ponytail, freckles, plus size", "w"],["fade", "clean fade with waves", "m"],["undercut", "short swept hair with a green streak, freckles", "wm"]],wear=l=>PEOPLE.find(p=>p[0]===l),pics=(i,l)=>S[i][0]+(l?'-'+l:''),whoPic=(i,l)=>!l?S[i][0]:(i?'crew-':'director-')+l,man=(i,l)=>i===6&&!!l&&wear(l)[2]!=='w',job=(i,l)=>man(i,l)?'Actor':S[i][1],backPic=(i,l)=>S[i][0]+(man(i,l)?'-m':'');
 const GEAR=['film camera', 'clipboard', 'calculator', 'big light', 'headphones', 'film reel', 'fan', 'walkie-talkie', 'coil of cable', 'stand', 'stopwatch', 'brushes', 'coffee cup'];
 const alt=(i,v,l)=>v==='back'?`Back of the black ${job(i,l)} shirt, with a job list over a drawing of a ${GEAR[i]}`:`Front of the black ${job(i,l)} shirt, with ${l?(l==='jda'?'J-Da, the black lion,':'a person with '+wear(l)[1]):S[i][2]} leaning on a one-liner written in marker on two strips of gaffer tape`;
-const card=(i)=>{const [f,p,w,t]=S[i];return `<li data-i="${i}"><button class="pic" aria-label="See the ${p} shirt up close"><img src="/images/crew-shop/img/${f}-back.webp" width="1000" height="1100" loading="lazy" alt="${alt(i,'back')}"></button><div class="tabs"><button data-v="back" aria-pressed="true">Back</button><button data-v="front" aria-pressed="false">Front</button></div><div class="b"><p>${t}</p><button class="link pk" data-who="${i}" hidden>Pick who's on the front</button><div class="r"><b class="px">${one()}</b></div><div class="buy"><select aria-label="${p} size"><option value="">Size</option>${SZ.map(z=>`<option>${z}</option>`).join('')}</select><button class="add">Add</button></div></div></li>`};
-$('g1').innerHTML=[0,1,2,3,4,5,6].map(card).join('')+'<li><div class="b msg"><h3>Keep scrolling</h3><p>We know who really runs the set. They have their own section.</p></div></li>';
-$('g2').innerHTML=[7,8,9,10,11,12].map(card).join('')+'<li class="wide"><div class="b msg"><h3>Still don\'t see your job?</h3><p>Wardrobe, props, camera assistant, driver. Tell us which one to make next. Our email is at the bottom of the page.</p></div></li>';
-const draw=i=>{const v=side[i],li=document.querySelector(`li[data-i="${i}"]`),m=li.querySelector('img');m.src=`/images/crew-shop/img/${S[i][0]}-${v}.webp`;m.alt=alt(i,v);
-for(const b of li.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.v===v);
-if(i===n){$('bi').src=m.src;$('bi').alt=m.alt;$('bn').textContent=S[i][1]+', '+S[i][2];$('bp').textContent=S[i][3]+' '+one()+', shipping included.';for(const b of $('bt').children)b.setAttribute('aria-pressed',b.dataset.v===v)}};
-const go=k=>{n=(n+k+S.length)%S.length;draw(n)};
-$('g').addEventListener('click',e=>{const b=e.target.closest('button'),li=e.target.closest('li');if(!b)return;const i=+li.dataset.i;if('who' in b.dataset){pick(i,true);return}if(b.classList.contains('add')){add(i,li.querySelector('select'));return}if(b.dataset.v){side[i]=b.dataset.v;draw(i)}else{n=i;draw(i);$('d').showModal()}});
+// the rack, by department. the first job in each group gets the big tile
+const GROUPS=[['The bosses',0,1,2],['Light and grip',3,9,8],['Sound and edit',4,5,10],['Cast and set life',6,11,7,12]],TILE=['#0f7a5c','#2f4f9e','#c9571f','#a3243b','#23758a','#b32639','#6a3aa0','#2c6cab','#c48a1a','#c2542a','#96447e','#c04a78','#4d8a3a'];
+const tile=(i,big)=>{const im=`<img class="sh" src="/images/crew-shop/tee/${S[i][0]}.webp" width="560" height="600" loading="lazy" alt="">`;return `<button class="ti${big?' bigt':''}" data-i="${i}" style="--c:${TILE[i]}">${big?`<span class="ph">${im}<img class="wh" src="/images/crew-shop/who/${S[i][0]}.webp" loading="lazy" alt=""></span>`:im}<span class="n"><span><strong>${S[i][1]}</strong>${big?`<small>${S[i][3]}</small>`:''}</span><b class="px">${one()}</b></span></button>`};
+const DEAL='<div class="dl"><h3>Dress the whole crew and save</h3><ul><li><b>3</b>for $96</li><li><b>5</b>for $160</li><li><b>10</b>for $310</li></ul><p>Mix any jobs and sizes. The price drops by itself.</p></div>';
+$('g').innerHTML=GROUPS.map(([h,a,...l])=>`<div class="grp"><h2>${h}</h2><div class="cards">${tile(a,1)}${l.slice(0,2).map(i=>tile(i)).join('')}${l[2]?tile(l[2],1)+DEAL:''}</div></div>`).join('');
+$('chips').innerHTML=['Everything',...GROUPS.map(x=>x[0])].map((h,k)=>`<button data-k="${k}" aria-pressed="${!k}">${h}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);[...$('g').children].forEach((x,k)=>x.hidden=+b.dataset.k&&k!==b.dataset.k-1);$('allshirts').scrollIntoView({block:'start'})});
+let dsize='';const addText=()=>{$('da').textContent=dsize?`Add size ${dsize} for ${one()}`:'Pick your size'};
+const draw=i=>{const v=side[i],m=$('bi');m.src=`/images/crew-shop/tee/${S[i][0]}${v==='front'?'-front':''}.webp`;m.alt=alt(i,v);$('bn').textContent=S[i][1];$('bp').textContent=S[i][3];$('shot').style.setProperty('--c',TILE[i]);for(const b of $('bt').children)b.setAttribute('aria-pressed',b.dataset.v===v);addText()};
+$('dz').innerHTML=SZ.map(z=>`<button data-z="${z}" aria-pressed="false">${z}</button>`).join('');$('dt').append(document.querySelector('.feel table').cloneNode(true));
+const pickSize=z=>{dsize=z;$('dz').classList.remove('need');for(const b of $('dz').children)b.setAttribute('aria-pressed',b.dataset.z===z);addText()};
+$('g').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;n=+b.dataset.i;side[n]='back';pickSize('');draw(n);$('dw').hidden=!HAS.includes(n);$('d').showModal();count('shirt',n)});
+$('dz').addEventListener('click',e=>{const z=e.target.dataset.z;if(z)pickSize(z)});
+$('dc').onclick=()=>{$('dt').hidden=!$('dt').hidden;$('dc').setAttribute('aria-expanded',!$('dt').hidden)};
+$('da').onclick=()=>{if(!dsize){$('dz').classList.add('need');$('da').textContent='Tap a size first';return}put(n,dsize);clap();$('d').close()};
+$('dw').onclick=()=>{$('d').close();pick(n,true)};
 $('bt').addEventListener('click',e=>{const v=e.target.dataset.v;if(v){side[n]=v;draw(n)}});
 $('bi').addEventListener('click',()=>{side[n]=side[n]==='back'?'front':'back';draw(n)});
-$('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);$('x').onclick=()=>$('d').close();
-$('d').addEventListener('click',e=>{if(e.target===$('d'))$('d').close()});
-$('d').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+$('x').onclick=()=>$('d').close();$('d').addEventListener('click',e=>{if(e.target===$('d'))$('d').close()});
 // ---- the set at the top: pick a position, the lights go down and your shirt drops in
 let OPEN=false; // the site's checkout says when the shop is open
 const MATE=[[1,10,7],[7,0,12],[0,1,12],[8,9,2],[7,0,5],[0,10,4],[11,0,12],[1,12,8],[3,9,7],[3,8,4],[0,5,6],[6,7,10],[7,1,2]];
@@ -336,9 +349,7 @@ await hop(c?'var(--s1)':'var(--s0)',c?2100:1500);if(!ok())return;say('mate',w[0]
 if(w[1]){say('mate',w[1],1);await wait(1500);if(!ok())return;await hop('var(--s1)',900);await wait(900);if(!ok())return}say('dee',w[2],1)};
 const bar=()=>{const k=num()+pnum();$('bag').hidden=!k||!$('set').hidden;$('bagt').textContent=things()+' on the rack';document.body.style.paddingBottom=$('bag').hidden?'':'76px'};
 const count=(e,i)=>{try{window.countIt&&countIt(e,typeof i==='number'?slug(i):i)}catch(_){}};
-const put=(i,z,l='')=>{count('rack',i);const o=bag.find(b=>b.i===i&&b.z===z&&b.l===l);if(o)o.q=Math.min(10,o.q+1);else bag.push({i,z,q:1,l});fresh=i;keep();bar();$('bagt').textContent=`${job(i,l)}, ${z}, is on the rack. ${things()} so far.`};
-const add=(i,sel)=>{if(!sel.value){sel.classList.add('need');sel.focus();return}sel.classList.remove('need');put(i,sel.value);clap()};
-$('g').addEventListener('change',e=>{if(e.target.value)e.target.classList.remove('need')});
+const put=(i,z,l='')=>{count('rack',i);const o=bag.find(b=>b.i===i&&b.z===z&&b.l===l);if(o)o.q=Math.min(10,o.q+1);else bag.push({i,z,q:1,l});fresh=i;keep();bar();$('bagt').textContent=`${job(i,l)}, ${z}, is on the rack. ${!code&&!vet&&num()<3?`Add ${3-num()} more and it's 3 for $96.`:things()+' so far.'}`};
 // small things by the register, for the job of the last shirt picked. only shows what isn't in the order yet
 const candy=l=>{const j=l?(l.i===6?'actor':slug(l.i)):'gaffer',g=[TAGS[j]&&'tag-'+j,'tote-'+j,'beanie-'+j,'stickers',j==='editor'&&'desk-mat'].filter(x=>x&&!props[x]).slice(0,3);
 $('candy').innerHTML=(num()||pnum())&&g.length?`<h3>One small thing for the road?</h3><div class="mates">${g.map(x=>`<button data-g="${x}" aria-label="Add the ${GOODS[x][0]} for $${GOODS[x][1]}"><img src="${GOODS[x][2]}" width="560" height="560" alt="">${GOODS[x][0]}<b>+ $${GOODS[x][1]}</b></button>`).join('')}</div>`:''};
@@ -364,7 +375,7 @@ count('checkout','shop');let url='';try{const r=await fetch('/api/checkout',{met
 await rolling;if($('set').hidden)return;if(/^https:\/\/checkout\.stripe\.com\//.test(url)){location.href=url;return}
 tell('dee','The register jammed. That\'s on us.','We couldn\'t open the payment page. Nothing was charged. Please try again in a minute, or email hello@filmschoolinaflash.com.')};
 // which jobs can have somebody else on the front right now. until the shop answers, only our cast shows
-const sell=ok=>{HAS=ok;const gone=bag.filter(b=>b.l&&!HAS.includes(b.i)).length;if(gone){bag=bag.filter(b=>!b.l||HAS.includes(b.i));fresh=-1;keep()}bar();for(const b of document.querySelectorAll('.pk'))b.hidden=!HAS.includes(+b.dataset.who);
+const sell=ok=>{HAS=ok;const gone=bag.filter(b=>b.l&&!HAS.includes(b.i)).length;if(gone){bag=bag.filter(b=>!b.l||HAS.includes(b.i));fresh=-1;keep()}bar();$('dw').hidden=!HAS.includes(n);
 const z=$('card').querySelector('.szs');if(on>=0&&z&&HAS.includes(on)&&!$('card').querySelector('.whos')){z.insertAdjacentHTML('beforebegin',faceRow(on));$('rm').classList.add('lk')}
 if(!$('set').hidden){paint();const m=star();if(mate&&!m)leave();if(gone)say('pa','Heads up! One shirt went back to wardrobe. Pick another front.')}};
 // "tell me when it opens" goes on the same email list as the front page
@@ -382,7 +393,7 @@ if(paid){open(true);$('sheet').hidden=true;$('pre').hidden=true;say('pa','Hold p
 if(v.paid||v.waiting){wrap();try{if(!sessionStorage.getItem('b'+paid.slice(-12))){sessionStorage.setItem('b'+paid.slice(-12),'1');for(const b of bag)count('bought',b.i);for(const g in props)count('bought',g)}}catch(e){}bag=[];props={};keep();bar();paint();if(v.waiting)$('got').textContent='Your bank is still sending the payment. We\'ll start on your order once it lands.'}
 else{$('sheet').hidden=false;tell('dee','I can\'t find that payment.','If you were charged, email hello@filmschoolinaflash.com and we\'ll sort it out. If not, your shirts are still here.')}
 try{history.replaceState(null,'',location.pathname)}catch(e){}}})();
-const setCode=c=>{code=c;try{c?localStorage.setItem('crewcode',c):localStorage.removeItem('crewcode')}catch(e){}for(const b of document.querySelectorAll('[data-code]')){const on=b.dataset.code===c;b.setAttribute('aria-pressed',on);b.textContent=on?c+' is on':'Use code '+b.dataset.code}for(const x of document.querySelectorAll('.px'))x.textContent=one();const p=$('card').querySelector('[data-put]');if(p)p.textContent='Put it on the rack for '+one();draw(n);if(!$('set').hidden)paint()};
+const setCode=c=>{code=c;try{c?localStorage.setItem('crewcode',c):localStorage.removeItem('crewcode')}catch(e){}for(const b of document.querySelectorAll('[data-code]')){const on=b.dataset.code===c;b.setAttribute('aria-pressed',on);b.textContent=on?c+' is on':'Use code '+b.dataset.code}for(const x of document.querySelectorAll('.px'))x.textContent=one();const p=$('card').querySelector('[data-put]');if(p)p.textContent='Put it on the rack for '+one();addText();if(!$('set').hidden)paint()};
 for(const b of document.querySelectorAll('[data-code]'))b.onclick=()=>setCode(code===b.dataset.code?'':b.dataset.code);$('code').onclick=()=>{setCode(code?'':'FILMPRO');say('pa',code?'Copy that. Film price it is.':'Copy. Code\'s off.');$('code').focus()};$('scode').onclick=()=>{setCode('STUDENT');say('pa','Copy that. Student price it is.');$('code').focus()};
 $('vet').checked=false;$('vet').onchange=e=>{vet=e.target.checked;paint()};if(code)setCode(code);
 $('candy').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;props[g]=1;count('rack',g);paint();clap();say('pa',GOODS[g][0]+'? Good call.');const f=document.querySelector(`[data-p="${g}"] [data-d="1"]`);if(f)f.focus({preventScroll:true})});
@@ -391,7 +402,7 @@ $('wrap').addEventListener('click',e=>{const b=e.target.closest('[data-send]');i
 if(!calm&&matchMedia('(hover:hover)').matches){let q=0;const m=$('rm');m.addEventListener('pointermove',e=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const r=m.getBoundingClientRect();m.style.setProperty('--mx',((e.clientX-r.left)/r.width*2-1).toFixed(3));m.style.setProperty('--my',((e.clientY-r.top)/r.height*2-1).toFixed(3))})});m.addEventListener('pointerleave',()=>{m.style.setProperty('--mx',0);m.style.setProperty('--my',0)})}
 bar();
 // an ad or a friend's link can open right on one position: ?for=gaffer or #gaffer
-const want=(new URLSearchParams(location.search).get('for')||location.hash.slice(1)).toLowerCase(),hit=S.findIndex((x,i)=>slug(i)===want);if(hit>=0){document.body.classList.add('direct');pick(hit,false)}
+const want=(new URLSearchParams(location.search).get('for')||location.hash.slice(1)).toLowerCase(),hit=S.findIndex((x,i)=>slug(i)===want);if(hit>=0){document.body.classList.add('direct');$('spot').append($('hero'));$('stagebox').hidden=true;pick(hit,false)}
 
 }</script><script src="/count.js?v=1227a" defer></script>
 <script src="/set.js?v=1227c" defer></script>
