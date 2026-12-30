@@ -11,7 +11,7 @@ window.suite = (() => {
     if (was !== open()) { was = open(); dispatchEvent(new Event('suite')); } // the watermark comes and goes with the plan
     const l = $('planline'); if (!l) return;
     const t = l.querySelector('span'), go = $('planbtn'), m = $('planman');
-    t.textContent = klass ? 'Your class has this free. Make as many shots as you want.' : on ? info.test ? 'Test code is on. Everything is open.' : info.ending ? 'Your plan ends ' + new Date(info.until * 1000).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + '. It works until then.' : 'The Lighting Suite is on. Make as many shots as you want.' : left() ? `Your first three shots are free. ${left()} left.` : 'You used your three free shots. Keep going for $5 a month.';
+    t.textContent = klass ? 'Your class has this free. Make as many plans as you want.' : on ? info.test ? 'Test code is on. Everything is open.' : info.ending ? 'Your plan ends ' + new Date(info.until * 1000).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + '. It works until then.' : 'The Lighting Suite is on. Make as many plans as you want.' : left() ? `Your first design plan is free, with room for three shots. ${left()} left.` : 'Your free design plan is full. Keep going for $5 a month.';
     const top = $('plantop'); top.textContent = on && !info.test ? 'My plan' : open() ? 'Everything is open' : 'Enter code or sign up'; top.disabled = open() && !(on && !info.test);
     go.hidden = open(); m.hidden = !on || info.test; $('planout').hidden = !on;
   };
