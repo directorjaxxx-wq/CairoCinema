@@ -102,7 +102,7 @@
 .rail .it{position:absolute;width:calc(100% - 50px)}.rail.l .it{left:14px}.rail.r .it{right:14px}
 @media(min-width:1000px){.rail{display:block}body.rails{position:relative;padding-inline:var(--rail);--rail:clamp(132px,11.5vw,220px)}.pair{display:none!important}body.rails #bag{padding-inline:calc(var(--rail) + 12px)}}
 .pair{background:#052024;border-block:3px solid #0a3a40;display:flex;justify-content:space-evenly;align-items:flex-end;gap:18px;padding:20px 18px 16px}.pair .it{width:38vw;max-width:170px}.pair .it .tp{font-size:14.5px}
-.lit{animation:hum 5s steps(1) infinite}@keyframes hum{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.72}}.rec{animation:rec 1.4s steps(1) infinite}@keyframes rec{50%{opacity:.15}}
+.it svg .lit{animation:hum 5s steps(1) infinite}@keyframes hum{0%,91%,95%,100%{opacity:1}93%,97%{opacity:.72}}.it svg .rec{animation:rec 1.4s steps(1) infinite}@keyframes rec{50%{opacity:.15}}
 .it .arm{transform-box:fill-box;transform-origin:0 100%;animation:clp 6s infinite}@keyframes clp{0%,80%,88%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}}
 @media(prefers-reduced-motion:reduce){.it *{animation:none!important}}@media print{.rail,.pair{display:none!important}body.rails{padding-inline:0}}
 .dip{position:absolute;top:0;right:30%;width:104px;height:150px;pointer-events:none;z-index:3;animation:dip 11s ease-in-out infinite}@keyframes dip{0%,56%,100%{transform:translateY(-150px)}66%,88%{transform:translateY(-38px)}}@media(max-width:1439px){.dip{display:none}}@media(prefers-reduced-motion:reduce){.dip{animation:none;transform:translateY(-38px)}}`;
