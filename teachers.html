@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <style>.h-jaxxx{--h:#2bd391}.h-chilli{--h:#f0c040}.h-effy{--h:#ff6a5a}.h-sound{--h:#9db4cc}.h-ad{--h:#ff9a3d}.h-nikki{--h:#b07aff}.h-india{--h:#ff8fc4}.ways{list-style:none;padding:0;margin-top:1.5rem;display:grid;gap:1.5rem 2.5rem}@media(min-width:800px){.ways{grid-template-columns:repeat(3,1fr)}}.ways h3{font-size:2rem}.ways p{margin-top:.4rem}
 .pitch h1{font-size:clamp(3rem,8vw,6.25rem)}.lab{display:grid;gap:2rem;align-items:center}@media(min-width:900px){.lab{grid-template-columns:1fr 1.1fr;gap:3rem}}.lab img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 14px 40px rgb(0 0 0/.35)}.lab p+p{margin-top:1rem}.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}.steps{margin-top:1rem;padding-left:1.3rem;display:grid;gap:.5rem}
-form.maker{display:block;margin-top:1.5rem;max-width:44rem}.maker label{display:block;font-weight:600}.maker .in{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}.maker input{flex:1 1 14rem;min-width:0;min-height:52px;padding:.5rem .9rem;border:2px solid #14586a;border-radius:4px;background:#fff;color:#06181d;font:600 1.1rem "Libre Franklin",system-ui,sans-serif}.maker input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.maker output{display:block;margin-top:.9rem;font-weight:600;overflow-wrap:anywhere}.maker output:empty{display:none}
+form.maker{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;background:#04191e;border:2px solid var(--gold);border-radius:6px;padding:1.25rem}.maker label,.maker legend{display:block;font-weight:600;padding:0}.maker label span{font-weight:400}.maker>label:not(:first-child){margin-top:.7rem}.maker input:not([type=radio]),.maker textarea,.maker select{display:block;width:100%;min-width:0;min-height:52px;margin:0;padding:.6rem .9rem;border:2px solid #14586a;border-radius:4px;background:#fff;color:#06181d;font:400 1.05rem/1.4 "Libre Franklin",system-ui,sans-serif;resize:vertical}.maker fieldset{border:0;margin:.7rem 0 0;padding:0;min-width:0}.maker fieldset label{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:400;cursor:pointer}.maker input[type=radio]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--gold)}.maker :focus-visible{outline:3px solid var(--amber);outline-offset:2px}.maker #strow,.maker #nmrow{margin-top:.3rem}.maker .button{justify-self:start;margin-top:.8rem}.maker output{display:block;margin-top:.6rem;overflow-wrap:anywhere}.maker output p{margin:.3rem 0}.maker output:empty{display:none}.maker [hidden],.reel [hidden]{display:none!important}.reel{position:relative}.reel video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:6px}.reel .button{position:absolute;right:3%;top:5%}
 .tp{border-top:2px solid var(--h);margin-top:1rem;padding-top:.5rem}.tp summary{display:flex;align-items:baseline;gap:.9rem;min-height:48px;cursor:pointer;list-style:none}.tp summary::-webkit-details-marker{display:none}.tp summary b{font:400 2.1rem/1.1 var(--display);color:var(--h)}.tp summary::after{content:"+";margin-left:auto;font-size:2rem;line-height:1}.tp[open] summary::after{content:"\2212"}.tp ul{list-style:none;padding:0 0 .75rem;columns:2;column-gap:2.5rem}@media(max-width:699px){.tp ul{columns:1}}.tp li{break-inside:avoid}.tp li a{display:block;padding:.45rem 0}</style>
 </head>
 <body>
@@ -41,12 +41,37 @@ form.maker{display:block;margin-top:1.5rem;max-width:44rem}.maker label{display:
       <div>
         <p>A free teacher's aide for college film classes. Students design a set, light it and frame it in a web browser. Then they hand in a storyboard with a lighting plan for every shot.</p>
         <p style="margin-top:1.5rem"><a class="button" href="/light#set">Try the set designer</a></p>
-        <p style="margin-top:1rem"><a href="/downloads/one-scene-three-moods.pdf">Get a ready-made assignment (PDF)</a></p>
+        <p style="margin-top:1rem"><a href="#class">Get a free code for your class</a></p>
       </div>
     </div>
   </header>
 
   <main>
+    <section class="band lit" id="reel"><div class="wrap">
+      <div class="reel"><video src="/video/lighting-set-sizzle.mp4" poster="/images/lighting-set-sizzle.jpg" width="1920" height="1080" controls playsinline preload="metadata" aria-label="A tour of the lighting set, about 50 seconds with music. Every point is written on screen."></video><a class="button" href="#class" hidden>Get my free class code</a></div>
+    </div></section>
+    <section class="band velvet" id="class"><div class="wrap lab">
+      <div>
+        <h2>Like what you see? Get a free code for your class</h2>
+        <p style="margin-top:.75rem">The code opens the lighting set for all of your students. They don't give us a name or an email, and there's nothing to buy.</p>
+        <p>We just want to know what you think. It can be completely anonymous.</p>
+        <p class="small">There's nothing to install. Storyboards stay in the student's own browser, and we never see them. On a shared lab computer, students should save the PDF before they leave.</p>
+      </div>
+      <form class="maker" novalidate>
+        <label for="cn">Class name</label><input id="cn" type="text" maxlength="40" autocomplete="off" placeholder="Film 101">
+        <label for="tw">What do you think of it? <span>(optional)</span></label><textarea id="tw" rows="3" maxlength="600"></textarea>
+        <fieldset><legend>How can we use your words?</legend>
+          <label><input type="radio" name="share" value="anonymous" checked> Keep it completely anonymous</label>
+          <label><input type="radio" name="share" value="state"> Share it with just my state</label>
+          <label><input type="radio" name="share" value="name"> Share it with my name</label>
+        </fieldset>
+        <div id="nmrow" hidden><label for="nm">Your name</label><input id="nm" type="text" maxlength="80" autocomplete="name"></div>
+        <div id="strow" hidden><label for="us">Your state</label><select id="us"><option value="">Pick one</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Outside the U.S.</option></select></div>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <button class="button" type="submit">Get my free class code</button>
+        <output for="cn" role="status"></output>
+      </form>
+    </div></section>
     <section class="band lit"><div class="wrap lab">
       <div>
         <h2>An assignment you can use this week</h2>
@@ -55,12 +80,6 @@ form.maker{display:block;margin-top:1.5rem;max-width:44rem}.maker label{display:
         <p class="acts"><a class="button" href="/downloads/one-scene-three-moods.pdf">Get the assignment (PDF)</a></p>
       </div>
       <img src="/images/one-scene-three-moods.jpg" width="1100" height="1301" loading="lazy" alt="A finished storyboard page. The same woman on a sofa is lit three ways, with a floor plan and lighting notes beside each shot.">
-    </div></section>
-    <section class="band velvet" id="class"><div class="wrap">
-      <h2>Make a link for your class</h2>
-      <p style="margin-top:.75rem;max-width:60ch">Students who use your link don't have to give us an email. Their name and your class print on the storyboard, so you know whose work you're grading.</p>
-      <form class="maker"><label for="cn">Class name</label><div class="in"><input id="cn" type="text" maxlength="40" autocomplete="off" placeholder="Film 101"><button class="button" type="submit">Make my link</button></div><output for="cn" role="status"></output></form>
-      <p class="small" style="margin-top:1rem;max-width:60ch">There's nothing to install. Storyboards stay in the student's own browser, and we never see them. On a shared lab computer, students should save the PDF before they leave.</p>
     </div></section>
     <section class="band lit"><div class="wrap">
       <h2>Where it fits in your course</h2>
@@ -74,7 +93,7 @@ form.maker{display:block;margin-top:1.5rem;max-width:44rem}.maker label{display:
       <h2>What your school will ask</h2>
       <ul class="ways">
         <li><h3>What does it cost?</h3><p>Nothing. There's no license to buy and no limit on students.</p></li>
-        <li><h3>What do you collect?</h3><p>With a class link, students don't give us a name or an email. Their storyboards stay in their own browser. <a href="/privacy">Read our privacy page</a>.</p></li>
+        <li><h3>What do you collect?</h3><p>With a class code, students don't give us a name or an email. Their storyboards stay in their own browser. <a href="/privacy">Read our privacy page</a>.</p></li>
         <li><h3>Can everyone use it?</h3><p>Students can move everything on the set with sliders and a keyboard, not only by dragging. If something doesn't work for a student, <a href="mailto:hello@filmschoolinaflash.com?subject=Accessibility">tell us</a> and we'll fix it.</p></li>
       </ul>
     </div></section>
@@ -124,17 +143,33 @@ form.maker{display:block;margin-top:1.5rem;max-width:44rem}.maker label{display:
   <script src="/count.js?v=1228A" defer></script>
 <script src="/set.js?v=1229a" defer></script>
   <script>
-    // Makes the class link right here in the browser. Nothing is sent to us.
+    // The class code is made right here in the browser. Only what a teacher writes in the "what do you think" box is sent to us.
     (() => {
-      const f = document.querySelector('.maker'), i = f.querySelector('input'), o = f.querySelector('output');
+      const f = document.querySelector('.maker'), $ = i => document.getElementById(i), i = $('cn'), o = f.querySelector('output'), share = () => f.elements.share.value;
+      const show = () => { $('nmrow').hidden = share() !== 'name'; $('strow').hidden = share() === 'anonymous'; };
+      f.addEventListener('change', show); show();
+      let sent = '';
       f.addEventListener('submit', async e => {
         e.preventDefault();
         const k = i.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
         if (k.length < 2) { o.textContent = 'Type a class name first, like Film 101.'; i.focus(); return; }
-        const u = 'https://filmschoolinaflash.com/light?class=' + k + '#set', a = document.createElement('a'); a.href = u; a.textContent = u;
-        let said = 'Your link: '; try { await navigator.clipboard.writeText(u); said = 'Copied. Paste it to your class: '; } catch (err) {}
-        o.replaceChildren(said, a);
+        const words = $('tw').value.trim(), body = JSON.stringify({ words, share: share(), state: $('us').value, name: $('nm').value.trim(), website: f.elements.website.value });
+        if (words && share() === 'name' && !$('nm').value.trim()) { o.textContent = 'Add your name, or keep it anonymous.'; $('nm').focus(); return; }
+        if (words && share() !== 'anonymous' && !$('us').value) { o.textContent = 'Pick your state, or keep it anonymous.'; $('us').focus(); return; }
+        const u = 'https://filmschoolinaflash.com/light?class=' + k + '#set', a = document.createElement('a'), b = document.createElement('b'), p = document.createElement('p'), t = document.createElement('p');
+        a.href = u; a.textContent = u; b.textContent = k.toUpperCase();
+        p.append('Your class code is ', b, '. It works now, and it\'s free.');
+        let said = 'Give your students this link: '; try { await navigator.clipboard.writeText(u); said = 'We copied the link for your students: '; } catch (err) {}
+        t.append(said, a); o.replaceChildren(p, t);
+        if (words && body !== sent) {
+          const th = document.createElement('p');
+          try { const r = await fetch('/api/thoughts', { method: 'POST', headers: { 'content-type': 'application/json' }, body }); if (!r.ok) throw 0; sent = body; th.textContent = 'Thank you for telling us what you think.'; }
+          catch (err) { th.textContent = "Your code works, but your note didn't send. Try again in a minute."; }
+          o.append(th);
+        }
       });
+      const v = document.querySelector('.reel video'), go = document.querySelector('.reel .button');
+      v.addEventListener('timeupdate', () => { go.hidden = !(v.ended || (v.duration && v.currentTime > v.duration - 4.2)); });
     })();
   </script>
 </body>
