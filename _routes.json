@@ -1,5 +1,31 @@
 {
   "version": 1,
-  "include": ["/*"],
-  "exclude": ["/images/*", "/video/*", "/style.css", "/app.js", "/board.js", "/booking.js", "/cast.js", "/count.js", "/gate.js", "/gear.js", "/hello.js", "/list.js", "/loop.js", "/next.js", "/tips.js", "/views.js", "/youtube.js", "/sw.js", "/post-queue.json", "/manifest.webmanifest", "/offline"]
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/images/*",
+    "/video/*",
+    "/style.css",
+    "/app.js",
+    "/board.js",
+    "/booking.js",
+    "/cast.js",
+    "/count.js",
+    "/gate.js",
+    "/gear.js",
+    "/hello.js",
+    "/list.js",
+    "/loop.js",
+    "/lesson-screen.js",
+    "/next.js",
+    "/tips.js",
+    "/views.js",
+    "/youtube.js",
+    "/sw.js",
+    "/post-queue.json",
+    "/manifest.webmanifest",
+    "/offline",
+    "/tool/*"
+  ]
 }

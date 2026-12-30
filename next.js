@@ -11,7 +11,13 @@
   const link = box.querySelector('a');
   link.href = url; link.textContent = title;
   const side = document.createElement('div');
-  video.replaceWith(side); side.append(video, box);
+  // The "Click to subscribe" button is drawn in the video. While it's up, a real link sits right on top of it.
+  const frame = document.createElement('div'), sub = document.createElement('a'); frame.className = 'vframe';
+  sub.className = 'subhit'; sub.hidden = true; sub.target = '_blank'; sub.rel = 'noopener'; sub.href = 'https://www.youtube.com/channel/UCix2G6NuE_vRSb7c-N9HTqw?sub_confirmation=1'; sub.setAttribute('aria-label', 'Subscribe on YouTube');
+  const up = { '02': 15.5, '01': 12.9, '03': 14.1, '04': 14.3, '05': 15.1, '06': 14.5, '07': 14.9, '08': 14.5, '10': 15.9, '09': 15.1, '11': 14.3, '12': 15.3, '13': 14.5, '14': 15.1, '15': 14.9, '16': 15.3, '17': 14.9, '18': 14.9, '19': 14.9, '20': 15.3 }[(/india-(\d\d)/.exec(video.querySelector('source')?.getAttribute('src') || '') || [])[1]] || 5;
+  const hit = () => { sub.hidden = !video.isConnected || video.currentTime < up || video.currentTime > up + 3.1; };
+  ['timeupdate', 'seeked'].forEach(e => video.addEventListener(e, hit)); sub.addEventListener('click', () => video.pause());
+  video.replaceWith(side); frame.append(video, sub); side.append(frame, box);
   let timer;
   const stop = () => { clearInterval(timer); };
   const ended = () => {

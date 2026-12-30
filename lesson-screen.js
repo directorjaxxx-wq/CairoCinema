@@ -10,11 +10,16 @@
   document.body.append(L);
   const q = s => L.querySelector(s), title = i => cards[i].closest('li').querySelector('h3').textContent.trim();
   const V = document.createElement('video'); V.playsInline = true; V.controls = true; V.setAttribute('controlslist', 'nodownload'); // joins the page on the first tap, so count.js doesn't count it a second time
+  // The "Click to subscribe" button is drawn in the video. While it's up, this real link sits right on top of it. T = when it comes up, in seconds.
+  const S = document.createElement('a'); S.className = 'subhit'; S.hidden = true; S.target = '_blank'; S.rel = 'noopener'; S.href = 'https://www.youtube.com/channel/UCix2G6NuE_vRSb7c-N9HTqw?sub_confirmation=1'; S.setAttribute('aria-label', 'Subscribe on YouTube'); q('.lv').append(S);
+  S.addEventListener('click', () => V.pause());
+  const T = { "india-02-save-ten-percent": 15.5, "india-01-budgets-and-contracts": 12.9, "india-03-above-the-line": 14.1, "india-04-the-deal-memo": 14.3, "india-05-who-owns-the-movie": 15.1, "india-06-filming-at-someones-place": 14.5, "india-07-faces-need-permission": 14.9, "india-08-using-music": 14.5, "india-10-pay-day": 15.9, "india-09-insurance": 15.1, "india-11-feed-your-crew": 14.3, "india-12-keep-your-receipts": 15.3, "india-13-the-weekly-check": 14.5, "india-14-the-paper-trail": 15.1, "india-15-holding-a-script": 14.9, "india-16-pay-me-later": 15.3, "india-17-names-on-the-screen": 14.9, "india-18-make-it-cheaper": 14.9, "india-19-save-for-the-end": 14.9, "india-20-movies-with-friends": 15.3 }, hit = () => { const k = cards[at] && cards[at].dataset.v, a = T[k] || 5, n = V.currentTime; S.hidden = V.hidden || !V.isConnected || n < a || n > a + 3.1; };
   let at = -1, from = null, y = 0; const name = document.title;
 
   // Our own counts: a play, how far it got, a finish and a replay, once each per lesson.
   const sent = {}, tell = e => { const k = cards[at].dataset.v, s = sent[k] = sent[k] || new Set(); if (!s.has(e)) { s.add(e); if (window.countIt) window.countIt(e, k); } };
   let ended = false;
+  ['timeupdate', 'seeked', 'emptied'].forEach(e => V.addEventListener(e, hit));
   V.addEventListener('play', () => { if (ended && V.currentTime < 1) { ended = false; tell('replay'); } else tell('play'); });
   V.addEventListener('timeupdate', () => { if (V.seeking || !V.duration) return; const p = V.currentTime / V.duration; [['p25', .25], ['p50', .5], ['p75', .75]].forEach(([e, n]) => { if (p >= n) tell(e); }); });
   V.addEventListener('ended', () => { ['p25', 'p50', 'p75', 'done'].forEach(tell); ended = true; });

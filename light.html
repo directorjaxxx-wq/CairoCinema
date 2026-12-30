@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free film lighting simulator and storyboard maker | Film School in a Flash</title>
+<meta name="description" content="Practice film lighting for free. Drag lights around a face, match classic looks, then design a set and save a storyboard with a lighting plan.">
+<meta property="og:title" content="Free film lighting simulator and storyboard maker | Film School in a Flash"><meta property="og:description" content="Practice film lighting for free. Drag lights around a face, match classic looks, then design a set and save a storyboard with a lighting plan."><meta property="og:image" content="https://filmschoolinaflash.com/images/director-jaxxx-and-crew-share.jpg?v=2"><meta property="og:url" content="https://filmschoolinaflash.com/light"><meta property="og:type" content="website"><meta property="og:site_name" content="Film School in a Flash"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://filmschoolinaflash.com/light"><link rel="icon" href="/images/app/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--house:#04191e;--velvet:#0a3440;--seat:#14586a;--screen:#ffe9c7;--ink:#06181d;--soft:#a9c6c9;--amber:#2bd391;--gold:#f6b93b;--d:"League Gothic",Impact,sans-serif}
+*{box-sizing:border-box;margin:0;min-width:0}body{background:var(--house);color:#f3ece0;font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 40px/1 var(--d)}button{min-height:44px;padding:6px 14px;border:2px solid var(--screen);border-radius:4px;background:none;color:inherit;font:600 16px/1.2 "Libre Franklin",sans-serif;cursor:pointer}button[aria-pressed=true]{background:var(--screen);color:var(--ink)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[hidden]{display:none!important}
+</style></head><body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1180px;margin:auto;padding:4px 16px;border-bottom:1px solid #14586a}.top a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}.top .home{font:400 24px/1 var(--d);text-decoration:none}.foot{max-width:1180px;margin:auto;padding:24px 16px 48px;border-top:1px solid #14586a;display:grid;gap:10px;color:var(--soft)}.foot h2{color:var(--screen);font-size:32px}.foot a{color:var(--screen)}.foot p{max-width:62ch}.foot .tipus{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--gold);color:var(--ink);border-radius:4px;font-weight:600;text-decoration:none}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;max-width:1180px;margin:auto}.mode{display:flex;gap:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:1180px;margin:auto;padding:0 16px 24px}
+#view{position:relative;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:4/5;max-height:78vh;width:100%}#view canvas{display:block;width:100%;height:100%;object-fit:cover}
+#tag{position:absolute;left:10px;top:10px;right:10px;font:400 30px/1 var(--d);text-shadow:0 2px 8px #000}#tag small{display:block;font:600 14px/1.35 "Libre Franklin",sans-serif;margin-top:4px}
+#goal{position:absolute;right:10px;bottom:10px;width:34%;border:3px solid var(--gold);border-radius:6px;background:#000;overflow:hidden}#goal canvas{height:auto}#goal b{display:block;background:var(--gold);color:var(--ink);font-size:14px;text-align:center;padding:2px}
+#plan{display:block;width:100%;aspect-ratio:1/.8;background:var(--velvet);border-radius:6px;touch-action:none;cursor:grab}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:2px}.row button{flex:none}
+.col{display:grid;gap:12px;align-content:start}label{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:10px;font-weight:600}input[type=range]{width:100%;height:32px;accent-color:var(--gold)}
+#skins button{width:44px;padding:0;border-radius:50%;border-width:3px;border-color:#0000}#skins button[aria-pressed=true]{border-color:var(--gold);background:var(--c)}#skins button{background:var(--c)}
+#play{background:var(--velvet);border-radius:6px;padding:12px 14px}#play p{margin-top:4px;min-height:3em}#bar{height:16px;background:#04191e;border-radius:8px;margin-top:8px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
+.go{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:10px;padding-inline:12px}#view{aspect-ratio:auto;height:40vh;height:40svh;max-height:none;position:sticky;top:0;z-index:2}.col{display:contents}#skins{order:9}#goal{width:25%}#goal b{font-size:13px}h1{font-size:28px}.mode button{padding:6px 10px}#play{scroll-margin-top:42vh;padding:8px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:start}#play h2{font-size:26px;align-self:center}#play .row{margin:0!important;grid-area:1/2}#play p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.35;min-height:2.7em}#bar{grid-column:1/-1;margin:0;height:10px}header{padding:8px 12px}#plan{aspect-ratio:1/.56}}
+#tip{position:absolute;left:10px;right:10px;bottom:10px;background:rgb(4 25 30/.88);border-left:4px solid var(--gold);border-radius:4px;padding:7px 10px;font-size:15px;line-height:1.35}#tip b{color:var(--gold);margin-right:6px}.game #tip{right:calc(34% + 22px)}
+#setr{max-width:1180px;margin:auto;padding:0 16px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.scol{display:grid;gap:12px;align-content:start}#stage{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000;border-radius:6px}#mon{display:grid;grid-template-columns:minmax(0,min(56%,340px)) minmax(0,1fr);gap:10px;align-items:start;position:sticky;top:0;z-index:2;background:var(--house);padding:6px 0}#frame{position:relative;display:block;padding:0;border:0;width:100%;min-height:0;line-height:0;cursor:zoom-in}#frame i{position:absolute;right:6px;bottom:6px;padding:3px 7px;border-radius:4px;background:rgb(4 25 30/.8);font:600 13px/1.2 "Libre Franklin",sans-serif}
+#frame.big{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;border-radius:0;cursor:zoom-out}#frame.big canvas{width:min(100vw,177.78vh);border-radius:0}#frame.big i{right:14px;bottom:14px;font-size:16px;padding:10px 16px;background:var(--screen);color:var(--ink)}#floor{display:block;width:100%;height:clamp(230px,44vh,400px);border-radius:6px;touch-action:none;cursor:grab}
+#stip{border-left:4px solid var(--gold);background:var(--velvet);border-radius:4px;padding:7px 10px;font-size:15px;line-height:1.35}#stip b{color:var(--gold);margin-right:6px}h3{font:400 26px/1.1 var(--d)}.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}#panel{display:grid;gap:10px;background:var(--velvet);border-radius:6px;padding:10px 14px 14px}.lab{flex:none;align-self:center;font-weight:600;min-width:64px}.row.wrap{flex-wrap:wrap;overflow:visible}
+button.sw,button.sw[aria-pressed=true]{width:44px;padding:0;border-radius:50%;border:3px solid #0000;background:var(--c)}button.sw[aria-pressed=true]{border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}
+.keepit label,.tl{display:block}textarea,.tl input{display:block;width:100%;margin:6px 0 10px;padding:10px 12px;font:16px/1.4 "Libre Franklin",sans-serif;background:#fff;color:#06181d;border:0;border-radius:4px;resize:vertical}#said{margin-top:8px;color:var(--amber);font-weight:600}#said:empty{display:none}#board{grid-column:1/-1;display:grid;gap:12px;border-top:2px solid var(--seat);padding-top:20px}#shots{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px 18px}#shots>li{display:grid;gap:8px;align-content:start}#shots img{width:100%;display:block;border-radius:6px}#shots ul{padding-left:18px;font-size:15px}#shots textarea{margin:0}.safe{color:var(--soft);font-size:15px}#all{justify-self:start}
+@media(max-width:760px){#setr{grid-template-columns:minmax(0,1fr);padding-inline:12px;gap:10px}#setr>.scol{display:contents}#mon{order:0}#stip{font-size:14px}#sets{order:2}#floor{order:3;height:clamp(230px,36vh,340px)}#who{order:4}#panel{order:5}#setr>.scol>label{order:6}#setr>.scol>h3{order:7}#add{order:8}#add~.row{order:9}.keepit{order:10}#board{order:11}}
+@media(max-width:760px){.game #tip{right:calc(25% + 20px)}#tip{font-size:14px}header{gap:4px}.mode{width:100%;overflow-x:auto;scrollbar-width:none}.mode button{flex:none}}
+dialog{border:3px solid var(--gold);border-radius:8px;background:var(--velvet);color:inherit;padding:22px;max-width:400px;width:calc(100% - 32px);margin:auto}dialog::backdrop{background:rgb(0 0 0/.65)}dialog p{margin:8px 0 14px}dialog label{display:block}dialog input{display:block;width:100%;min-height:48px;margin:4px 0 12px;padding:8px 12px;font:16px "Libre Franklin",sans-serif;background:#fff;color:#06181d;border:0;border-radius:4px}dialog small{display:block;margin-top:12px;color:var(--soft)}dialog .go{width:100%}dialog small a{color:inherit}#wsay{margin:0 0 8px;color:var(--gold);font-weight:600}#wsay:empty{display:none}
+</style>
+<nav class="top" aria-label="Main"><a class="home" href="/">Film School in a Flash</a><a href="/#chilli">Lighting lessons</a></nav>
+<header><h1>Light the scene</h1><div class="mode"><button id="free" aria-pressed="true">Free play</button><button id="game" aria-pressed="false">Match it</button><button id="shot" aria-pressed="false">Design my set</button></div></header>
+<main>
+<div class="col"><div id="view"><canvas id="gl" width="480" height="600" aria-label="What the camera sees"></canvas><p id="tag" role="status"></p><p id="tip"><b>Tip</b><span></span></p><div id="goal" hidden><b>Copy this</b><canvas id="target" width="240" height="300"></canvas></div></div>
+<div class="row" id="skins" role="group" aria-label="Skin tone"></div></div>
+<div class="col">
+<div id="play" hidden><h2 id="gname"></h2><p id="gmsg"></p><div id="bar"><i></i></div><div class="row" style="margin-top:10px"><button class="go" id="next" hidden>Next look</button><button id="hint">Give me a hint</button></div></div>
+<div class="row" id="presets" role="group" aria-label="Classic setups"></div>
+<canvas id="plan" aria-label="Floor plan. Drag the lights."></canvas>
+<div class="row" id="lights" role="group" aria-label="Lights"></div>
+<div id="ctl"><label>Height<input id="y" type="range" min="-1.2" max="3.6" step=".05"></label><label>Brightness<input id="i" type="range" min="0" max="2" step=".02"></label><label>Hard to soft<input id="s" type="range" min="0" max="1" step=".02"></label><label>Warm to cool<input id="t" type="range" min="-1" max="1" step=".02"></label></div>
+</div></main>
+<section id="setr" hidden>
+<div class="scol"><div id="mon"><button id="frame" aria-label="Make the picture bigger"><canvas id="stage" width="960" height="540"></canvas><i>Tap to enlarge</i></button><p id="stip"><b>Tip</b><span></span></p></div>
+<div class="keepit"><label for="what">What happens in this shot?</label><textarea id="what" rows="2" maxlength="300" placeholder="She hears a knock and looks at the door."></textarea><button class="go" id="keep">Add to my storyboard</button><p id="said" role="status"></p></div></div>
+<div class="scol"><div class="row" id="sets" role="group" aria-label="Rooms"></div><canvas id="floor" aria-label="Floor plan. Drag anything to move it."></canvas>
+<div class="row" id="who" role="group" aria-label="Things in your set"></div><div id="panel"></div>
+<label>Room light<input id="am" type="range" min="0" max="1" step=".02"></label>
+<h3>Add to your set</h3><div class="row wrap" id="add" role="group" aria-label="Add to your set"></div><div class="row"><button id="addl">+ Light</button><button id="undo">Undo</button></div></div>
+<div id="board" hidden><h2>My storyboard</h2><label for="title" class="tl">Name of your film<input id="title" type="text" maxlength="60"></label><ol id="shots"></ol><button class="go" id="all">Save storyboard as a PDF</button><p class="safe">Your set and storyboard are saved in this browser, on this device.</p></div>
+</section>
+<footer class="foot"><h2>Why it's free</h2><p>Film should be open to every young person, whether they're in film class or can't get to one yet. We also give our time to <a href="/lights-camera-literature">Lights Camera Literature</a>, a Maryland nonprofit.</p><p>If it helps, a dollar keeps it going. Tips go to Navi O's LLC and aren't charitable donations.</p><a class="tipus" data-pay="cashapp" target="_blank" rel="noopener" href="https://cash.app/$NaviosHL/1">Tip $1 on Cash App</a><p><a href="/teachers">For teachers</a>, <a href="/pocket-guide">Pocket guide</a>, <a href="/privacy">Privacy</a>, <a href="mailto:hello@filmschoolinaflash.com">hello@filmschoolinaflash.com</a></p></footer>
+<dialog id="wall"><h2>You've got the eye for this</h2><p>Enter your email to play every look and save your whole storyboard. It's free.</p><form novalidate><label for="em">Email</label><input id="em" type="email" autocomplete="email" required><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><p id="wsay" role="status"></p><button class="go">Keep lighting</button></form><small>By signing up, you agree to get emails from Film School in a Flash. You can <a href="/leave">stop them</a> any time. Ages 13 and up. <a href="/privacy">Privacy</a></small></dialog>
+<script src="/gate.js"></script><script src="/count.js"></script><script src="/tool/set.js?v=1"></script>
+<script id="fs" type="x">
+precision highp float;uniform vec2 R;uniform vec3 P[4];uniform vec4 C[4];uniform float S[4];uniform vec3 K;
+float el(vec3 p,vec3 r){float a=length(p/r),b=length(p/(r*r));return a*(a-1.)/b;}
+float cap(vec3 p,vec3 a,vec3 b,float r,float q){vec3 v=p-a,w=b-a;float h=clamp(dot(v,w)/dot(w,w),0.,1.);return length(v-w*h)-mix(r,q,h);}
+float mn(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float mx(float a,float b,float k){return -mn(-a,-b,k);}
+vec2 map(vec3 p){vec3 q=vec3(abs(p.x),p.yz);
+ float d=el(p-vec3(0,.32,-.1),vec3(.7,.8,.8));
+ d=mn(d,el(p-vec3(0,-.28,.12),vec3(.58,.68,.6)),.24);
+ d=mn(d,length(p-vec3(0,-.83,.42))-.17,.2);
+ d=mn(d,length(q-vec3(.36,-.08,.44))-.23,.2);
+ d=mn(d,cap(q,vec3(.06,.35,.63),vec3(.38,.33,.5),.085,.06),.11);
+ d=mx(d,-(el(q-vec3(.245,.17,.83),vec3(.17,.115,.2))),.12);
+ d=mn(d,cap(p,vec3(0,.24,.68),vec3(0,-.1,.93),.05,.092),.07);
+ d=mn(d,length(q-vec3(.09,-.13,.81))-.068,.05);
+ float m=cap(q,vec3(0,-.4,.74),vec3(.17,-.43,.63),.05,.02);m=mn(m,cap(q,vec3(0,-.49,.73),vec3(.14,-.46,.64),.058,.025),.02);
+ d=mn(d,m,.05);d=mx(d,-cap(q,vec3(0,-.443,.8),vec3(.17,-.442,.68),.012,.008),.02);
+ float ld=length(q-vec3(.245,.165,.56))-.158;ld=mx(ld,-el(q-vec3(.25,.155,.74),vec3(.135,.062,.2)),.015);d=mn(d,ld,.035);
+ d=mn(d,el(q-vec3(.7,.08,-.1),vec3(.07,.2,.13)),.05);
+ d=mn(d,cap(p,vec3(0,-.6,-.12),vec3(0,-1.6,-.2),.34,.38),.14);
+ vec2 r=vec2(d,1.);
+ float s=el(p-vec3(0,-2.15,-.25),vec3(1.55,.75,.62));if(s<r.x)r=vec2(s,2.);
+ float e=length(q-vec3(.245,.165,.56))-.135;if(e<r.x)r=vec2(e,3.);
+ vec3 hp=p-vec3(0,.72,-.22);float h=el(hp,vec3(.98,.86,.92))+.012*sin(41.*p.x)*sin(38.*p.y+1.)*sin(40.*p.z);h=mx(h,-(el(p-vec3(0,-.12,.75),vec3(.66,.86,.75))),.08);if(h<r.x)r=vec2(h,4.);
+ float b=min(cap(q,vec3(.12,.355,.735),vec3(.26,.395,.69),.03,.03),cap(q,vec3(.26,.395,.69),vec3(.42,.345,.54),.03,.012));if(b<r.x)r=vec2(b,4.);
+ return r;}
+vec3 nrm(vec3 p){vec2 e=vec2(.004,-.004);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
+float shd(vec3 o,vec3 l,float D,float k){float r=1.,t=.035;for(int i=0;i<36;i++){float h=map(o+l*t).x;r=min(r,.5+.5*k*h/t);if(r<0.)break;t+=clamp(h,.025,.3);if(t>D)break;}r=clamp(r,0.,1.);return r*r*(3.-2.*r);}
+void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 o=vec3(0,.0,5.2),d=normalize(vec3(u*.36+vec2(0,-.02),-1.));
+ float t=3.2;vec2 h;bool hit=false;for(int i=0;i<80;i++){h=map(o+d*t);if(h.x<.0015*t){hit=true;break;}t+=h.x*.85;if(t>8.)break;}
+ vec3 p,n,a;float g=0.,sp=0.;
+ if(hit){p=o+d*t;n=nrm(p);if(h.y<1.5){a=K;float lip=smoothstep(.09,.04,length((p-vec3(0,-.445,.72))*vec3(.45,1.,.6)));a=mix(a,a*vec3(.95,.62,.6),lip*.8);sp=.16;g=26.;}
+  else if(h.y<2.5){a=vec3(.05,.27,.22);sp=.02;g=8.;}
+  else if(h.y<3.5){vec2 c=vec2(abs(p.x)-.235,p.y-.165);float r=length(c);a=mix(vec3(.02),mix(vec3(.2,.09,.04),vec3(.82,.8,.76),smoothstep(.062,.07,r)),smoothstep(.024,.03,r));sp=.9;g=120.;}
+  else{a=vec3(.026,.018,.015);sp=.035;g=8.;}}
+ else{float z=-3.;t=(z-o.z)/d.z;p=o+d*t;n=vec3(0,0,1);a=vec3(.16,.2,.21);}
+ float ao=hit?clamp(.35+map(p+n*.12).x/.12*.65,0.,1.):1.;vec3 c=a*vec3(.010,.013,.015)*ao;
+ for(int i=0;i<4;i++){if(C[i].a<.001)continue;vec3 v=P[i]-p;float D=length(v);vec3 l=v/D;float w=S[i]*.28,nl=max((dot(n,l)+w)/(1.+w),0.);if(nl<=0.&&sp<.01)continue;
+  float s=shd(p+n*.012,l,D,mix(38.,2.6,sqrt(S[i])));float e=C[i].a*15./(D*D);
+  vec3 H=normalize(l-d);float f=pow(1.-max(dot(-d,n),0.),4.);float q=pow(max(dot(n,H),0.),mix(g,g*.35,S[i]))*sp*(1.+3.*f)*step(0.,dot(n,l));
+  vec3 sss=h.y<1.5&&hit?vec3(1.,.93,.9):vec3(1.);c+=C[i].rgb*e*s*(a*nl*sss+q*.5);}
+ c*=ao*.35+.65;c=c*(1.+c*.12)/(1.+c);c=pow(c*1.25,vec3(1./2.2));gl_FragColor=vec4(c,1);}
+</script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('gl'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});
+if(!gl)$('tag').textContent='This device can\'t show 3D. Try another phone or computer.';
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault()});cv.addEventListener('webglcontextrestored',()=>location.reload());
+const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
+gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,$('fs').textContent));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),uR=U('R'),uP=U('P'),uC=U('C'),uS=U('S'),uK=U('K');
+const SK=[['Deep',[.075,.034,.02],'#4a2c20'],['Dark',[.17,.08,.045],'#74482f'],['Medium',[.33,.17,.095],'#a06d48'],['Tan',[.5,.3,.185],'#c79470'],['Light',[.68,.47,.35],'#e8bfa0']];let skin=1;
+const col=t=>t<0?[1,1-.42*-t,1-.78*-t]:[1-.42*t,1-.16*t,1];
+// a light: angle around the face (0 = at the camera, + = camera right), distance, height, brightness, softness, warmth
+const L=(a,r,y,i=1,s=.35,t=0)=>({x:Math.sin(a*Math.PI/180)*r,z:Math.cos(a*Math.PI/180)*r,y,i,s,t,on:1});
+const LOOK={Butterfly:{l:[L(0,2.9,2.6)],w:'Straight in front, up high.',h:'Look for the small shadow right under the nose.',u:'what-is-butterfly-lighting'},Loop:{l:[L(-32,3,1.7)],w:'A little to the side, a little above the eyes.',h:'The nose shadow points down toward the corner of the mouth.',u:'what-is-loop-lighting'},Rembrandt:{l:[L(-52,3,2.3,1.15)],w:'High and off to one side.',h:'Find the small triangle of light on the dark cheek.',u:'what-is-rembrandt-lighting'},Split:{l:[L(-90,2.8,.2,1.3)],w:'All the way to the side, at eye level.',h:'Half the face goes dark.',u:'what-is-split-lighting'},Monster:{l:[L(0,2.6,-1.2,.9,.2)],w:'Down low, pointing up.',h:'The shadows go the wrong way: up.',u:'what-is-underlighting-in-film'},'Three point':{l:[L(-42,3,1.7,1.1),L(48,3.4,.6,.3,.9),L(155,3,2.4,1.5,.2)],w:'A key, a weaker fill, and a backlight.',h:'One main light, one soft helper, one behind.',u:'how-to-set-up-three-point-lighting'}};
+const NAME=['Key','Fill','Backlight','Extra'],HUE=['#f6b93b','#8fd3ff','#ff8fc4','#b6f09c'];
+let lamps=[L(-20,3,.9)],sel=0,mode='free',gi=0,best=0,won=false,member=false,moves=0,preset='';
+const clone=a=>a.map(o=>({...o}));
+const paint=(ls,w,h)=>{if(!gl)return;cv.width=w;cv.height=h;gl.viewport(0,0,w,h);const p=[],c=[],s=[];for(let i=0;i<4;i++){const l=ls[i],k=l&&l.on?l:{x:0,y:0,z:1,i:0,s:0,t:0},q=col(k.t);p.push(k.x,k.y,k.z);c.push(...q,k.i);s.push(k.s)}gl.uniform2f(uR,w,h);gl.uniform3fv(uP,p);gl.uniform4fv(uC,c);gl.uniform1fv(uS,s);gl.uniform3fv(uK,SK[skin][1]);gl.drawArrays(gl.TRIANGLES,0,3)};
+// what kind of light is it? Read the brightest light in front.
+const deg=l=>{const a=Math.atan2(l.x,l.z)*180/Math.PI,e=Math.atan2(l.y-.1,Math.hypot(l.x,l.z))*180/Math.PI;return[a,e]};
+const read=()=>{const on=lamps.filter(l=>l.on&&l.i>.03);if(!on.length)return['Lights off','Turn one on.'];const f=on.filter(l=>Math.abs(deg(l)[0])<112).sort((a,b)=>b.i/(b.x*b.x+b.z*b.z)-a.i/(a.x*a.x+a.z*a.z)),back=on.some(l=>Math.abs(deg(l)[0])>=112);if(!f.length)return['Silhouette edge','Only the rim is lit. Nice for a mystery.'];
+ const[a,e]=deg(f[0]),A=Math.abs(a);let r=e<-8?['Monster light','Lit from below. Spooky on purpose?']:A<=13&&e>28?['Butterfly light','See the little shadow under the nose?']:A<=13?['Flat light','No shadows, so no shape. Move it to one side.']:A>=74?['Split light','Half bright, half gone.']:A>=40&&e>=26?['Rembrandt light','Look for the triangle on the dark cheek.']:A>=18&&A<48&&e>=12?['Loop light','Good on almost everybody.']:e<12?['Low side light','Try raising it above the eyes.']:['Side light','Strong shape. A fill would soften it.'];
+ if(back&&f.length>1)r=['Three point lighting','Key, fill and backlight working together.'];return r};
+const score=()=>{const g=LOOK[order[gi]].l,m=lamps.filter(l=>l.on&&l.i>.03);if(!m.length)return 0;let sum=0,used=new Set();const one=(a,b,flip)=>{const[x,e]=deg(a),[X,E]=deg(b);let da=Math.abs((flip?-x:x)-X);da=Math.min(da,360-da);return Math.exp(-((da/34)**2)-((Math.abs(e-E)/24)**2)-((Math.log((a.i+.05)/(b.i+.05))/1.6)**2))};
+ const run=flip=>{used.clear();sum=0;g.forEach(t=>{let bi=-1,bs=0;m.forEach((l,i)=>{const v=used.has(i)?0:one(l,t,flip);if(v>bs){bs=v;bi=i}});if(bi>=0)used.add(bi);sum+=bs});return sum/g.length};return Math.round(100*Math.max(0,run(false)-.12*Math.max(0,m.length-g.length)))};
+const order=['Butterfly','Split','Loop','Monster','Rembrandt','Three point'];
+// floor plan
+const pl=$('plan'),px=pl.getContext('2d');let W,H,Z;
+const xy=l=>[W/2+l.x*Z,H*.44+l.z*Z];
+const plan=()=>{const r=pl.getBoundingClientRect(),q=devicePixelRatio||1;W=r.width;H=r.height;pl.width=W*q;pl.height=H*q;Z=H/8.6;px.setTransform(q,0,0,q,0,0);px.clearRect(0,0,W,H);const cx=W/2,cy=H*.44;
+ px.strokeStyle='#14586a';px.lineWidth=1.5;for(const k of[1.5,3]){px.beginPath();px.arc(cx,cy,k*Z,0,7);px.stroke()}
+ lamps.forEach((l,i)=>{if(!l.on)return;const[x,y]=xy(l),a=Math.atan2(cy-y,cx-x),w=.16+.3*l.s,c=col(l.t).map(v=>v*255|0);const g=px.createRadialGradient(x,y,4,x,y,Math.hypot(cx-x,cy-y)+20);g.addColorStop(0,`rgba(${c},${.55*Math.min(1,l.i)})`);g.addColorStop(1,`rgba(${c},0)`);px.fillStyle=g;px.beginPath();px.moveTo(x,y);px.arc(x,y,Math.hypot(cx-x,cy-y)+20,a-w,a+w);px.fill()});
+ px.fillStyle='#ffe9c7';px.beginPath();px.ellipse(cx,cy,Z*.8,Z*.45,0,0,7);px.fill();px.fillStyle='#7a4a30';px.beginPath();px.arc(cx,cy,Z*.42,0,7);px.fill();px.beginPath();px.moveTo(cx-6,cy+Z*.38);px.lineTo(cx+6,cy+Z*.38);px.lineTo(cx,cy+Z*.62);px.fill();
+ const ky=H-20;px.fillStyle='#a9c6c9';px.fillRect(cx-15,ky-7,30,18);px.beginPath();px.moveTo(cx-7,ky-7);px.lineTo(cx-11,ky-15);px.lineTo(cx+11,ky-15);px.lineTo(cx+7,ky-7);px.fill();px.font='600 13px "Libre Franklin",sans-serif';px.textAlign='left';px.fillText('Camera',cx+22,ky+7);
+ lamps.forEach((l,i)=>{const[x,y]=xy(l);px.globalAlpha=l.on?1:.4;px.fillStyle=HUE[i];px.beginPath();px.arc(x,y,i==sel?17:13,0,7);px.fill();if(i==sel){px.strokeStyle='#fff';px.lineWidth=3;px.stroke()}px.fillStyle='#06181d';px.textAlign='center';px.font='600 14px "Libre Franklin",sans-serif';px.fillText(NAME[i][0],x,y+5);px.globalAlpha=1})};
+// tips follow whatever the person just changed
+let last='pos';const T={'Butterfly light':"Don't put it directly on them. Keep it slightly in front, up high, and angle it down.",'Loop light':'Keep the nose shadow short. If it touches the lips, lower the light a little.','Rembrandt light':'Watch the far eye. If it goes dark, bring the light a little closer to the camera.','Split light':'Slide it slightly in front of them and the far eye starts to catch some light.','Monster light':'A little goes a long way. Dim it so it feels creepy, not like a flashlight.','Flat light':'Move the light off to one side, about halfway between the camera and their shoulder.','Three point lighting':"Keep the fill weaker than the key. If they match, the face goes flat again.",'Low side light':'Raise it above their eyes. Light from above looks natural to us.','Side light':'Add a weak fill on the other side, or bounce this light off a white board.','Silhouette edge':'Keep this light out of the lens, or block it with a flag. Otherwise the picture gets hazy.','Lights off':'Start with one light. Get that right before you add another.'};
+const tip=n=>{const l=lamps[sel],d=Math.hypot(l.x,l.z),[a]=deg(l),bk=Math.abs(a)>=112;if(!l.on)return T[n];
+ if(last=='skin')return skin<2?'Deep skin loves a big soft light. Let it shine a little, and set exposure for the skin, not the shirt.':'Set exposure for the skin first. Then fix the background.';
+ if(last=='i')return l.i>1.5?'Too hot? Move it back or dim it before you change the camera.':l.i<.3?'Nice and low. Check that you can still see the eyes.':sel==1?'A good place to start is about half as bright as the key.':'Moving a light twice as far away makes it about four times dimmer.';
+ if(last=='s')return l.s<.25?'Hard light shows every line and pore. Great for tough characters.':l.s>.65?'Big and close makes it soft. Move the same light far away and it turns hard again.':'Want it softer? Put a big white sheet between the light and the face.';
+ if(last=='t')return l.t<-.3?'Warm feels like a lamp or a sunset. Give the audience a reason for it, like a lamp in the shot.':l.t>.3?'Cool feels like night or a window. Try a warm light on the other side.':'Set your white balance to the key light first. Then color the others.';
+ if(last=='y'&&!bk&&l.y>2.9)return"That's very high. If the eyes go dark, lower it or bring it slightly in front of them.";
+ if(bk&&lamps.length>1)return'Keep the backlight out of the lens. Raise it until it just rims the hair and shoulders.';
+ if(sel==1&&lamps.length>1&&Math.sign(l.x)==Math.sign(lamps[0].x))return'Your fill is on the same side as your key. Move it across to lift the shadows.';
+ if(d<1.9)return'This close, the light is softer but fades fast. The background will go darker.';return T[n]||''};
+let q=0;const draw=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;const v=$('view').getBoundingClientRect(),k=Math.min(1.5,devicePixelRatio||1),w=Math.min(620,v.width*k)|0;paint(lamps,w,w*v.height/v.width|0);plan();const[a,b]=read();$('tag').replaceChildren(a,Object.assign(document.createElement('small'),{textContent:b}));$('tip').lastChild.textContent=tip(a);if(mode=='game')judge()})};
+const judge=()=>{const s=score();$('bar').firstChild.style.width=s+'%';if(s>=80&&!won){won=true;$('gmsg').textContent=`${s}%. That's it! You lit ${order[gi]=='Three point'?'three point':order[gi]} light.`;$('next').hidden=false;$('hint').hidden=true;setTimeout(()=>$('play').scrollIntoView({behavior:'smooth',block:'start'}),500)}else if(!won&&Date.now()>hold)$('gmsg').textContent=s+'% there. '+(s<30?'Drag the light around the face.':s<60?'Getting warmer.':'So close. Check the height.')};
+const ui=()=>{$('lights').innerHTML=lamps.map((l,i)=>`<button data-i="${i}" aria-pressed="${i==sel}">${NAME[i]}${l.on?'':' (off)'}</button>`).join('')+(lamps.length<4?'<button data-add>+ Add a light</button>':'')+(lamps.length>1?'<button data-del>Remove</button>':'');const l=lamps[sel];for(const k of['y','i','s','t'])$(k).value=l[k];for(const b of $('presets').children)b.setAttribute('aria-pressed',b.dataset.p==preset);draw()};
+const wall=ok=>{const W=$('wall'),f=W.querySelector('form'),say=$('wsay');if(member||(window.member&&(window.member.read()||{}).email)){member=true;return ok()}say.textContent='';W.showModal();
+ f.onsubmit=async e=>{e.preventDefault();const em=$('em').value.trim(),b=f.querySelector('button');if(!em||!$('em').checkValidity()){say.textContent='Check your email address and try again.';$('em').focus();return}b.disabled=true;b.textContent='One second...';const r=await window.member.join({email:em,name:'',website:f.website.value});b.disabled=false;b.textContent='Keep lighting';
+  if(r=='email'){say.textContent='Check your email address and try again.';return}member=true;W.close();ok()}}; // if the sign-up is down, they still get in
+const start=n=>{gi=n%order.length;won=false;sel=0;last='pos';lamps=[L(20,3,.6)];const g=LOOK[order[gi]];$('gname').textContent=`Look ${gi+1} of ${order.length}`;$('next').hidden=true;$('hint').hidden=false;paint(g.l,240,300);$('target').getContext('2d').drawImage(cv,0,0,240,300);ui()};
+const setMode=m=>{mode=m;const ph=m=='photo';$('setr').hidden=!ph;document.querySelector('main').hidden=ph;$('shot').setAttribute('aria-pressed',ph);document.body.classList.toggle('game',m=='game');if(ph){openSet();$('free').setAttribute('aria-pressed',false);$('game').setAttribute('aria-pressed',false);return}$('free').setAttribute('aria-pressed',m=='free');$('game').setAttribute('aria-pressed',m=='game');$('play').hidden=$('goal').hidden=m=='free';$('presets').hidden=m=='game';if(m=='game')start(0);else ui()};
+$('presets').innerHTML=Object.keys(LOOK).map(k=>`<button data-p="${k}" aria-pressed="false">${k}</button>`).join('');
+$('presets').onclick=e=>{const p=e.target.dataset.p;if(!p)return;const go=()=>{preset=p;last='pos';lamps=clone(LOOK[p].l);sel=0;ui()};p=='Three point'?wall(go):go()};
+$('skins').innerHTML=SK.map((s,i)=>`<button style="--c:${s[2]}" aria-label="${s[0]} skin" aria-pressed="${i==skin}" data-k="${i}"></button>`).join('');
+$('skins').onclick=e=>{const k=e.target.dataset.k;if(k==null)return;skin=+k;last='skin';for(const b of $('skins').children)b.setAttribute('aria-pressed',b.dataset.k==k);if(mode=='game'){paint(LOOK[order[gi]].l,240,300);$('target').getContext('2d').drawImage(cv,0,0,240,300)}draw()};
+$('lights').onclick=e=>{const b=e.target;if(b.dataset.i!=null){if(+b.dataset.i==sel&&lamps.length>1)lamps[sel].on^=1;sel=+b.dataset.i;ui()}else if('add'in b.dataset)wall(()=>{lamps.push([0,L(48,3.4,.6,.35,.9),L(155,3,2.4,1.4,.2),L(-150,2.6,.4,.8,.6)][lamps.length]);sel=lamps.length-1;preset='';ui()});else if('del'in b.dataset){lamps.splice(sel,1);sel=0;ui()}};
+for(const k of['y','i','s','t'])$(k).oninput=e=>{lamps[sel][k]=+e.target.value;last=k;preset='';draw()};
+let drag=-1;const at=e=>{const r=pl.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+pl.onpointerdown=e=>{const[x,y]=at(e);let bd=1e9;lamps.forEach((l,i)=>{const[a,b]=xy(l),d=Math.hypot(a-x,b-y);if(d<bd){bd=d;drag=i}});if(bd>60)drag=sel;sel=drag;pl.setPointerCapture(e.pointerId);move(e);ui()};
+const move=e=>{if(drag<0)return;const[x,y]=at(e);let a=(x-W/2)/Z,b=(y-H*.44)/Z,r=Math.hypot(a,b)||.01,k=Math.min(4.2,Math.max(1.5,r))/r;const l=lamps[drag];l.x=Math.max(-W/2/Z+.3,Math.min(W/2/Z-.3,a*k));last='pos';l.z=Math.max(-3.4,Math.min(4.3,b*k));preset='';draw()};
+pl.onpointermove=move;pl.onpointerup=pl.onpointercancel=()=>{drag=-1;ui()};
+$('free').onclick=()=>setMode('free');$('game').onclick=()=>setMode('game');let hold=0;$('hint').onclick=()=>{hold=Date.now()+6000;const g=LOOK[order[gi]];$('gmsg').textContent=g.h+' '+g.w};
+$('next').onclick=()=>gi==0?wall(()=>start(1)):start(gi+1);
+$('shot').onclick=()=>setMode('photo');
+let stage=null;const openSet=()=>{if(stage)return stage.then(x=>x.draw());stage=SetStage($('setr'),wall).catch(e=>{console.error(e);stage=null;$('stip').textContent="The set couldn't load. Check your connection and tap Design my set again."})};
+new ResizeObserver(draw).observe($('view'));ui();if(location.hash=='#set')addEventListener('load',()=>setMode('photo'));
+}</script></body></html>
