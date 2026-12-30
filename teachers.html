@@ -143,7 +143,7 @@ form.maker{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;background
   <script src="/count.js?v=1228A" defer></script>
 <script src="/set.js?v=1229a" defer></script>
   <script>
-    // The class code is made right here in the browser. Only what a teacher writes in the "what do you think" box is sent to us.
+    // The class code is saved so it opens the paid tools for free. It is never saved next to what the teacher wrote.
     (() => {
       const f = document.querySelector('.maker'), $ = i => document.getElementById(i), i = $('cn'), o = f.querySelector('output'), share = () => f.elements.share.value;
       const show = () => { $('nmrow').hidden = share() !== 'name'; $('strow').hidden = share() === 'anonymous'; };
@@ -157,6 +157,7 @@ form.maker{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;background
         if (words.length < 2) { o.textContent = 'Tell us what you think in a few words. It can be anonymous.'; $('tw').focus(); return; }
         if (words && share() === 'name' && !$('nm').value.trim()) { o.textContent = 'Add your name, or keep it anonymous.'; $('nm').focus(); return; }
         if (words && share() !== 'anonymous' && !$('us').value) { o.textContent = 'Pick your state, or keep it anonymous.'; $('us').focus(); return; }
+        try { const r = await fetch('/api/suite', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ act: 'class', slug: k }) }); if (!r.ok) throw 0; } catch (err) { o.textContent = "We couldn't save your class code. Try again in a minute."; return; }
         const u = 'https://filmschoolinaflash.com/light?class=' + k + '#set', a = document.createElement('a'), b = document.createElement('b'), p = document.createElement('p'), t = document.createElement('p');
         a.href = u; a.textContent = u; b.textContent = k.toUpperCase();
         p.append('Your class code is ', b, '. It works now, and it\'s free.');

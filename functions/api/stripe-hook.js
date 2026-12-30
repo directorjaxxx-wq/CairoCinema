@@ -1,6 +1,7 @@
 // Stripe calls this when someone has paid. It sends the shirts to Printify, once per order.
 // If anything goes wrong it answers with an error, and Stripe tries again by itself.
 import { GOODS, SIZES, cartFrom, codes, isGood, productFor, ready, reply, sendOrder, stripe } from './shop-data.js';
+import { change, start } from './suite.js';
 const TABLE = 'CREATE TABLE IF NOT EXISTS shop_orders (session TEXT PRIMARY KEY, state TEXT, printify TEXT, note TEXT, updated TEXT)';
 const EVENTS = new Set(['checkout.session.completed', 'checkout.session.async_payment_succeeded']);
 
@@ -22,6 +23,10 @@ export async function onRequestPost({ request, env }) {
   const body = await request.text();
   if (!await signed(code.hook, request.headers.get('stripe-signature'), body)) return reply({ error: 'signature' }, 400);
   const event = JSON.parse(body), id = event.data?.object?.id;
+  try { // the Lighting Suite, $5 a month
+    if (/^customer\.subscription\.(created|updated|deleted)$/.test(event.type)) return reply({ suite: await change(env, event) });
+    if (EVENTS.has(event.type) && event.data.object.metadata?.app === 'suite') return reply({ suite: !!await start(env, event.data.object) });
+  } catch (e) { console.error('suite hook', e.message); return reply({ error: 'retry' }, 500); }
   if (!EVENTS.has(event.type) || event.data.object.metadata?.shop !== 'crew') return reply({ skipped: true });
 
   await env.DB.prepare(TABLE).run();
