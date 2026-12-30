@@ -42,14 +42,14 @@ dialog{border:3px solid var(--gold);border-radius:8px;background:var(--velvet);c
 <div class="col">
 <div id="play" hidden><h2 id="gname"></h2><p id="gmsg"></p><div id="bar"><i></i></div><div class="row" style="margin-top:10px"><button class="go" id="next" hidden>Next look</button><button id="hint">Give me a hint</button></div></div>
 <div class="row" id="presets" role="group" aria-label="Classic setups"></div>
-<canvas id="plan" aria-label="Floor plan. Drag the lights."></canvas>
+<canvas id="plan" tabindex="0" role="application" aria-label="Floor plan. Drag the lights, or use the arrow keys to move the light you picked."></canvas>
 <div class="row" id="lights" role="group" aria-label="Lights"></div>
 <div id="ctl"><label>Height<input id="y" type="range" min="-1.2" max="3.6" step=".05"></label><label>Brightness<input id="i" type="range" min="0" max="2" step=".02"></label><label>Hard to soft<input id="s" type="range" min="0" max="1" step=".02"></label><label>Warm to cool<input id="t" type="range" min="-1" max="1" step=".02"></label></div>
 </div></main>
 <section id="setr" hidden>
 <div class="scol"><div id="mon"><button id="frame" aria-label="Make the picture bigger"><canvas id="stage" width="960" height="540"></canvas><i>Tap to enlarge</i></button><p id="stip"><b>Tip</b><span></span></p></div>
 <div class="keepit"><label for="what">What happens in this shot?</label><textarea id="what" rows="2" maxlength="300" placeholder="She hears a knock and looks at the door."></textarea><button class="go" id="keep">Add to my storyboard</button><p id="said" role="status"></p></div></div>
-<div class="scol"><div class="row" id="sets" role="group" aria-label="Rooms"></div><canvas id="floor" aria-label="Floor plan. Drag anything to move it."></canvas>
+<div class="scol"><div class="row" id="sets" role="group" aria-label="Rooms"></div><canvas id="floor" role="img" aria-label="Floor plan of your set. Drag anything to move it, or pick it from the list below and use the sliders."></canvas>
 <div class="row" id="who" role="group" aria-label="Things in your set"></div><div id="panel"></div>
 <label>Room light<input id="am" type="range" min="0" max="1" step=".02"></label>
 <h3>Add to your set</h3><div class="row wrap" id="add" role="group" aria-label="Add to your set"></div><div class="row"><button id="addl">+ Light</button><button id="undo">Undo</button></div></div>
@@ -57,7 +57,7 @@ dialog{border:3px solid var(--gold);border-radius:8px;background:var(--velvet);c
 </section>
 <footer class="foot"><h2>Why it's free</h2><p>Film should be open to every young person, whether they're in film class or can't get to one yet. We also give our time to <a href="/lights-camera-literature">Lights Camera Literature</a>, a Maryland nonprofit.</p><p>If it helps, a dollar keeps it going. Tips go to Navi O's LLC and aren't charitable donations.</p><a class="tipus" data-pay="cashapp" target="_blank" rel="noopener" href="https://cash.app/$NaviosHL/1">Tip $1 on Cash App</a><p><a href="/teachers">For teachers</a>, <a href="/pocket-guide">Pocket guide</a>, <a href="/privacy">Privacy</a>, <a href="mailto:hello@filmschoolinaflash.com">hello@filmschoolinaflash.com</a></p></footer>
 <dialog id="wall"><h2>You've got the eye for this</h2><p>Enter your email to play every look and save your whole storyboard. It's free.</p><form novalidate><label for="em">Email</label><input id="em" type="email" autocomplete="email" required><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><p id="wsay" role="status"></p><button class="go">Keep lighting</button></form><small>By signing up, you agree to get emails from Film School in a Flash. You can <a href="/leave">stop them</a> any time. Ages 13 and up. <a href="/privacy">Privacy</a></small></dialog>
-<script src="/gate.js"></script><script src="/count.js"></script><script src="/tool/set.js?v=2"></script>
+<script src="/gate.js"></script><script src="/count.js"></script><script src="/tool/set.js?v=3"></script>
 <script id="fs" type="x">
 precision highp float;uniform vec2 R;uniform vec3 P[4];uniform vec4 C[4];uniform float S[4];uniform vec3 K;
 float el(vec3 p,vec3 r){float a=length(p/r),b=length(p/(r*r));return a*(a-1.)/b;}
@@ -166,6 +166,7 @@ let drag=-1;const at=e=>{const r=pl.getBoundingClientRect();return[e.clientX-r.l
 pl.onpointerdown=e=>{const[x,y]=at(e);let bd=1e9;lamps.forEach((l,i)=>{const[a,b]=xy(l),d=Math.hypot(a-x,b-y);if(d<bd){bd=d;drag=i}});if(bd>60)drag=sel;sel=drag;pl.setPointerCapture(e.pointerId);move(e);ui()};
 const move=e=>{if(drag<0)return;const[x,y]=at(e);let a=(x-W/2)/Z,b=(y-H*.44)/Z,r=Math.hypot(a,b)||.01,k=Math.min(4.2,Math.max(1.5,r))/r;const l=lamps[drag];l.x=Math.max(-W/2/Z+.3,Math.min(W/2/Z-.3,a*k));last='pos';l.z=Math.max(-3.4,Math.min(4.3,b*k));preset='';draw()};
 pl.onpointermove=move;pl.onpointerup=pl.onpointercancel=()=>{drag=-1;ui()};
+pl.onkeydown=e=>{const d={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,-.15],ArrowDown:[0,.15]}[e.key];if(!d)return;e.preventDefault();const l=lamps[sel],x=Math.max(-W/2/Z+.3,Math.min(W/2/Z-.3,l.x+d[0])),z=Math.max(-3.4,Math.min(4.3,l.z+d[1]));if(Math.hypot(x,z)<1.4)return;l.x=x;l.z=z;last='pos';preset='';draw()};
 $('free').onclick=()=>setMode('free');$('game').onclick=()=>setMode('game');let hold=0;$('hint').onclick=()=>{hold=Date.now()+6000;const g=LOOK[order[gi]];$('gmsg').textContent=g.h+' '+g.w};
 $('next').onclick=()=>gi==0?wall(()=>start(1)):start(gi+1);
 $('shot').onclick=()=>setMode('photo');
