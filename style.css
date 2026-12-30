@@ -473,3 +473,14 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 #call .kinds button:focus-visible { outline: 3px solid #fff; }
 @media (min-width: 900px) { #call .kinds { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #call .booker { margin-top: 1.25rem; }
+/* The longer written answer under a lesson */
+.more { padding-block: clamp(2.5rem, 6vw, 4rem); }
+.more .wrap > * { max-width: 44rem; }
+.more h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.more h2 + p { margin-top: 1.2rem; font-size: 1.2rem; line-height: 1.5; }
+.more h3 { margin-top: 2rem; font-size: 1.7rem; }
+.more h3 + p { margin-top: 0.5rem; }
+.more .steps { margin-top: 1.4rem; }
+.more .shots { margin-top: 0.8rem; overflow-x: auto; }
+.more table { width: 100%; font-size: clamp(0.85rem, 2.6vw, 1rem); line-height: 1.4; border-collapse: collapse; text-align: left; }
+.more th, .more td { padding: 0.6rem 0.6rem 0.6rem 0; border-bottom: 1px solid rgb(6 24 29 / .25); vertical-align: top; }
