@@ -11,7 +11,7 @@ h1,h2{font:400 40px/1 var(--d)}button{min-height:44px;padding:6px 14px;border:2p
 [hidden]{display:none!important}
 </style></head><body>
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1180px;margin:auto;padding:4px 16px;border-bottom:1px solid #14586a}.top a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}.top .home{font:400 24px/1 var(--d);text-decoration:none}#klass{color:var(--gold);font-weight:600}.foot{max-width:1180px;margin:auto;padding:24px 16px 48px;border-top:1px solid #14586a;display:grid;gap:10px;color:var(--soft)}.foot h2{color:var(--screen);font-size:32px}.foot a{color:var(--screen)}.foot p{max-width:62ch}.foot .tipus{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--gold);color:var(--ink);border-radius:4px;font-weight:600;text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1180px;margin:auto;padding:4px 16px;border-bottom:1px solid #14586a}.top a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}.top .home{font:400 24px/1 var(--d);text-decoration:none}#klass{color:var(--gold);font-weight:600}.no3d{grid-column:1/-1;background:var(--velvet);border-left:4px solid var(--gold);border-radius:4px;padding:20px}.no3d p{margin-top:8px;max-width:56ch}.foot{max-width:1180px;margin:auto;padding:24px 16px 48px;border-top:1px solid #14586a;display:grid;gap:10px;color:var(--soft)}.foot h2{color:var(--screen);font-size:32px}.foot a{color:var(--screen)}.foot p{max-width:62ch}.foot .tipus{justify-self:start;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--gold);color:var(--ink);border-radius:4px;font-weight:600;text-decoration:none}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;max-width:1180px;margin:auto}.mode{display:flex;gap:8px}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:1180px;margin:auto;padding:0 16px 24px}
 #view{position:relative;background:#000;border-radius:6px;overflow:hidden;aspect-ratio:4/5;max-height:78vh;width:100%}#view canvas{display:block;width:100%;height:100%;object-fit:cover}
@@ -103,7 +103,7 @@ void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 o=vec3(0,.0,5.2),d=normalize(
 </script>
 <script>{
 const $=i=>document.getElementById(i),cv=$('gl'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true,antialias:false});
-if(!gl)$('tag').textContent='This device can\'t show 3D. Try another phone or computer.';
+if(!gl){document.querySelector('main').innerHTML='<div class="no3d"><h2>This browser has 3D turned off</h2><p>Try Chrome, Edge, Firefox or Safari. On a school computer, ask the lab to turn on hardware acceleration in the browser settings. Most phones work too.</p></div>';document.querySelector('.mode').hidden=true;throw new Error('no WebGL')}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault()});cv.addEventListener('webglcontextrestored',()=>location.reload());
 const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o},pr=gl.createProgram();
 gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,$('fs').textContent));gl.linkProgram(pr);gl.useProgram(pr);
