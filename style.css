@@ -489,3 +489,4 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 .more .fromset figcaption { margin-top: 0.9rem; font-size: 0.95rem; }
 .more .fromset a { color: inherit; }
 .more .fromset a:focus-visible { outline-color: var(--screen); }
+.more .get { margin-top: 1rem; }
