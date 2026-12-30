@@ -7,7 +7,7 @@ const MOVED = new Set([OLD, 'www.filmschoolinaflash.com', 'business.filmschoolin
 // Short links to say out loud or put on screen, like filmschoolinaflash.com/effy. Each shows up as "Short link: effy" on /stats.
 const SHORT = {
   effy: '/#effy', nikki: '/#nikki', india: '/#india', chilli: '/#chilli', isaiah: '/#sound', jaxxx: '/director-jaxxx',
-  free: '/', freedom: '/', tip: '/#tip', cause: '/lights-camera-literature', shoot: '/book', crew: '/join', shirts: '/shop', guild: '/board', food: '/reviews',
+  free: '/', freedom: '/', tip: '/#tip', cause: '/lights-camera-literature', shoot: '/book', crew: '/join', shirts: '/shop', guild: '/board', food: '/reviews', college: '/teachers',
 };
 const SOCIAL = {
   youtube: 'https://www.youtube.com/channel/UCix2G6NuE_vRSb7c-N9HTqw', tiktok: 'https://www.tiktok.com/@filmschoolinaflash',
