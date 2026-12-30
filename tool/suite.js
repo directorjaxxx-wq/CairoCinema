@@ -6,7 +6,9 @@ window.suite = (() => {
   let code = get('suite'), on = false, info = {}, klass = '', used = +get('shots') || 0, then = null, wait = Promise.resolve();
   const open = () => on || !!klass, left = () => Math.max(0, FREE - used);
   const say = (t, el = 'psay') => { $(el).textContent = t; };
+  let was = null;
   const draw = () => {
+    if (was !== open()) { was = open(); dispatchEvent(new Event('suite')); } // the watermark comes and goes with the plan
     const l = $('planline'); if (!l) return;
     const t = l.querySelector('span'), go = $('planbtn'), m = $('planman');
     t.textContent = klass ? 'Your class has this free. Make as many shots as you want.' : on ? info.test ? 'Test code is on. Everything is open.' : info.ending ? 'Your plan ends ' + new Date(info.until * 1000).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + '. It works until then.' : 'The Lighting Suite is on. Make as many shots as you want.' : left() ? `Your first three shots are free. ${left()} left.` : 'You used your three free shots. Keep going for $5 a month.';
@@ -33,7 +35,7 @@ window.suite = (() => {
     } else if (code) { on = true; draw(); wait = enter(code, 1).then(r => { if (!r.ok && r.why == 'card') { show(); say(WHY.card); } }).catch(() => {}); } // if our side is down, members stay in
     draw();
   };
-  return { boot, draw, show, get on() { return on; },
+  return { boot, draw, show, get on() { return on; }, get open() { return open(); },
     seat: async slug => { klass = slug; draw(); try { const r = await ask({ act: 'seat', slug }); if (!r.ok) { klass = ''; draw(); return false; } } catch {} return true; },
     gate: async ok => { await wait; open() ? ok() : show(ok); },
     shot: async ok => { await wait; if (open() || left()) return ok(); show(ok); },
