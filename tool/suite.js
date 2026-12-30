@@ -1,4 +1,4 @@
-// Who can keep making shots: the first three are free, a class is free, and the $5 plan is unlimited. Everything else in the app is open to everyone.
+// What's free: Free play, two Match it looks and three storyboard shots. The $5 plan opens the rest: more shots, your own logo and every look. A class gets it all free.
 window.suite = (() => {
   const FREE = 3, PORTAL = 'https://billing.stripe.com/p/login/8x2cN64GaczF9U4cWhd7q00', $ = i => document.getElementById(i);
   const get = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, put = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
@@ -10,6 +10,7 @@ window.suite = (() => {
     const l = $('planline'); if (!l) return;
     const t = l.querySelector('span'), go = $('planbtn'), m = $('planman');
     t.textContent = klass ? 'Your class has this free. Make as many shots as you want.' : on ? info.test ? 'Test code is on. Everything is open.' : info.ending ? 'Your plan ends ' + new Date(info.until * 1000).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + '. It works until then.' : 'The Lighting Suite is on. Make as many shots as you want.' : left() ? `Your first three shots are free. ${left()} left.` : 'You used your three free shots. Keep going for $5 a month.';
+    const top = $('plantop'); top.textContent = on && !info.test ? 'My plan' : open() ? 'Everything is open' : 'Enter code or sign up'; top.disabled = open() && !(on && !info.test);
     go.hidden = open(); m.hidden = !on || info.test; $('planout').hidden = !on;
   };
   const show = ok => { then = ok || null; say(''); $('phead').textContent = left() ? 'The Lighting Suite, $5 a month' : 'Keep designing for $5 a month'; $('suitebox').showModal(); if (window.countIt) window.countIt('press', 'suite-open'); };
@@ -17,7 +18,7 @@ window.suite = (() => {
   const enter = async (c, again) => { const r = await ask({ act: 'in', code: c, again }); if (r.ok) pass(c, r); else { on = false; info = r; if (again) { if (r.why !== 'card') put('suite', ''); } draw(); } return r; };
   const WHY = { code: "That code didn't work. Check it and try again.", old: 'That test code has ended.', card: 'Your last payment didn\'t go through. Tap "Lost your code, or want to cancel?" below to update your card.', ended: 'That plan has ended. Subscribe again to keep going.' };
   const boot = () => {
-    $('planbtn').onclick = () => show(); $('planx').onclick = () => $('suitebox').close(); $('planman').href = $('planlost').href = PORTAL;
+    $('planbtn').onclick = () => show(); $('plantop').onclick = () => on ? window.open(PORTAL, '_blank', 'noopener') : show(); $('planx').onclick = () => $('suitebox').close(); $('planman').href = $('planlost').href = PORTAL;
     $('planout').onclick = () => { on = false; info = {}; code = ''; put('suite', ''); draw(); };
     $('subgo').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Opening the pay page...'; try { const r = await ask({ act: 'buy' }); if (window.countIt) window.countIt('press', 'suite-buy'); location.href = r.url; } catch { say("The pay page didn't open. Try again in a minute."); b.disabled = false; b.textContent = 'Subscribe for $5 a month'; } };
     $('signin').onsubmit = async e => { e.preventDefault(); const c = $('pcode').value.trim(); if (!c) return $('pcode').focus(); say('One second...'); try { const r = await enter(c); if (!r.ok) return say(WHY[r.why] || WHY.code); $('suitebox').close(); const f = then; then = null; f && f(); } catch { say("We couldn't check that. Try again in a minute."); } };
@@ -34,6 +35,7 @@ window.suite = (() => {
   };
   return { boot, draw, show, get on() { return on; },
     seat: async slug => { klass = slug; draw(); try { const r = await ask({ act: 'seat', slug }); if (!r.ok) { klass = ''; draw(); return false; } } catch {} return true; },
+    gate: async ok => { await wait; open() ? ok() : show(ok); },
     shot: async ok => { await wait; if (open() || left()) return ok(); show(ok); },
     made: () => { if (!open()) { used++; put('shots', String(used)); draw(); } }, had: n => { if (n > used) { used = Math.min(FREE, n); put('shots', String(used)); draw(); } } };
 })();
