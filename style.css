@@ -510,18 +510,21 @@ main #chilli{padding-top:1.25rem}#chilli .stage,#lessons .stage{height:9.5rem;ma
 .band .club{background:var(--velvet);color:var(--text);margin:2.25rem auto .5rem;border:3px solid #f6b93b}
 .band .club h2{font-size:clamp(2rem,5vw,2.8rem)}.band .club .button{background:var(--amber);color:var(--ink)}
 .after{padding-top:2rem}
-.shorts .pic{display:block;position:relative}.shorts .pic img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:3px;background:#000}
-.shorts .pic::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M25 19l22 13-22 13z' fill='%2306181d'/%3E%3C/svg%3E") center/64px;box-shadow:0 3px 14px rgb(0 0 0/.55)}
+.shorts .pic{display:block;position:relative}.shorts .pic img{display:block;width:100%;height:auto;aspect-ratio:540/560;object-fit:cover;object-position:50% 0;border-radius:4px 4px 0 0;background:#0a3440}
+.shorts .pic{text-decoration:none}.shorts .pic .go{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:34px;border-radius:0 0 4px 4px;background:var(--amber);color:var(--ink);font-weight:600;font-size:1rem;line-height:1.2}.shorts .pic .go::before{content:"";border-left:12px solid currentColor;border-block:7px solid transparent}.shorts .pic:hover .go{background:#5fe5b2}
 .shorts .pic:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
-/* phones: small pictures, three across, so the page stays short */
-@media (max-width:639px){.house ~ main .shorts,main:has(.pic) .shorts{grid-template-columns:repeat(3,1fr);gap:1.1rem .6rem;margin-top:.75rem}.shorts .pic + h3{margin-top:.4rem;font-size:1.3rem;line-height:1.05}.shorts .pic ~ p{display:none}.shorts .pic::after{width:44px;height:44px;margin:-22px;background-size:44px}
+/* phones: small pictures, two across, with the lesson's name in the picture, so the page stays short */
+@media (max-width:639px){.house ~ main .shorts,main:has(.pic) .shorts{grid-template-columns:repeat(2,1fr);gap:.8rem .75rem;margin-top:.75rem}.shorts .pic ~ h3,.shorts .pic ~ p{display:none}
 main:has(.pic) .band{padding-block:2rem}main:has(.pic) section.who .wrap > .stage{height:7.75rem!important;margin-top:.5rem}main:has(.pic) .who h3.group{margin-top:1rem}main:has(.pic) .more{margin-top:.5rem;padding-block:.35rem 0}main:has(.pic) .more[open]{padding-bottom:1rem}main:has(.pic) .who .lane{display:none}main:has(.pic) .club{margin-block:1.25rem 1rem}main:has(.pic) .more summary .group{font-size:1.7rem}main:has(.pic) .more summary{min-height:44px;align-items:center}}
 .castbar.slim{padding-block:.25rem 0}.castbar.slim .top h2{font:600 1rem/1.4 "Libre Franklin",system-ui,sans-serif}.castbar.slim .top{align-items:center;flex-wrap:nowrap}.castbar.slim .top h2{text-wrap:nowrap}.castbar.slim button{font-size:.82rem;text-wrap:nowrap;padding:0}
 .castbar.slim .pick{display:flex;gap:.35rem;margin-top:0;overflow-x:auto;scrollbar-width:none;padding-bottom:.35rem}.castbar.slim .pick li{flex:1 0 4.7rem}
 .castbar.slim .pick a{display:flex;justify-content:flex-start;flex-direction:column;align-items:center;gap:.25rem;padding:.2rem;border:0;text-align:center;height:auto}.castbar.slim .pick i{width:3.1rem;height:3.1rem;border:2px solid var(--hue)}.castbar.slim .pick b{font:600 .85rem/1.15 "Libre Franklin",system-ui,sans-serif;align-self:auto}.castbar.slim .pick span{display:none}
 .shareus{padding-block:1.5rem}
 #lp{position:fixed;inset:0;z-index:50;background:var(--house);color:var(--text);overflow-y:auto;overscroll-behavior:contain}#lp[hidden]{display:none}
-#lp .lb{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;padding:4px 12px;background:var(--house)}
+#lp .lb{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 12px;background:var(--house)}
 #lp button{min-height:44px;padding:.3rem .9rem;border:2px solid var(--screen);border-radius:4px;background:var(--house);color:var(--screen);font:600 1rem "Libre Franklin",system-ui,sans-serif;cursor:pointer}#lp .nx{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+#lp .lh{flex:1;margin:0;text-align:center;font:400 1.6rem/1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lp iframe{display:block;margin:auto;border:0;width:min(100%,calc((100vh - 52px)*9/16));width:min(100%,calc((100dvh - 52px)*9/16));aspect-ratio:9/16;background:#000}#lp iframe.wide{width:min(100%,calc((100vh - 52px)*16/9));aspect-ratio:16/9}
+#lp video[hidden]{display:none!important}
 #lp video{display:block;margin:auto;width:min(100%,calc((100vh - 52px)*9/16));width:min(100%,calc((100dvh - 52px)*9/16));aspect-ratio:9/16;background:#000}
 #lp .lt{max-width:34rem;margin:auto;padding:1rem 1.25rem 3rem}#lp h2{font-size:2.6rem}#lp p{margin:.4rem 0 1.1rem}#lp .ytl a{margin-right:1.2rem;display:inline-block;padding-block:.5rem}
