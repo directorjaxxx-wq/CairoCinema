@@ -36,6 +36,7 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a || !a.href) return;
     if (a.dataset.pay) return send('tip', a.dataset.pay);
+    if (a.dataset.suite) return send('press', 'try-' + a.dataset.suite.slice(0, 50));
     if (a.closest('.gear')) { const v = a.closest('li').querySelector('video source'); return send('gear', v ? v.getAttribute('src').split('/').pop().replace('.mp4', '') : page); }
     const u = new URL(a.href, location.href);
     if (u.host === location.host && u.pathname.replace('.html', '') === '/book' && page !== '/book') return send('book', page);

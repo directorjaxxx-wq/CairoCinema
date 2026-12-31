@@ -1,5 +1,6 @@
-// The Lighting Suite, $5 a month. The first three shots are free, a college class is free, and everyone after that has a sign-in code.
+// The Lighting Suite, $5 a month or $40 a year. The first three shots are free, a college class is free, and everyone after that has a sign-in code.
 // POST /api/suite  { act: 'buy' }          makes a Stripe pay page and returns its address
+//                  { act: 'buy', plan: 'year' }  the same, for a whole year
 //                  { act: 'paid', id }     after paying: turns the plan on and hands back the sign-in code
 //                  { act: 'in', code }     signs in on this or any other device, and checks the plan is still paid
 //                  { act: 'class', slug }  a teacher made a class code
@@ -7,6 +8,7 @@
 // Stripe also calls /api/stripe-hook when a plan renews, fails or ends, and that keeps the table right.
 import { codes, reply, stripe } from './shop-data.js';
 const PRICE = 'price_1UsREEKxXc6nz0rz341NJ1l5';
+const YEAR = { product: 'prod_VuFj6LrJsi3i41', cents: '4000' }; // the same product in Stripe, paid once a year
 const TABLE = 'CREATE TABLE IF NOT EXISTS suite (sub TEXT PRIMARY KEY, code TEXT UNIQUE, state TEXT, until INTEGER, ending INTEGER, seen INTEGER)';
 const CLASSES = 'CREATE TABLE IF NOT EXISTS classes (slug TEXT PRIMARY KEY, day TEXT)';
 // Codes already sent to colleges before we kept a list
@@ -28,7 +30,7 @@ export async function start(env, s) {
   const sub = typeof s.subscription === 'string' ? s.subscription : s.subscription?.id, code = tidy(s.metadata.code);
   if (!sub || code.length !== 12) return null;
   await env.DB.prepare(TABLE).run();
-  await env.DB.prepare("INSERT INTO suite VALUES (?1, ?2, 'active', ?3, 0, 0) ON CONFLICT(sub) DO UPDATE SET code = ?2").bind(sub, await hash(code), now() + 32 * 86400).run();
+  await env.DB.prepare("INSERT INTO suite VALUES (?1, ?2, 'active', ?3, 0, 0) ON CONFLICT(sub) DO UPDATE SET code = ?2").bind(sub, await hash(code), now() + (s.metadata.plan === 'year' ? 367 : 32) * 86400).run();
   return show(code);
 }
 // Stripe says a plan changed. Calls can come out of order, so an older one never undoes a newer one.
@@ -53,16 +55,17 @@ export async function onRequestPost({ request, env }) {
 
     if (b.act === 'buy') {
       if (!codes(env).stripe) return reply({ error: 'setup' }, 503);
-      const code = fresh();
+      const code = fresh(), year = b.plan === 'year';
+      const item = year ? { 'line_items[0][price_data][currency]': 'usd', 'line_items[0][price_data][product]': YEAR.product, 'line_items[0][price_data][unit_amount]': YEAR.cents, 'line_items[0][price_data][recurring][interval]': 'year', 'line_items[0][price_data][tax_behavior]': 'inclusive' } : { 'line_items[0][price]': PRICE };
       const s = await stripe(env, 'checkout/sessions', new URLSearchParams({
         mode: 'subscription', integration_identifier: 'lighting_suite_hvqkznwd',
-        'line_items[0][price]': PRICE, 'line_items[0][quantity]': '1',
+        ...item, 'line_items[0][quantity]': '1',
         success_url: here.origin + '/light?suite={CHECKOUT_SESSION_ID}#set', cancel_url: here.origin + '/light#set',
-        'metadata[app]': 'suite', 'metadata[code]': code,
+        'metadata[app]': 'suite', 'metadata[code]': code, 'metadata[plan]': year ? 'year' : 'month',
         'subscription_data[metadata][app]': 'suite', 'subscription_data[metadata][code]': code,
         'subscription_data[description]': 'The Lighting Suite. Your sign-in code is ' + show(code),
-        allow_promotion_codes: 'true', payment_method_collection: 'if_required', 'automatic_tax[enabled]': 'true',
-        'custom_text[submit][message]': 'You pay the total shown here today and $5 every month after that until you cancel. Cancel any time at filmschoolinaflash.com/light and you keep it until the month you paid for ends. By subscribing you say you are old enough to sign for it, 18 in most places, and you agree to filmschoolinaflash.com/terms.',
+        ...(year ? {} : { allow_promotion_codes: 'true' }), payment_method_collection: 'if_required', 'automatic_tax[enabled]': 'true',
+        'custom_text[submit][message]': (year ? 'You pay $40 today and $40 every year after that until you cancel. Cancel any time at filmschoolinaflash.com/light and you keep it until the year you paid for ends.' : 'You pay the total shown here today and $5 every month after that until you cancel. Cancel any time at filmschoolinaflash.com/light and you keep it until the month you paid for ends.') + ' By subscribing you say you are old enough to sign for it, 18 in most places, and you agree to filmschoolinaflash.com/terms.',
       }));
       return reply({ url: s.url });
     }
