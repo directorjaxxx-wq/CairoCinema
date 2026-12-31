@@ -1,0 +1,128 @@
+/* The phone version of The Lighting Suite: one screen that plays like a game. */
+#game{display:none}
+body.play{position:fixed;inset:0;overflow:hidden;padding:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.play>.top,body.play>header,body.play>#ask,body.play>#nextbar,body.play>.foot,body.play>main,body.play #setr>.scol,body.play #setr>#final{display:none!important}
+body.play #setr{display:block;position:absolute;inset:0;padding:0;max-width:none;margin:0}
+body.play #game{display:block;position:absolute;inset:0;--bar:calc(74px + env(safe-area-inset-bottom));--head:calc(50px + env(safe-area-inset-top));background:#04191e;font-size:17px}
+#game [hidden]{display:none!important}
+#game button{border:0;border-radius:14px;min-height:48px;padding:6px 10px;touch-action:manipulation}
+#game canvas#stage{position:absolute;left:0;top:var(--head);width:100%;height:calc(100% - var(--head) - var(--bar));aspect-ratio:auto;border-radius:0;touch-action:none}
+#ghead{position:absolute;inset:0 0 auto;height:var(--head);padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;gap:8px;z-index:3}
+#ghead b{font:400 25px/1 var(--d);flex:1;white-space:nowrap}
+#game #ghead button{background:var(--velvet);min-height:42px;padding:4px 12px;border-radius:10px;font-size:16px}
+#game #ghead #gplan{background:var(--gold);color:var(--ink)}
+.ic{width:28px;height:28px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#gnav{position:absolute;inset:auto 0 0;height:var(--bar);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr) 1.32fr;gap:5px;z-index:6;background:#04191e}
+#game #gnav button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;padding:0;background:var(--velvet);font-size:14px}
+#game #gnav button[aria-pressed=true]{background:var(--screen);color:var(--ink)}
+#gnav em{position:absolute;top:4px;right:8px;min-width:22px;height:22px;border-radius:11px;background:var(--gold);color:var(--ink);font:600 14px/22px "Libre Franklin",sans-serif}
+/* on top of the shot */
+#gshot{position:absolute;left:0;top:var(--head);width:var(--sw,100%);height:var(--sh,219px);z-index:2;pointer-events:none;border-bottom:3px solid #04191e}
+#gshot>span{position:absolute;left:8px;top:8px;background:rgb(4 25 30/.82);border-radius:8px;padding:4px 10px;font-weight:600;font-size:15px}
+#game #gsnap{position:absolute;right:10px;bottom:12px;pointer-events:auto;display:flex;align-items:center;gap:8px;background:var(--amber);color:var(--ink);font-size:18px;min-height:52px;padding:6px 16px 6px 12px;box-shadow:0 3px 0 #0b7a51}
+#game #gsnap:active{transform:translateY(3px);box-shadow:none}
+#gflash{position:absolute;inset:0;background:#fff;opacity:0}#gflash.on{animation:gfl .35s}@keyframes gfl{0%{opacity:1}}
+/* on top of the set */
+#gset{position:absolute;left:0;right:0;top:calc(var(--head) + var(--sy,219px));bottom:var(--bar);z-index:2;pointer-events:none}
+#gset button{pointer-events:auto}
+#gwho{position:absolute;left:10px;top:12px;background:rgb(4 25 30/.82);border-radius:10px;padding:6px 12px;font-weight:600}
+#gside{position:absolute;right:8px;top:10px;display:grid;gap:8px}
+#game #gside button{width:52px;height:52px;padding:0;display:grid;place-items:center;background:rgb(4 25 30/.82)}
+#game #gplay{background:var(--gold)!important;color:var(--ink)}#gside button:disabled{opacity:.4}
+#gtools{position:absolute;left:6px;right:6px;bottom:6px;display:grid;gap:6px}
+#game #gtools button{display:grid;justify-items:center;align-content:center;gap:1px;min-height:58px;padding:3px 2px;background:rgb(255 233 199/.95);color:var(--ink);font-size:14.5px}
+#game #gtools button.no{background:rgb(140 47 69/.95);color:#fff}
+#gtoast{position:absolute;left:12px;right:72px;top:58px;width:fit-content;max-width:calc(100% - 84px);background:var(--screen);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:600;line-height:1.3;transition:opacity .2s}
+#gtoast:empty,#gtoast.off{opacity:0}
+/* the picker: big tiles and arrows, never a scroll */
+#gtray{position:absolute;left:0;right:0;bottom:var(--bar);z-index:5;background:var(--velvet);border-radius:20px 20px 0 0;padding:10px 10px 12px;display:grid;gap:10px;box-shadow:0 -6px 24px rgb(0 0 0/.45)}
+#gtabs{display:flex;gap:6px}
+#game #gtabs button{flex:1;background:#06242d;font-size:16px;padding:6px 4px}
+#game #gtabs button[aria-pressed=true]{background:var(--screen);color:var(--ink)}
+#game #gtabs .x{flex:none;width:48px;display:grid;place-items:center;padding:0;background:#8c2f45}
+#gtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+#game #gtiles button{display:grid;justify-items:center;align-content:center;gap:4px;height:104px;background:#0f4351;font-size:15.5px;padding:4px;overflow:hidden}
+#game #gtiles button[aria-pressed=true]{outline:4px solid var(--gold);outline-offset:-4px}
+#game #gtiles button[aria-pressed=true],#game .grid2 button[aria-pressed=true]{color:#fff}
+#gtiles img{height:70px;width:auto;max-width:100%}
+#gtiles.sw{grid-template-columns:repeat(5,1fr)}
+#game #gtiles.sw button{height:62px;border-radius:50%;width:62px;justify-self:center;background:var(--c)}
+.face1{display:block;background:#e9e2d4 url(/tool/people/cast.webp?v=1) 0 0/auto 100% no-repeat;border-radius:10px}
+#gtiles .face1{width:88px;height:88px}
+#gtiles .sty{display:block;width:100%;height:62px;border-radius:8px;background:#000 url(/tool/people/styles.webp?v=1) calc(var(--i)*20%) 50%/600% auto no-repeat}
+.gpg{display:flex;align-items:center;justify-content:space-between;font-weight:600}
+#game .gpg button{width:84px;height:48px;display:grid;place-items:center;background:var(--screen);color:var(--ink)}
+#game .gpg button:disabled{visibility:hidden}
+/* full screens: start, storyboard, print */
+.gfull{position:absolute;inset:0;z-index:10;background:var(--house);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.gfull h2{font:400 clamp(38px,11vw,54px)/1 var(--d)}
+.gfull .mid{min-height:0;display:grid;gap:12px;align-content:center}
+.gfull .end{display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#game .big{min-height:64px;font:400 32px/1 var(--d);background:var(--screen);color:var(--ink)}
+#game .big.go{background:var(--amber)}#game .big.soft{background:var(--velvet);color:#f3ece0}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:34px;height:8px;border-radius:4px;background:var(--seat)}.dots i.on{background:var(--gold)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trio .face1{width:100%;aspect-ratio:1;border-radius:16px}
+.pickr{display:grid;grid-template-columns:62px 1fr 62px;gap:8px;align-items:center}
+.pickr .face1{width:min(100%,32vh);aspect-ratio:1;margin:auto;border:5px solid var(--gold);border-radius:20px;background-origin:border-box}
+#game .pickr>button{height:96px;padding:0;display:grid;place-items:center;background:var(--screen);color:var(--ink)}.pickr .ic{width:40px;height:40px}
+.pname{text-align:center;font-weight:600;font-size:19px}
+.cnt{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#game .cnt button{height:58px;font:400 32px/1 var(--d);background:var(--velvet)}
+#game .cnt button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+#game .grid2 button{display:grid;gap:6px;justify-items:center;align-content:center;background:var(--velvet);font-size:18px;padding:8px;min-height:96px}
+#game .grid2 button[aria-pressed=true]{outline:5px solid var(--gold);outline-offset:-5px}
+.grid2 .sty{display:block;width:100%;aspect-ratio:16/9;max-height:14vh;border-radius:8px;background:#000 url(/tool/people/styles.webp?v=1) calc(var(--i)*20%) 0/600% 100% no-repeat}
+.grid2 img{height:min(13vh,110px)}
+.tiny{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;font-size:15px}.tiny a{color:var(--soft);min-height:44px;display:inline-flex;align-items:center}
+#gboard{background:#04191e;padding-inline:0}#gboard .bar{display:flex;gap:8px;padding-inline:10px}
+#game #gboard .bar button{flex:1;background:var(--velvet);font:400 26px/1 var(--d)}
+#game #gboard .bar button[aria-pressed=true]{background:var(--screen);color:var(--ink)}
+#game #gboard .bar .x{flex:none;width:52px;display:grid;place-items:center;background:#8c2f45}
+#gcard{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto}
+#gcard img{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:#000;flex:none}
+#gcard .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-inline:14px}
+#gcard h2{font-size:50px}#gcard .t span{font:400 32px/1 var(--d);color:var(--gold);text-align:right}
+#gcard textarea{margin:0 14px;width:calc(100% - 28px);font-size:21px;line-height:1.35;flex:none;border-radius:12px;-webkit-user-select:text;user-select:text}
+#gcard .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-inline:14px}
+#game #gcard .acts button{min-height:56px;font-size:19px;background:var(--velvet)}#game #gcard .acts .no{background:#8c2f45}
+#gcard dl{padding-inline:14px;font-size:var(--z,22px);line-height:1.3}
+#gcard dt{font:400 1.4em/1.1 var(--d);color:var(--gold)}#gcard dd{margin:0 0 .3em}#gcard dt:not(:first-child){margin-top:.35em}
+#gboard .foot2{display:grid;gap:10px;padding-inline:14px}
+#gboard .turn{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;text-align:center;font-weight:600;font-size:19px}
+#game #gboard .turn button{height:52px;display:grid;place-items:center;background:var(--screen);color:var(--ink)}#game .turn button:disabled{opacity:.25}
+.acts.one{grid-template-columns:1fr!important}.whose{font:400 30px/1.1 var(--d);padding:0 14px 8px}.say{padding-inline:14px;font-size:22px}
+.empty{display:grid;gap:14px;justify-items:center;text-align:center;padding:24px;margin:auto;font-size:20px}
+#gprint .mid{align-content:start;overflow:auto}#gprint .names,#gprint #csbox{-webkit-user-select:text;user-select:text}#gprint .names{margin:0}
+#game #gprint .grid2 button{min-height:84px}
+/* light one face */
+#facetop,#facebar{display:none}
+body.play.face>main{display:block!important;position:fixed;inset:0;z-index:20;padding:0;max-width:none;margin:0;background:#000}
+body.play.face>main>.col{display:none}body.play.face>main>.col:first-child{display:block;position:absolute;inset:0}
+body.play.face #skins,body.play.face #tip{display:none}
+body.play.face #view{position:absolute;inset:0;height:auto;max-height:none;border-radius:0;aspect-ratio:auto;touch-action:none}
+body.play.face #tag{top:calc(66px + env(safe-area-inset-top));left:14px;right:14px;font-size:34px}
+body.play.face #facebar{display:grid;gap:8px;position:fixed;inset:auto 0 0;z-index:21;padding:30px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#04191e 34%);pointer-events:none}
+body.play.face #facebar button{pointer-events:auto}
+body.play.face #facetop{position:fixed;inset:0 0 auto;z-index:21;display:flex;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 0}
+#facebar button,#facetop button{border:0;border-radius:14px;min-height:56px;background:rgb(255 233 199/.95);color:var(--ink);font-size:15.5px;display:grid;justify-items:center;align-content:center;padding:4px}
+#facebar button:disabled{opacity:.4}
+#facetop button{min-height:46px;padding:4px 14px;background:rgb(10 52 64/.92);color:#f3ece0}#facetop .go{background:var(--amber);color:var(--ink)}
+#facebar .four{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#facebar .pick1{display:grid;grid-template-columns:62px 1fr 62px;gap:8px;align-items:center;text-align:center}#facebar .pick1 b{font:400 30px/1 var(--d)}
+@media(prefers-reduced-motion:reduce){#gflash.on{animation:none}}
+@media(orientation:portrait) and (max-height:640px){.gfull{gap:6px}#game .big{min-height:52px;font-size:28px}.pickr .face1{width:min(100%,24vh)}.grid2 img{height:9vh}#game .grid2 button{min-height:76px;font-size:16px}#gcard img{max-height:26vh}#game #gtiles button{height:88px}#gtiles img{height:54px}#gtiles .face1{width:74px;height:74px}#gcard h2{font-size:40px}}
+/* sideways phone: the shot sits in the corner, the set fills the rest */
+@media(orientation:landscape){
+body.play #game{--bar:56px;--head:44px}#gtools{left:auto;width:min(58%,460px)}#game #gtools button{min-height:50px}#gwho{left:auto;right:72px}#gtoast{left:auto;right:72px;max-width:50%}
+#gtray{left:auto;width:60%;border-radius:20px 0 0}#gtiles{grid-template-columns:repeat(6,1fr)}#game #gtiles button{height:84px;font-size:14px}#gtiles img{height:46px}#gtiles .face1{width:62px;height:62px}#game #gtiles.sw button{width:48px;height:48px;min-height:0}
+#game #gnav button{display:flex;justify-content:center;align-items:center;gap:6px}
+.gfull{gap:6px;padding-block:8px}.gfull h2{font-size:32px}.gfull .mid{overflow:auto;align-content:safe center}.gfull .end{grid-auto-flow:column}.grid2{grid-template-columns:repeat(3,1fr)}.grid2 img{height:60px}.grid2 .sty{max-height:60px}.pickr .face1{width:22vh}.trio{width:50%;margin:auto}#game .big{min-height:48px;font-size:25px}
+#gcard{display:grid;grid-template-columns:44% 1fr;align-content:start}#gcard img{grid-row:1/6}#gboard .foot2{grid-template-columns:1fr 1.4fr}}
+#gcard.list img{max-height:clamp(110px,21vh,200px)}#gcard.list{gap:6px}
+#gprint .mid{grid-auto-rows:max-content}#gprint .grid2{min-height:auto}
+.two .big{font-size:29px!important}
+#ghead b{overflow:hidden;text-overflow:ellipsis}
+#gcard textarea{min-height:76px}
+@media(max-width:374px){#ghead b{font-size:21px}#game #ghead button{padding:4px 9px;font-size:15px}}
+@media(orientation:portrait) and (max-height:640px){#gcard.list img{max-height:16vh}.pickr .face1{width:min(100%,27vh)}}

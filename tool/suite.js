@@ -4,7 +4,8 @@ window.suite = (() => {
   const get = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, put = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
   const ask = async b => { const r = await fetch('/api/suite', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); const j = await r.json(); if (!r.ok) throw j; return j; };
   let code = get('suite'), on = false, info = {}, klass = '', used = +get('shots') || 0, then = null, wait = Promise.resolve();
-  const open = () => on || !!klass, left = () => Math.max(0, FREE - used);
+  let seeing = false; // a project from somebody on the plan has no watermark while you look at it
+  const open = () => on || !!klass || seeing, left = () => Math.max(0, FREE - used);
   const say = (t, el = 'psay') => { $(el).textContent = t; };
   let was = null;
   const draw = () => {
@@ -36,7 +37,7 @@ window.suite = (() => {
     } else if (code) { on = true; draw(); wait = enter(code, 1).then(r => { if (!r.ok && r.why == 'card') { show(); say(WHY.card); } }).catch(() => {}); } // if our side is down, members stay in
     draw();
   };
-  return { boot, draw, show, get on() { return on; }, get open() { return open(); },
+  return { boot, draw, show, view: v => { seeing = !!v; draw(); }, get on() { return on; }, get open() { return open(); },
     seat: async slug => { klass = slug; draw(); try { const r = await ask({ act: 'seat', slug }); if (!r.ok) { klass = ''; draw(); return false; } } catch {} return true; },
     gate: async ok => { await wait; open() ? ok() : show(ok); },
     shot: async ok => { await wait; if (open() || left()) return ok(); show(ok); },
