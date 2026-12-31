@@ -62,7 +62,7 @@ export async function onRequestPost({ request, env }) {
         'subscription_data[metadata][app]': 'suite', 'subscription_data[metadata][code]': code,
         'subscription_data[description]': 'The Lighting Suite. Your sign-in code is ' + show(code),
         allow_promotion_codes: 'true', payment_method_collection: 'if_required', 'automatic_tax[enabled]': 'true',
-        'custom_text[submit][message]': 'You pay $5 today and $5 every month until you cancel. Cancel any time at filmschoolinaflash.com/light and you keep it until the month you paid for ends. By subscribing you say you are old enough to sign for it, 18 in most places, and you agree to filmschoolinaflash.com/terms.',
+        'custom_text[submit][message]': 'You pay the total shown here today and $5 every month after that until you cancel. Cancel any time at filmschoolinaflash.com/light and you keep it until the month you paid for ends. By subscribing you say you are old enough to sign for it, 18 in most places, and you agree to filmschoolinaflash.com/terms.',
       }));
       return reply({ url: s.url });
     }

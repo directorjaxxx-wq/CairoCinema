@@ -23,7 +23,7 @@ window.suite = (() => {
     $('planbtn').onclick = () => show(); $('plantop').onclick = () => on ? window.open(PORTAL, '_blank', 'noopener') : show(); $('planx').onclick = () => $('suitebox').close(); $('planman').href = $('planlost').href = PORTAL;
     $('planout').onclick = () => { on = false; info = {}; code = ''; put('suite', ''); draw(); };
     $('subgo').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Opening the pay page...'; try { const r = await ask({ act: 'buy' }); if (window.countIt) window.countIt('press', 'suite-buy'); location.href = r.url; } catch { say("The pay page didn't open. Try again in a minute."); b.disabled = false; b.textContent = 'Subscribe for $5 a month'; } };
-    $('signin').onsubmit = async e => { e.preventDefault(); const c = $('pcode').value.trim(); if (!c) return $('pcode').focus(); say('One second...'); try { const r = await enter(c); if (!r.ok) return say(WHY[r.why] || WHY.code); $('suitebox').close(); const f = then; then = null; f && f(); } catch { say("We couldn't check that. Try again in a minute."); } };
+    $('signin').onsubmit = async e => { e.preventDefault(); const c = $('pcode').value.trim(); if (!c) return $('pcode').focus(); if (/^film$/i.test(c)) return say('FILM is a discount code. Tap Subscribe, then type it on the pay page. Your first month will be $2.'); say('One second...'); try { const r = await enter(c); if (!r.ok) return say(WHY[r.why] || WHY.code); $('suitebox').close(); const f = then; then = null; f && f(); } catch { say("We couldn't check that. Try again in a minute."); } };
     const q = new URLSearchParams(location.search), id = q.get('suite');
     if (id) {
       history.replaceState(null, '', location.pathname + '#set');
