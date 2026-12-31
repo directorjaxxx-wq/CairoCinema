@@ -1,4 +1,4 @@
-/* The phone version of The Lighting Suite: one screen that plays like a game. */
+/* The Lighting Suite: one screen that plays like a game, on a phone or a computer. */
 #game{display:none}
 /* Safari won't let anybody type in a box that can't be selected */
 body.play :is(input,textarea,dialog,dialog *){-webkit-user-select:text!important;user-select:text!important}
@@ -115,7 +115,7 @@ body.play.face #facetop{position:fixed;inset:0 0 auto;z-index:21;display:flex;ju
 @media(prefers-reduced-motion:reduce){#gflash.on{animation:none}}
 @media(orientation:portrait) and (max-height:640px){.gfull{gap:6px}#game .big{min-height:52px;font-size:28px}.pickr .face1{width:min(100%,24vh)}.grid2 img{height:9vh}#game .grid2 button{min-height:76px;font-size:16px}#gcard img{max-height:26vh}#game #gtiles button{height:88px}#gtiles img{height:54px}#gtiles .face1{width:74px;height:74px}#gcard h2{font-size:40px}}
 /* sideways phone: the shot sits in the corner, the set fills the rest */
-@media(orientation:landscape){
+@media(orientation:landscape) and (max-width:899px),(orientation:landscape) and (max-height:559px){
 body.play #game{--bar:56px;--head:44px}#gtools{left:auto;width:min(58%,460px)}#game #gtools button{min-height:50px}#gwho{left:auto;right:72px}#gtoast{left:auto;right:72px;max-width:50%}
 #gtray{left:auto;width:60%;border-radius:20px 0 0}#gtiles{grid-template-columns:repeat(6,1fr)}#game #gtiles button{height:84px;font-size:14px}#gtiles img{height:46px}#gtiles .face1{width:62px;height:62px}#game #gtiles.sw button{width:48px;height:48px;min-height:0}
 #game #gnav button{display:flex;justify-content:center;align-items:center;gap:6px}
@@ -128,3 +128,21 @@ body.play #game{--bar:56px;--head:44px}#gtools{left:auto;width:min(58%,460px)}#g
 #gcard textarea{min-height:76px}
 @media(max-width:374px){#ghead b{font-size:21px}#game #ghead button{padding:4px 9px;font-size:15px}}
 @media(orientation:portrait) and (max-height:640px){#gcard.list img{max-height:16vh}.pickr .face1{width:min(100%,27vh)}}
+
+#ghome,.why{display:none}.notes{margin:0 14px}.notes summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}#gcard .notes textarea{margin:0 0 8px;width:100%;font-size:18px}
+#game button:not(:disabled):hover{filter:brightness(1.12)}#game canvas#stage:focus-visible{outline:none}
+#gprint .logo{border:2px solid var(--seat);border-radius:6px;padding:8px 14px}
+/* a computer: shot and buttons on the left, the set on the right */
+@media(min-width:900px) and (min-height:560px) and (orientation:landscape){
+body.play #game{--bar:0px;--head:58px}#gtray{gap:8px}#game #gtiles button{height:clamp(86px,12.500vh,120px)}#game #gtiles.sw button{height:62px}#gtiles img,#gtiles .sty{height:clamp(50px,7.500vh,80px)}#ghead{padding-inline:20px;gap:14px}#ghead b{font-size:32px;flex:1;text-align:center}#ghome{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:400 24px/1 var(--d);text-decoration:none}
+#game canvas#stage{cursor:grab}#game canvas#stage:active{cursor:grabbing}
+#gset{left:var(--sw)}#gtools{left:50%;right:auto;transform:translateX(-50%);width:min(94%,620px);bottom:16px;gap:8px}#game #gtools button{min-height:64px;font-size:16px}#gwho{font-size:18px;left:16px;top:16px}#gside{right:16px;top:16px}#gtoast{left:16px;top:66px;max-width:min(60%,460px);font-size:18px}
+#gnav{inset:auto;left:0;top:calc(var(--head) + var(--sh) + 3px);width:var(--sw);height:76px;padding:8px 10px}
+#gtray{right:auto;width:var(--sw);top:calc(var(--head) + var(--sh) + 79px);bottom:0;border-radius:0;box-shadow:none;align-content:start;overflow:auto;padding:12px}
+#gtiles .face1{width:clamp(74px,10.500vh,100px);height:clamp(74px,10.500vh,100px)}
+#gstart{padding-inline:max(20px,calc((100% - 720px)/2));padding-block:34px}#gstart .pickr .face1{width:min(100%,30vh)}.grid2{grid-template-columns:repeat(3,1fr)}#game .big{cursor:pointer}.trio .face1{max-height:26vh}.why{display:block;text-align:center;color:var(--soft);font-size:15px}.why a{color:inherit}.pname{font-size:22px}
+#gboard{padding-block:18px}#gboard .tops,#gboard .foot2,#gcard{width:min(100%,1240px);margin-inline:auto}#gboard .bar{padding-inline:14px}#gcard{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px 10px;align-content:start;padding-left:14px}#gcard img,#gcard.list img{grid-row:1/8;max-height:none;border-radius:10px;align-self:start}#gcard dl{font-size:22px}
+#gboard .foot2{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}.empty{font-size:24px}
+#gprint{padding-inline:max(20px,calc((100% - 860px)/2));padding-block:26px}#gprint .grid2{grid-template-columns:repeat(4,1fr)}
+body.play.face #facebar{left:50%;right:auto;transform:translateX(-50%);width:min(100%,680px);background:none;padding-bottom:22px}body.play.face #facebar .pick1 b{text-shadow:0 2px 8px #000}body.play.face #facetop{padding:18px 24px}body.play.face #tag{top:82px;left:26px}body.play.face #view{cursor:move}
+}

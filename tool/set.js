@@ -259,7 +259,7 @@ $('#crewgo').hidden=false;$('#crewgo').onclick=e=>sendIt(e.target,t=>{$('#booksa
 // somebody opened a project link. every picture is made again here from the scene, and nothing on this device is replaced
 const openLink=async id=>{const r=await fetch('/api/project?id='+encodeURIComponent(id)),j=await r.json();if(!j.ok)throw 0;const p=j.project;guest={id,title:p.title,by:p.by};clearTimeout(mt);await crew;suite.view(p.paid);const L=[];for(const q of p.shots){const x=cp(q.S);if(!x.o.every(o=>B[o.k]))continue;S={...x,id:null,d:q.d||{}};named();await Promise.all(ppl().flatMap(o=>bits(o)).map(need));sel=['c',0];build();L.push({id:'g'+L.length,i:snap(),p:plan(),t:q.t||'',s:SN[S.c.s],l:note(),n:S.n,d:cp(S.d),S:cp(S)})}if(!L.length)throw 0;shots=L;S=cp(L[0].S);build();uiAll();$('#title').value=p.title||'';$('#author').value=p.by||'';board();return guest};
 const keepCopy=()=>{guest=null;suite.view(false);suite.had(shots.length);shots.forEach((s,i)=>s.id=Date.now().toString(36)+i);S.id=null;board();mem();history.replaceState(null,'','/light')};
-if(window.SuiteGame)window.SuiteGame({T,root,cv,ren,sc,cam,B,ents,LK3,SN,SK,HA,CL,crew,ob,turn,bits,need,isme,hist,
+if(window.SuiteGame)window.SuiteGame({T,root,cv,ren,sc,cam,B,ents,LK3,SN,SK,HA,CL,MD,WL,crew,ob,turn,bits,need,isme,hist,
  get S(){return S},set S(v){S=v},get shots(){return shots},get sel(){return sel},set sel(v){sel=v},get playing(){return playing},
  cur,ppl,pos,ln,hu,lt,mark,build,ui,uiAll,draw,load,scene,lightIt,goSide,addMark,dropMark,play,board,mem,marked,save,wall,filed,cp,movesOf,shortL,angleOf,phonePdf,sendIt,keepCopy,fname,get guest(){return guest},mine:()=>!!(old&&old.shots&&old.shots.length),
  set vp(f){vp=f},set hud(f){hud=f},set toast(f){toast=f}});
