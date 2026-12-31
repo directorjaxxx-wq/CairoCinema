@@ -1,5 +1,7 @@
 /* The phone version of The Lighting Suite: one screen that plays like a game. */
 #game{display:none}
+/* Safari won't let anybody type in a box that can't be selected */
+body.play :is(input,textarea,dialog,dialog *){-webkit-user-select:text!important;user-select:text!important}
 body.play{position:fixed;inset:0;overflow:hidden;padding:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.play>.top,body.play>header,body.play>#ask,body.play>#nextbar,body.play>.foot,body.play>main,body.play #setr>.scol,body.play #setr>#final{display:none!important}
 body.play #setr{display:block;position:absolute;inset:0;padding:0;max-width:none;margin:0}

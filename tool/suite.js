@@ -4,8 +4,9 @@ window.suite = (() => {
   const get = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, put = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} };
   const ask = async b => { const r = await fetch('/api/suite', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }); const j = await r.json(); if (!r.ok) throw j; return j; };
   let code = get('suite'), on = false, info = {}, klass = '', used = +get('shots') || 0, then = null, wait = Promise.resolve();
+  const TRY = /^phone-game\./.test(location.hostname); // the test address: no email, no pay wall
   let seeing = false; // a project from somebody on the plan has no watermark while you look at it
-  const open = () => on || !!klass || seeing, left = () => Math.max(0, FREE - used);
+  const open = () => on || !!klass || seeing || TRY, left = () => Math.max(0, FREE - used);
   const say = (t, el = 'psay') => { $(el).textContent = t; };
   let was = null;
   const draw = () => {
