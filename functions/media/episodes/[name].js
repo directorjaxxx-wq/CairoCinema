@@ -10,24 +10,22 @@ async function list(request, env, name) {
   return { base, sizes, total: sizes.reduce((a, b) => a + b, 0) };
 }
 
-async function pump(env, ep, start, end, writer) {
+// Whole pieces are piped straight through, so the Worker never touches the bytes and stays inside its small CPU limit.
+// Only the first and last piece of a Range are cut in memory. Pieces are 4 MB, which keeps one video under 50 fetches.
+async function pump(env, ep, start, end, writable) {
   let at = 0;
   for (let i = 0; i < ep.sizes.length && at <= end; at += ep.sizes[i++]) {
     const from = Math.max(0, start - at), to = Math.min(ep.sizes[i], end - at + 1);
     if (from >= ep.sizes[i]) continue;
     const r = await env.ASSETS.fetch(new Request(new URL(String(i).padStart(2, '0') + '.bin', ep.base), { headers: { 'accept-encoding': 'identity' } }));
     if (!r.ok) throw new Error('piece ' + i + ' is missing');
-    const reader = r.body.getReader();
-    for (let pos = 0; pos < to;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      const a = Math.max(0, from - pos), b = Math.min(value.length, to - pos);
-      if (b > a) await writer.write(a || b < value.length ? value.subarray(a, b) : value);
-      pos += value.length;
-      if (pos >= to) await reader.cancel();
-    }
+    if (from === 0 && to === ep.sizes[i]) { await r.body.pipeTo(writable, { preventClose: true }); continue; }
+    const cut = new Uint8Array(await r.arrayBuffer(), from, to - from);
+    const writer = writable.getWriter();
+    await writer.write(cut);
+    writer.releaseLock();
   }
-  await writer.close();
+  await writable.close();
 }
 
 export async function onRequest({ request, env, params, waitUntil }) {
@@ -48,7 +46,6 @@ export async function onRequest({ request, env, params, waitUntil }) {
   headers.set('content-length', String(length));
   if (request.method === 'HEAD') return new Response(null, { status, headers });
   const { readable, writable } = new FixedLengthStream(length);
-  const writer = writable.getWriter();
-  waitUntil(pump(env, ep, start, end, writer).catch((e) => writer.abort(e)));
+  waitUntil(pump(env, ep, start, end, writable).catch((e) => writable.abort(e).catch(() => {})));
   return new Response(readable, { status, headers });
 }
