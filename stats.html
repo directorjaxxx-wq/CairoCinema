@@ -27,6 +27,7 @@ label.own { display: flex; gap: 0.5rem; align-items: center; margin-top: 2.5rem;
   <div id="all" hidden>
     <div class="bar"><label for="days">Show</label> <select id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select> <button id="csv" type="button">Download for a spreadsheet</button> <button id="print" type="button">Print or save as PDF</button></div>
     <dl id="top"></dl>
+    <h2>Send a link for life</h2><p id="keepsay">Loading...</p><ul id="keeps"></ul><p class="note">These guests left a review after their free hour. Email each one their own link.</p>
     <h2>Email list</h2><p id="peoplesay">Loading...</p><p><button id="people" type="button" hidden>Download the email list</button></p><p class="note">Only email the people in this file, and put filmschoolinaflash.com/leave at the bottom of every email so they can stop it.</p>
     <h2>Lessons</h2><div class="scroll"><table id="lessons"></table></div><p class="note">Halfway and Finished show how many plays got that far. A low Halfway means the opening needs work. A low Finished means the lesson runs long. The Welcome video started counting Halfway on December 28, 2026, so its older plays make that number look too low.</p>
     <h2>What teachers think</h2><p id="thinksay">Loading...</p><ul id="thinks"></ul><p class="note">Anonymous means we can't tell who wrote it. Only quote the ones marked "OK to share", and only with the state or name they gave.</p>
@@ -68,7 +69,7 @@ async function load() {
     if (r.status === 503) { $('say').textContent = 'The counters are not switched on yet. Finish the Cloudflare setup, then try again.'; return; }
     if (r.status === 401) { $('say').textContent = 'That key did not match. Try again.'; return; }
     if (!r.ok) throw 0; const d = await r.json(); rows = d.rows; try { sessionStorage.setItem('statskey', key); } catch (e) {}
-    $('open').hidden = true; $('open').style.display = 'none'; $('all').hidden = false; $('say').textContent = 'Counting from ' + new Date(d.from + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.'; draw(); list(); thinks();
+    $('open').hidden = true; $('open').style.display = 'none'; $('all').hidden = false; $('say').textContent = 'Counting from ' + new Date(d.from + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.'; draw(); list(); thinks(); keeps();
   } catch (e) { $('say').textContent = 'The stats did not load. Check your connection and try again.'; }
 }
 $('open').onsubmit = e => { e.preventDefault(); key = $('key').value; load(); }; $('days').onchange = load; $('print').onclick = () => print();
@@ -79,6 +80,13 @@ async function thinks() {
     $('thinksay').textContent = all.length ? num(all.length) + (all.length === 1 ? ' note so far. ' : ' notes so far. ') + num(all.filter(t => t.share !== 'anonymous').length) + ' OK to share.' : 'No notes yet.';
     $('thinks').replaceChildren(...all.map(t => { const li = document.createElement('li'); li.textContent = '"' + t.words + '" ' + (t.share === 'anonymous' ? '(Anonymous, ' + t.day + ')' : '(OK to share: ' + (t.share === 'name' ? t.name + ', ' : 'a teacher in ') + t.state + ', ' + t.day + ')'); return li; }));
   } catch (e) { $('thinksay').textContent = 'The notes did not load. Refresh the page to try again.'; }
+}
+async function keeps() {
+  try {
+    const r = await fetch('/api/suite', { headers: { 'x-stats-key': key } }); if (!r.ok) throw 0; const all = (await r.json()).keepers;
+    $('keepsay').textContent = all.length ? num(all.length) + (all.length === 1 ? ' person' : ' people') + ' left a review.' : 'Nobody yet.';
+    $('keeps').replaceChildren(...all.map(t => { const li = document.createElement('li'); li.textContent = t.email + ', ' + t.day + ': "' + t.words + '"' + (t.share ? ' (OK to quote)' : ' (Private)'); return li; }));
+  } catch (e) { $('keepsay').textContent = 'The reviews did not load. Refresh the page to try again.'; }
 }
 let people = [];
 async function list() {

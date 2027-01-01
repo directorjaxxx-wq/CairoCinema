@@ -4,7 +4,9 @@
 //                  { act: 'paid', id }     after paying: turns the plan on and hands back the sign-in code
 //                  { act: 'in', code }     signs in on this or any other device, and checks the plan is still paid
 //                  { act: 'class', slug }  a teacher made a class code
-//                  { act: 'seat', slug }   is this a real class code?
+//                  { act: 'seat', slug }   is this a real class code? An hour link answers { ok, hour }
+//                  { act: 'keep', slug, email, words, share }  a guest's hour is up: their review, and where to send their link for life
+// GET /api/suite shows those reviews to the private /stats page, with the same key as the stats.
 // Stripe also calls /api/stripe-hook when a plan renews, fails or ends, and that keeps the table right.
 import { codes, reply, stripe } from './shop-data.js';
 const PRICE = 'price_1UsREEKxXc6nz0rz341NJ1l5';
@@ -13,6 +15,9 @@ const TABLE = 'CREATE TABLE IF NOT EXISTS suite (sub TEXT PRIMARY KEY, code TEXT
 const CLASSES = 'CREATE TABLE IF NOT EXISTS classes (slug TEXT PRIMARY KEY, day TEXT)';
 // Codes already sent to colleges before we kept a list
 const SENT = ['wcccd', 'film-lighting', 'media-production', 'digital-video', 'digital-video-fundamentals', 'video-production', 'media-communication-arts', 'digital-media-production', 'film-production-technology', 'film-101'];
+// Guest links that open everything for one hour on each device. After a review, we email the guest a link for life.
+const HOUR = ['devan-renae'];
+const KEEP = 'CREATE TABLE IF NOT EXISTS keepers (email TEXT, slug TEXT, day TEXT, words TEXT, share INTEGER, PRIMARY KEY (email, slug))';
 // The owner's test code. It stops by itself.
 const TEST = { code: '111', ends: Date.parse('2027-01-07T05:00:00Z'), most: 40 };
 const GOOD = new Set(['active', 'trialing']), ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -49,7 +54,7 @@ export async function onRequestPost({ request, env }) {
     const here = new URL(request.url), origin = request.headers.get('origin');
     if (!origin || new URL(origin).host !== here.host) return reply({ error: 'origin' }, 403);
     const text = await request.text();
-    if (text.length > 600) return reply({ error: 'size' }, 400);
+    if (text.length > 3000) return reply({ error: 'size' }, 400);
     const b = JSON.parse(text);
     if (!env.DB) return reply({ error: 'setup' }, 503);
 
@@ -96,6 +101,7 @@ export async function onRequestPost({ request, env }) {
     if (b.act === 'class' || b.act === 'seat') {
       const slug = slugOf(b.slug);
       if (!slug) return reply({ ok: false });
+      if (HOUR.includes(slug)) return reply(b.act === 'seat' ? { ok: true, hour: true } : { ok: false });
       if (SENT.includes(slug)) return reply({ ok: true });
       await env.DB.prepare(CLASSES).run();
       if (b.act === 'seat') return reply({ ok: !!await env.DB.prepare('SELECT 1 FROM classes WHERE slug = ?').bind(slug).first() });
@@ -104,6 +110,29 @@ export async function onRequestPost({ request, env }) {
       await env.DB.prepare('INSERT INTO classes VALUES (?1, ?2) ON CONFLICT(slug) DO NOTHING').bind(slug, today()).run();
       return reply({ ok: true });
     }
+    if (b.act === 'keep') {
+      if (b.website) return reply({ ok: true }); // a hidden box that only robots fill in
+      const slug = slugOf(b.slug), email = String(b.email || '').trim().toLowerCase();
+      const words = String(b.words || '').replace(/[\p{Cc}\p{Cf}]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 600);
+      if (!HOUR.includes(slug)) return reply({ ok: false }, 400);
+      if (words.length < 2) return reply({ ok: false, why: 'words' }, 400);
+      if (email.length > 120 || !/^[a-z0-9][a-z0-9._%+'-]*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/.test(email)) return reply({ ok: false, why: 'email' }, 400);
+      await env.DB.prepare(KEEP).run();
+      const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM keepers WHERE day = ?').bind(today()).first();
+      if (n >= 100) return reply({ ok: false }, 429);
+      await env.DB.prepare('INSERT INTO keepers VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(email, slug) DO UPDATE SET day = ?3, words = ?4, share = ?5').bind(email, slug, today(), words, b.share ? 1 : 0).run();
+      return reply({ ok: true });
+    }
     return reply({ error: 'act' }, 400);
   } catch (e) { console.error('suite', e.message); return reply({ error: 'down' }, 502); }
+}
+
+export async function onRequestGet({ request, env }) {
+  if (!env.DB || !env.STATS_KEY) return reply({ error: 'setup' }, 503);
+  const dig = async v => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+  const [a, b] = await Promise.all([dig(request.headers.get('x-stats-key') || ''), dig(env.STATS_KEY)]);
+  if (a.reduce((d, v, i) => d | (v ^ b[i]), 0)) return reply({ error: 'key' }, 401);
+  await env.DB.prepare(KEEP).run();
+  const { results } = await env.DB.prepare('SELECT * FROM keepers ORDER BY day DESC LIMIT 200').all();
+  return reply({ keepers: results });
 }

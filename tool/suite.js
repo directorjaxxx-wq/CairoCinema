@@ -13,7 +13,7 @@ window.suite = (() => {
     if (was !== open()) { was = open(); dispatchEvent(new Event('suite')); } // the watermark comes and goes with the plan
     const l = $('planline'); if (!l) return;
     const t = l.querySelector('span'), go = $('planbtn'), m = $('planman');
-    t.textContent = klass ? 'Your class has this free. Make as many plans as you want.' : on ? info.test ? 'Test code is on. Everything is open.' : info.ending ? 'Your plan ends ' + new Date(info.until * 1000).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + '. It works until then.' : 'The Lighting Suite is on. Make as many plans as you want.' : left() ? `Your first design plan is free, with room for three shots. ${left()} left.` : 'Your free design plan is full. Keep going for $5 a month.';
+    t.textContent = klass ? window.keep && window.keep.on ? 'Everything is open during your free hour.' : 'Your class has this free. Make as many plans as you want.' : on ? info.test ? 'Test code is on. Everything is open.' : info.ending ? 'Your plan ends ' + new Date(info.until * 1000).toLocaleDateString(undefined, { month: 'long', day: 'numeric' }) + '. It works until then.' : 'The Lighting Suite is on. Make as many plans as you want.' : left() ? `Your first design plan is free, with room for three shots. ${left()} left.` : 'Your free design plan is full. Keep going for $5 a month.';
     const top = $('plantop'); top.textContent = on && !info.test ? 'My plan' : open() ? 'Everything is open' : 'Enter code or sign up'; top.disabled = open() && !(on && !info.test);
     go.hidden = open(); m.hidden = !on || info.test; $('planout').hidden = !on;
   };
@@ -39,7 +39,8 @@ window.suite = (() => {
     draw();
   };
   return { boot, draw, show, view: v => { seeing = !!v; draw(); }, get on() { return on; }, get open() { return open(); },
-    seat: async slug => { klass = slug; draw(); try { const r = await ask({ act: 'seat', slug }); if (!r.ok) { klass = ''; draw(); return false; } } catch {} return true; },
+    seat: async slug => { klass = slug; draw(); try { const r = await ask({ act: 'seat', slug }); if (!r.ok) { klass = ''; draw(); return false; } if (r.hour && window.keep) { window.keep.start(slug); draw(); } } catch {} return true; },
+    over: () => { klass = ''; draw(); },
     gate: async ok => { await wait; open() ? ok() : show(ok); },
     shot: async ok => { await wait; if (open() || left()) return ok(); show(ok); },
     made: () => { if (!open()) { used++; put('shots', String(used)); draw(); } }, had: n => { if (n > used) { used = Math.min(FREE, n); put('shots', String(used)); draw(); } } };
