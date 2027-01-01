@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
     f.set(k + '[price_data][unit_amount]', c.cents);
     f.set(k + '[price_data][tax_behavior]', 'inclusive');
     f.set(k + '[price_data][product_data][name]', g ? g[0] : name + ' Crew Shirt');
-    f.set(k + '[price_data][product_data][description]', g ? 'One size' : 'Black, size ' + c.size);
+    f.set(k + '[price_data][product_data][description]', g ? (g[6] ? 'Black, size ' + g[6] : 'One size') : 'Black, size ' + c.size);
     f.set(k + '[price_data][product_data][tax_code]', g ? g[4] : 'txcd_30011000'); // clothing, the default on this Stripe account
     f.set(k + '[price_data][product_data][images][0]', g ? g[5] : `https://filmschoolinaflash.com/images/crew-shop/pay/${pic}.jpg`);
   });

@@ -27,7 +27,7 @@ export const SHIRTS = {
 };
 
 // The prop table: things that aren't shirts. Same price for everybody, US shipping and tax included.
-// [name, Printify product, variant, cents, Stripe tax code, picture]. shop.html lists the same names and prices in GOODS.
+// [name, Printify product, variant, cents, Stripe tax code, picture, size if it has one]. shop.html lists the same names and prices in GOODS.
 const PIC = 'https://images-api.printify.com/mockup/', CLOTHES = 'txcd_30011000', OTHER = 'txcd_99999999';
 const good = (name, id, variant, cents, tax, camera, label = 'front') => [name, id, variant, cents, tax, `${PIC}${id}/${variant}/${camera}/item.jpg?camera_label=${label}&v=2`];
 const jobName = j => j.replace(/-/g, ' ').replace(/\b[a-z]/g, c => c.toUpperCase());
@@ -36,7 +36,10 @@ const BEANIES = { 'director': '6b317768e37fb489c5081141', 'assistant-director': 
 const TOTES = { 'director': '6b317d6dbc4398eb8b0b6bdd', 'assistant-director': '6b317d6ef8ce4989690f8633', 'producer': '6b317d6ff342b0dbd009bce8', 'gaffer': '6b317d70f8ce4989690f8636', 'sound': '6b317dbacd7e506eb001e897', 'editor': '6b317d73e4f46741d20a5406', 'actor': '6b317d7478a1624730029524', 'production-assistant': '6b317d7578a1624730029527', 'best-boy': '6b317d7678a162473002952a', 'grip': '6b317d7778a1624730029532', 'script-supervisor': '6b317dbbe4f46741d20a5448', 'makeup-artist': '6b317d7a78a162473002953f', 'craft-services': '6b317d7bf342b0dbd009bd01' };
 const TAGS = { 'gaffer': '6b317dd03b38c2db5e06807d', 'grip': '6b317dd14cf25bba590c5dbe', 'sound': '6b317dd2cd7e506eb001e8bc', 'makeup-artist': '6b317dd5cd7e506eb001e8c2' };
 const each = (kind, ids, make) => Object.fromEntries(Object.entries(ids).map(([j, id]) => [`${kind}-${j}`, make(jobName(j), id)]));
+// The hoodie is one Printify product. Each size is its own line here. $50 in every size. (Deandre, Dec 31)
+const HOODIE = { s: 32918, m: 32919, l: 32920, xl: 32921, '2xl': 32922, '3xl': 32923 };
 export const GOODS = {
+  ...Object.fromEntries(Object.entries(HOODIE).map(([z, v]) => [`hoodie-${z}`, [...good('Reaction Shot Hoodie', '6b37161821b3b7ee130f652a', v, 5000, CLOTHES, 98425, 'back'), z.toUpperCase()]])),
   'desk-mat': good('We See You, Editor Desk Mat', '6b317762fb1bf67baa03c654', 65241, 3200, OTHER, 6569),
   'stickers': good('Film Crew Sticker Sheet', '6b3177674cf25bba590c5977', 72841, 2200, OTHER, 16668),
   ...each('beanie', BEANIES, (j, id) => good(j + ' Beanie', id, 116417, 3200, CLOTHES, 109382)),
