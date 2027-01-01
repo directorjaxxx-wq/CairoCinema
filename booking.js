@@ -14,6 +14,12 @@
 
   const wanted = new URLSearchParams(location.search).get('for');
   if ([...form.service.options].some((o) => o.value === wanted)) form.service.value = wanted;
+  // People who come from the social media package emails see that offer's price, not the one-off shoot price.
+  if (wanted === 'Film my business and manage social media') {
+    document.querySelector('#call .title').textContent = 'Book your free walkthrough';
+    document.querySelector('#call .from').textContent = '$300 a month, flat.' + (new URLSearchParams(location.search).get('from') === 'email' ? ' Travel is free.' : '');
+    [...document.querySelectorAll('#call p')].find((p) => p.textContent.includes("We'll give you a price")).textContent = "We talk for up to an hour. We'll show you what your first month could look like.";
+  }
   // The big buttons fill in the Service box. Each one covers a few services.
   const KIND = { 'Social media management': 'Film my business', 'Film my business and manage social media': 'Film my business', 'Model photo and video shoot': 'Model photo shoot', 'Event photography': 'Event video', 'Live stream': 'Event video' };
   const kind = () => { for (const b of $('kinds').children) b.setAttribute('aria-pressed', b.dataset.v === (KIND[form.service.value] || form.service.value)); };
