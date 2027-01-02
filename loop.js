@@ -7,7 +7,7 @@
   // Which shirt goes with which teacher. The address is the one the shop already uses.
   const SHIRT = { lessons: ['director', 'Director'], chilli: ['gaffer', 'Gaffer'], effy: ['editor', 'Editor'], sound: ['sound', 'Sound'], ad: ['assistant-director', 'Assistant Director'], nikki: ['actress', 'Actress', 'actor'], india: ['producer', 'Producer'] };
   const cards = [
-    { h: 'Watch the show', p: 'Director Jaxxx Talks to Talent, Episode 1. A light almost falls and nobody brought a sandbag.', a: 'Watch Episode 1', u: 'https://www.youtube.com/watch?v=bgZ6OkS8eU8' },
+    { h: 'Watch the show', p: 'Season 1.5 is here. Start with How to Make a Short Film: stakes, pacing, blocking, coverage and your shot list.', a: 'Watch Season 1.5', u: 'https://www.youtube.com/watch?v=tQ5aGQ28dy0' },
     { h: 'Subscribe for free', p: 'New lessons go up on our YouTube channel, Film School in a Flash.', a: 'Subscribe on YouTube', u: 'https://www.youtube.com/channel/UCix2G6NuE_vRSb7c-N9HTqw?sub_confirmation=1' },
     { h: 'Did this help?', p: 'A dollar keeps the lights on and the lessons free. It\u2019s a tip to Navi O\u2019s LLC, not a charitable donation.', a: 'Tip $1 on Cash App', u: 'https://cash.app/$NaviosHL/1', pay: 1 }
   ];

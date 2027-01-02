@@ -391,8 +391,10 @@ img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: 
 @keyframes bulbs { from { border-color: #fff3c9; } to { border-color: #f7b733; } }
 @media (prefers-reduced-motion: reduce) { .bulbs::before { animation: none; } }
 .bulbs h2 { margin: 0.15rem 0 0.7rem; font: 400 clamp(2.5rem, 8.2vw, 5.4rem)/0.95 var(--display); text-transform: uppercase; color: #ffd86b; text-shadow: 0 0.06em 0 #3c0c18; }
-.showing { position: relative; } .showing iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #000 url(images/season-2/the-sandbag.jpg) center / cover; border-radius: 0.35rem; }
+.showing { position: relative; } .showing iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #000 url(images/episodes/how-to-make-a-short-film.jpg) center / cover; border-radius: 0.35rem; }
 .showname { margin: 0.8rem auto 0; max-width: none; color: #fff3df; font-size: clamp(1.05rem, 2.4vw, 1.35rem); } .showname span { display: block; color: #ffd86b; }
+.eps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; max-width: 38rem; margin: 0.8rem auto 0; padding: 0; } .eps li { margin: 0; }
+.eps a { display: block; color: #fff3df; text-decoration: none; font-size: clamp(0.85rem, 2vw, 1rem); line-height: 1.25; } .eps img { display: block; width: 100%; height: auto; margin-bottom: 0.35rem; border-radius: 0.3rem; outline: 0.18rem solid transparent; } .eps a:hover img { outline-color: #fff3df; } .eps a[aria-current] { color: #ffd86b; } .eps a[aria-current] img { outline-color: #ffd86b; }
 .showlinks { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 1.2rem; margin: 0.8rem auto 0.2rem; max-width: none; } .showlinks a:not(.button) { color: #fff3df; padding-block: 0.6rem; }
 @media (max-width: 699px) { .series { padding-inline: 0.5rem; } .bulbs { padding: 1.5rem 1.25rem; } .bulbs::before { inset: 0.4rem; border-width: 0.42rem; } }
 

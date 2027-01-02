@@ -60,9 +60,18 @@
   // The series frame at the top of the front page. The welcome video stays quiet while the show is playing, and our own counts work.
   const show = document.getElementById('seriesplayer'), hi = document.getElementById('hello');
   if (show) {
-    let on = false; const sent = new Set(), once = e => { if (!sent.has(e)) { sent.add(e); if (window.countIt) window.countIt(e, 's2-e1-the-sandbag'); } };
+    let on = false, now = 's15-how-to-make-a-short-film', yt = null; const sent = new Set(), once = e => { if (!sent.has(e + now)) { sent.add(e + now); if (window.countIt) window.countIt(e, now); } };
+    // Season 1.5: a tap on an episode's picture puts it in the frame, where the visitor presses play. Until the player is ready, the link opens YouTube.
+    const eps = document.querySelectorAll('.eps a');
+    eps.forEach(a => a.addEventListener('click', e => {
+      if (!yt || !yt.cueVideoById || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); e.stopPropagation(); now = a.dataset.name; on = false; yt.cueVideoById(a.dataset.ep);
+      eps.forEach(x => x === a ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current'));
+      const t = a.textContent.trim(); document.getElementById('showtitle').textContent = t; show.title = 'Film School in a Flash, Season 1.5: ' + t;
+      show.scrollIntoView({ block: 'nearest' });
+    }));
     if (hi) hi.addEventListener('play', () => { if (on) hi.pause(); });
-    const make = () => new YT.Player(show, { events: { onStateChange: ({ data }) => {
+    const make = () => new YT.Player(show, { events: { onReady: ({ target }) => { yt = target; }, onStateChange: ({ data }) => {
       on = data === 1 || data === 3; if (on && hi) hi.pause();
       if (data === 1) once('play'); if (data === 0) once('done');
     } } });
